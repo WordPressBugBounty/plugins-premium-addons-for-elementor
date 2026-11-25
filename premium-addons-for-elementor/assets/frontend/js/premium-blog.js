@@ -432,6 +432,7 @@
 					itemSelector: ".premium-blog-post-outer-container",
 					percentPosition: true,
 					filter: this.settings.activeCategory,
+					isJQueryFiltering: false,
 					animationOptions: {
 						duration: 750,
 						easing: "linear",

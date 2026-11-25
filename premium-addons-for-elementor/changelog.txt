@@ -1,5 +1,11 @@
 == Changelog ==
 
+= 4.11.122 - 25/11/2026 =
+
+- Fixed: Improved code security enforcement.
+- Fixed: Mega menu template styles loaded twice in Nav/Menu widget.
+- Fixed: AI design guide suggesting Premium Addons Pro features when Pro is not installed.
+
 = 4.11.121 - 19/11/2026 =
 
 - Fixed: Improved code security enforcement.

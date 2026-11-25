@@ -1959,10 +1959,11 @@ class Helper_Functions {
 	 *
 	 * @param string|int $title   Template Title||id.
 	 * @param bool       $id          indicates if $title is the template title or id.
+	 * @param bool       $with_css    false skips the inline <style> copy; the template CSS file is still enqueued.
 	 *
 	 * @return $template_content string HTML Markup of the selected template.
 	 */
-	public static function render_elementor_template( $title, $id = false ) {
+	public static function render_elementor_template( $title, $id = false, $with_css = true ) {
 
 		$frontend = Plugin::$instance->frontend;
 
@@ -1987,7 +1988,7 @@ class Helper_Functions {
 		}
 
 		// $template_content = $frontend->get_builder_content( $id, true );
-		$template_content = $frontend->get_builder_content_for_display( $id, true );
+		$template_content = $frontend->get_builder_content_for_display( $id, $with_css );
 
 		return $template_content;
 	}

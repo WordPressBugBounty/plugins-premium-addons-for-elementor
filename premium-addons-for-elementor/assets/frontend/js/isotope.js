@@ -1105,7 +1105,7 @@
 					(i.namespace = t),
 					(i.data = s.data),
 					(i.Item = r(o)),
-					n.htmlInit(i, t),
+					// No htmlInit auto-call: post content must not instantiate Isotope via data-isotope / .js-isotope.
 					h && h.bridget && h.bridget(t, i),
 					i
 				);
@@ -1505,7 +1505,7 @@
 					},
 			d = e.create("isotope", {
 				layoutMode: "masonry",
-				isJQueryFiltering: !0,
+				isJQueryFiltering: !1,
 				sortAscending: !0,
 			});
 		((d.Item = s), (d.LayoutMode = r));

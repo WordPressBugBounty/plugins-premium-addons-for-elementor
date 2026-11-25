@@ -78,7 +78,7 @@ For a whole standard section (hero, team, testimonials, pricing, contact…), ch
 
 ## PRO widgets (30, verified against PA PRO v2.9.62 source)
 
-PRO widgets are PA widgets — they insert normally when PRO is active. `premium-addons-list-available-elements` marks what this site can build; third-party widgets carry a locked flag on free sites.
+PRO widgets are PA widgets — they insert normally when PRO is active. When Pro is not installed, `premium-addons-list-available-elements` still lists them with `available: false`, `requires: premium-addons-pro`, `upgrade_link` and `demo_url`; third-party widgets carry a locked flag on free sites. Both are PRO-locked — follow the PRO boundary in SKILL.md.
 
 | Intent                                               | Widget                                                       |
 | ---------------------------------------------------- | ------------------------------------------------------------ |
@@ -109,7 +109,7 @@ PRO widgets are PA widgets — they insert normally when PRO is active. `premium
 
 **Third-party widgets** (any non-PA, non-core widget — including Elementor Pro's): insertable through `premium-addons-insert-widget` only when PA PRO is active AND the third-party switch is on (Premium Addons → AI Abilities → Build). On a free site the call returns `premium_addons_widget_source_locked` **with an upgrade link in the error — relay that link** rather than composing your own.
 
-**Free fallbacks at the boundary:** Testimonial for review feeds · Media Grid for social feeds · Progress Bar + Counter for simple data · Vertical Scroll for scroll storytelling · Modal Box for off-canvas-like panels — deliver first, then the single capped CTA per SKILL.md.
+**Free fallbacks at the boundary:** Testimonial for review feeds · Media Grid for social feeds · Progress Bar + Counter for simple data · Vertical Scroll for scroll storytelling · Modal Box for off-canvas-like panels — name the Pro widget with its upgrade link and build the fallback, per the PRO boundary in SKILL.md.
 
 ## The template-picker quirk (renders-nothing bug)
 

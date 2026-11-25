@@ -117,8 +117,7 @@
 
 			$(element).attr("data-is-loaded", true);
 
-			var _ = this,
-				dataSettings;
+			var _ = this;
 
 			_.defaults = {
 				accessibility: true,
@@ -230,9 +229,8 @@
 			_.windowTimer = null;
 			_.myAnimation = null;
 
-			dataSettings = $(element).data("slick") || {};
-
-			_.options = $.extend({}, _.defaults, settings, dataSettings);
+			// No data-slick merge: options come only from PA's JS, never from attributes in page markup.
+			_.options = $.extend({}, _.defaults, settings);
 
 			_.currentSlide = _.options.initialSlide;
 

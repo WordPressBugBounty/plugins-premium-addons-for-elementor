@@ -9,7 +9,7 @@ Every build, call first:
 - `premium-addons/get-global-settings` — the kit's colors, typography, content width, spacing.
 - `premium-addons/get-theme-styles` — theme palette and fonts, when the theme holds them instead of the kit.
 - `premium-addons/get-page-structure` — the element tree and ids.
-- `premium-addons/detect-atomic-support` and `premium-addons/list-pa-addons` — what this install has: whether atomic (v4) is available, Premium Addons Pro, enabled widgets.
+- `premium-addons/detect-atomic-support` and `premium-addons/list-pa-addons` — what this install has: whether atomic (v4) is available, which addons are enabled, and which Pro addons need an upgrade on this site.
 
 Then, before placing anything:
 
@@ -39,7 +39,7 @@ Infer these from the subject and state them:
 - **Declare the mobile collapse** for every multi-column container.
 - **Saved templates go in by title, never by id.** Premium Addons template pickers (`Premium_Post_Filter` with `source: elementor_library`) store the template's **post title**, and the widget looks the title back up at render time. A numeric id renders nothing. Read the `title` field from `premium-addons/list-templates` and write that string verbatim — including any dashes, spaces, or casing. Controls affected: carousel `premium_carousel_repeater_item`, modal box `premium_modal_box_content_temp`, vertical scroll and media wheel `section_template`, nav menu `submenu_item`, notifications `content_temp`.
 - **Native only.** No injected `<script>`, no external CSS or animation libraries — nothing the editor cannot see and own.
-- **Fit the tier.** Build with Elementor core and Premium Addons widgets by default. Reach for a Pro or third-party widget only when it is clearly the better tool, and only if the install has it.
+- **Fit the tier.** Build with Elementor core and Premium Addons widgets. When a Pro or third-party widget is clearly the better tool, use it if the install has it; if it doesn't, name it with its upgrade link and build the best free alternative (PRO boundary in the workflow).
 
 ## Confirm by building
 

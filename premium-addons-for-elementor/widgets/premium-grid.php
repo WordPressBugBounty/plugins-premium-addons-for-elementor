@@ -3518,7 +3518,8 @@ class Premium_Grid extends Widget_Base {
 
 					var masonryArgs = {
 						// set itemSelector so .grid-sizer is not used in layout
-						filter 			: settings.active_cat,
+						filter 			: '*' === settings.active_cat ? '*' : '.' + CSS.escape( settings.active_cat.slice( 1 ) ),
+						isJQueryFiltering : false,
 						itemSelector	: '.premium-gallery-item',
 						percentPosition : true,
 						layoutMode		: settings.img_size,

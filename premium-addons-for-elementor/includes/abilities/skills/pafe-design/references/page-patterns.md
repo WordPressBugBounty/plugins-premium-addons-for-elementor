@@ -22,7 +22,7 @@ Hero → value/features → proof → offer → action. One message per section;
 
 **Exit-intent sale popup (docs example: "summer sale popup on exit intent, hidden on touch devices")** — Modal Box: build content (Heading + Countdown + Button), set exit-intent trigger from its schema, hide on touch via responsive visibility, template content by **title** if using a saved template (`premium_modal_box_content_temp`).
 
-**Horizontal-scroll storytelling (docs example)** — PRO territory (Multi Scroll / Magic Scroll). Free fallback: Vertical Scroll for full-screen section storytelling; state the difference, one CTA max.
+**Horizontal-scroll storytelling (docs example)** — PRO territory (Multi Scroll / Magic Scroll). Free fallback: Vertical Scroll for full-screen section storytelling; name the Pro widget with its upgrade link and state the difference.
 
 **Blog/news section** [`magazine-news`] — Blog widget (grid or carousel skin); News Ticker for headlines strip.
 

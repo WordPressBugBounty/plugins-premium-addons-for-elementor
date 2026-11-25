@@ -989,7 +989,7 @@
 					_this.settings.filter = $(this).attr("data-filter");
 
 					$isotopeGallery.isotope({
-						filter: _this.settings.filter,
+						filter: _this.getFilterSelector(_this.settings.filter),
 					});
 
 					if (_this.settings.shuffle) $isotopeGallery.isotope("shuffle");
@@ -1025,6 +1025,13 @@
 				};
 			},
 
+			// Native matches() rejects classes that start with a digit (".2024"), which jQuery filtering accepted.
+			getFilterSelector: function (filter) {
+				return filter && "*" !== filter
+					? "." + CSS.escape(filter.slice(1))
+					: filter;
+			},
+
 			getIsoTopeSettings: function () {
 				return {
 					itemSelector: ".premium-gallery-item",
@@ -1033,7 +1040,8 @@
 						duration: 750,
 						easing: "linear",
 					},
-					filter: this.settings.active_cat,
+					filter: this.getFilterSelector(this.settings.active_cat),
+					isJQueryFiltering: false,
 					layoutMode: this.settings.layout,
 					originLeft: this.settings.ltrMode,
 					masonry: {
@@ -2687,6 +2695,7 @@
 					itemSelector: ".premium-blog-post-outer-container",
 					percentPosition: true,
 					filter: this.settings.activeCategory,
+					isJQueryFiltering: false,
 					animationOptions: {
 						duration: 750,
 						easing: "linear",

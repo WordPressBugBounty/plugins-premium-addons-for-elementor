@@ -1441,7 +1441,7 @@ $elements = array(
 			array(
 				'key'   => 'premium-shape-divider',
 				'title' => __( 'Animated Shape Divider', 'premium-addons-for-elementor' ),
-				'desc'  => __( 'Add icon, image, Lottie, or SVG blob shape badge to any Elementor container or widget.', 'premium-addons-for-elementor' ),
+				'desc'  => __( 'Add animated shape dividers between Elementor containers.', 'premium-addons-for-elementor' ),
 				'demo'  => Helper_Functions::get_campaign_link( 'https://premiumaddons.com/elementor-animated-shape-divider-addon/', 'shape-divider', 'wp-dash', 'dashboard' ),
 			),
 			array(

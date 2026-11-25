@@ -5307,7 +5307,7 @@ class Premium_Nav_Menu extends Widget_Base {
 					if ( 'custom_content' === $item['menu_content_type'] ) {
 
 						$temp_id      = empty( $item['submenu_item'] ) ? $item['live_temp_content'] : $item['submenu_item'];
-						$html_output .= Helper_Functions::render_elementor_template( $temp_id ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+						$html_output .= Helper_Functions::render_elementor_template( $temp_id, false, false ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 
 					}
 

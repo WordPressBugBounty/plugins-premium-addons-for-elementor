@@ -14,7 +14,7 @@ These are _catalog_ templates, distinct from the site's own saved templates (`pr
 
 ## Querying
 
-`category` (OR across values), `keyword` (OR; values are **PA widget slugs** used inside the template), `pro` (`false` on sites without a valid PRO license; omit when PRO is active), `per_page` ≤ 50, `page`. The live schema carries the valid slugs as enums — read them there. If the enums are absent, the catalog was unreachable when the tools registered: pass plain slugs from the table below; a filtered query that matches nothing returns `valid_categories` / `valid_keywords` to correct against whenever the term lists are reachable (they may be missing too, for up to 15 minutes after a failed fetch).
+`category` (OR across values), `keyword` (OR; values are **PA widget slugs** used inside the template), `pro` (omit on every site so free and Pro templates come back together; `true` lists only Pro, `false` only free — use them only when the user asks), `per_page` ≤ 50, `page`. The live schema carries the valid slugs as enums — read them there. If the enums are absent, the catalog was unreachable when the tools registered: pass plain slugs from the table below; a filtered query that matches nothing returns `valid_categories` / `valid_keywords` to correct against whenever the term lists are reachable (they may be missing too, for up to 15 minutes after a failed fetch).
 
 Intent → `category`:
 
@@ -43,20 +43,20 @@ Intent → `category`:
 | Asymmetric, broken-grid layouts                | `off-grid`                               |
 | Dividers, separators, decorative pieces        | `design-elements`                        |
 
-Use `keyword` when the user names a widget or a specific mechanic ("a testimonials _carousel_" → `keyword: ["testimonials", "advanced-carousel"]`). Combine a category with `pro: false` on free sites so the shortlist is insertable.
+Use `keyword` when the user names a widget or a specific mechanic ("a testimonials _carousel_" → `keyword: ["testimonials", "advanced-carousel"]`). Leave `pro` out so the shortlist can include Pro templates; on a site without Pro they come back flagged `requires_pro_upgrade` with an `upgrade_link`.
 
 ## Reading a result row
 
 - `title`, `description` — written for humans; quote them.
 - `style[]` — closed vocabulary: `light`, `dark`, `minimal`, `bold`, `colorful`, `corporate`, `playful`, `elegant`, `gradient`, `liquid-glass`. Match it to the committed design direction; prefer candidates whose tags agree with the page's existing sections.
-- `pro` + `requires_pro_upgrade` — `requires_pro_upgrade: true` means this site cannot insert it (no valid PRO license). Do not shortlist it as the primary option; it may be named once under the PRO boundary rules.
+- `pro` + `requires_pro_upgrade` + `upgrade_link` — `requires_pro_upgrade: true` means this site can't insert it until Premium Addons Pro is active, and the row carries the `upgrade_link`. Shortlist it on merit like any other template, flagged PRO, with that link.
 - `preview_url` — a live demo page. Always show it; it is how the user chooses.
 - `notice[]` — requirement notes. `container` means "built with Elementor flexbox containers" and is on nearly every template — routine, never alarming. `woocommerce` / `form` mean the section renders through that plugin (WooCommerce / Contact Form 7); the insert hard-blocks when it is missing.
 - `keywords[]` — which PA widgets are inside. Cross-check against `premium-addons-list-available-elements`: a widget this site can't render still inserts, and comes back as a `missing_widget` / `pro_gated` warning — better to know before the user picks.
 
 ## Proposing a shortlist
 
-Two to four candidates, each as: **title** — one line from `description` — `style` tags — preview link — free/PRO flag when it matters. Say which one you'd pick and why (fit to the design direction, widget availability). The user chooses; nothing is inserted before that.
+Two to four candidates, each as: **title** — one line from `description` — `style` tags — preview link — a PRO flag and the `upgrade_link` for any template with `requires_pro_upgrade`. Say which one you'd pick and why (fit to the design direction, widget availability). The user chooses; nothing is inserted before that. If the user picks a PRO template on a site without Pro, don't insert it: give the upgrade link and offer the closest free template from the same category.
 
 ## Inserting
 
@@ -66,20 +66,21 @@ One exception to drafts-by-default: the inner library templates it creates are *
 
 Read the whole result before the next call:
 
-| Field                    | Use                                                                         |
-| ------------------------ | --------------------------------------------------------------------------- |
-| `inserted_element_ids[]` | Your edit targets and your Verify targets. Top-level ids, in catalog order. |
-| `edit_url`               | Give it to the user with the QA verdict.                                    |
-| `templates[]`            | Inner templates `created` or `reused` on this site, with their `post_id`.   |
-| `warnings[]`             | QA items — never silently dropped. See below.                               |
+| Field                    | Use                                                                                                                                                  |
+| ------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `inserted_element_ids[]` | Your edit targets and your Verify targets. Top-level ids, in catalog order.                                                                          |
+| `edit_url`               | Give it to the user with the QA verdict.                                                                                                             |
+| `templates[]`            | Inner templates `created` or `reused` on this site, with their `post_id`.                                                                            |
+| `warnings[]`             | QA items — never silently dropped. See below.                                                                                                        |
+| `upsell`                 | Present when a `pro_gated` warning was raised: `requires`, `message`, `upgrade_link`. Relay `message` and `upgrade_link` to the user (PRO boundary). |
 
-| Warning `type`    | Meaning                                                                                                                                                                                      | Your action                                                                                                                                                                                 |
-| ----------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `notice`          | A catalog requirement note (`detail` = the note, e.g. `container`)                                                                                                                           | Relay only when it changes something for this site.                                                                                                                                         |
-| `missing_widget`  | A widget in the section isn't registered here — disabled in the PA dashboard, its plugin not installed, or a PA PRO widget on a site without PRO — inserted but won't render                 | Widget availability states in the workflow: Disabled → name it, offer to enable, wait for a yes; not installed / PRO absent → free substitute via Editing discipline, PRO boundary applies. |
-| `pro_gated`       | A third-party widget whose source is locked here: free site (`premium_addons_widget_source_locked`), or PRO active with the third-party switch off (`premium_addons_widget_source_disabled`) | The matching availability state: PRO-locked → PRO boundary and a free substitute; Switch off → point to the third-party toggle, nothing else until it is on.                                |
-| `failed_media`    | An image couldn't be copied; the element still points at the catalog URL — a hotlink                                                                                                         | Replace it via Media policy (site library or a consented upload) before QA passes.                                                                                                          |
-| `template_failed` | An inner template wasn't created; whatever renders it (carousel, modal, scroll section) stays empty                                                                                          | Say so; offer to build that inner content by hand.                                                                                                                                          |
+| Warning `type`    | Meaning                                                                                                                                                                                      | Your action                                                                                                                                                                                                                                                                  |
+| ----------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `notice`          | A catalog requirement note (`detail` = the note, e.g. `container`)                                                                                                                           | Relay only when it changes something for this site.                                                                                                                                                                                                                          |
+| `missing_widget`  | A widget in the section isn't registered here — disabled in the PA dashboard, its plugin not installed, or a PA PRO widget on a site without PRO — inserted but won't render                 | Widget availability states in the workflow: Disabled → name it, offer to enable, wait for a yes; not installed → free substitute via Editing discipline; PRO absent → name the Pro widget with its upgrade link, then a free substitute (PRO boundary).                      |
+| `pro_gated`       | A third-party widget whose source is locked here: free site (`premium_addons_widget_source_locked`), or PRO active with the third-party switch off (`premium_addons_widget_source_disabled`) | The matching availability state: PRO-locked → relay the result's `upsell` (PRO boundary) and offer a free substitute; Switch off → point to the third-party toggle, nothing else until it is on. No `upsell` means Pro is active and licensed, so the switch is the blocker. |
+| `failed_media`    | An image couldn't be copied; the element still points at the catalog URL — a hotlink                                                                                                         | Replace it via Media policy (site library or a consented upload) before QA passes.                                                                                                                                                                                           |
+| `template_failed` | An inner template wasn't created; whatever renders it (carousel, modal, scroll section) stays empty                                                                                          | Say so; offer to build that inner content by hand.                                                                                                                                                                                                                           |
 
 ## After the insert
 
@@ -100,14 +101,14 @@ Pick them from one `style` family so the page reads as one system; the design gu
 | `premium_addons_catalog_data_unavailable`  | The site can't reach premiumtemplates.io, or got something other than a valid listing back | Retry shortly; if persistent, the host likely blocks outbound HTTP or the catalog is down — say so, scratch-build.    |
 | `premium_addons_template_data_unavailable` | No cached metadata for this id (no list call yet), or the catalog returned no content      | Call `premium-addons-list-premium-templates` so the id appears in a result, then retry.                               |
 | `premium_addons_invalid_template_id`       | Id isn't in the catalog                                                                    | Re-list; never guess ids.                                                                                             |
-| `premium_addons_missing_pro_license`       | Pro template on a site without a valid PRO license; nothing was written                    | PRO boundary. Offer a free template from the same category.                                                           |
+| `premium_addons_missing_pro_license`       | Pro template on a site without a valid PRO license; nothing was written                    | PRO boundary: relay the upgrade link in the error, then offer a free template from the same category.                 |
 | `premium_addons_missing_plugin`            | Section needs WooCommerce or Contact Form 7 and it isn't active                            | Say which plugin; don't insert until it is.                                                                           |
 | `premium_addons_missing_template_id`       | Call made without `template_id`                                                            | Fix the call.                                                                                                         |
 
 ## Rules
 
 1. List, shortlist with previews, user picks, then insert — in that order, every time.
-2. Free sites: query with `pro: false`; a `requires_pro_upgrade` template is never the primary proposal.
+2. Query free and Pro templates together. On a site without Pro, flag each `requires_pro_upgrade` template as PRO with its `upgrade_link`, and insert it only once Pro is active.
 3. Never insert "to see if it works"; the result is a real edit to the user's page.
 4. Customize an inserted section; never rebuild it. Restyle only after the user answers the styling question.
 5. `premium-addons-remove-element` removes an inserted section, but not the library templates the insert created — those stay in Templates → Saved Templates until the user deletes them.
