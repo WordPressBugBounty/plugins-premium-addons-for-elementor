@@ -249,7 +249,10 @@
 							),
 							$trigger = $videoContainer.closest(".premium-video-box-trigger");
 
-						vidSrc = $videoContainer.data("src");
+						vidSrc = getSafeVideoSrc($videoContainer.data("src"));
+
+						if (!vidSrc) return;
+
 						vidSrc = vidSrc + "&autoplay=1";
 
 						$trigger.on("click", function () {
@@ -299,7 +302,9 @@
 						eleObserver.observe($videoBoxElement[0]);
 					}
 				} else {
-					vidSrc = $videoContainer.data("src");
+					vidSrc = getSafeVideoSrc($videoContainer.data("src"));
+
+					if (!vidSrc) return;
 
 					if (!thumbnail || -1 !== vidSrc.indexOf("autoplay=1")) {
 						//Check if Autoplay on viewport option is enabled
@@ -378,6 +383,17 @@
 			function restartVideo() {
 				$videoBoxElement.removeClass("playing");
 				$(video).get(0).currentTime = 0;
+			}
+
+			// Blocks javascript:/data: iframe sources planted in data-src through post markup.
+			function getSafeVideoSrc(src) {
+				try {
+					var protocol = new URL(src).protocol;
+
+					return "https:" === protocol || "http:" === protocol ? src : "";
+				} catch (e) {
+					return "";
+				}
 			}
 
 			function triggerLightbox($container, type) {
@@ -905,7 +921,9 @@
 
 			playVid: function ($this) {
 				var $iframeWrap = $this.find(".premium-gallery-iframe-wrap"),
-					src = $iframeWrap.data("src");
+					src = this.getSafeVideoSrc($iframeWrap.data("src"));
+
+				if (!src) return;
 
 				src = src.replace("&mute", "&autoplay=1&mute");
 
@@ -921,6 +939,17 @@
 				$iframeWrap.html($iframe);
 
 				$iframe.css("visibility", "visible");
+			},
+
+			// Blocks javascript:/data: iframe sources planted in data-src through caption markup.
+			getSafeVideoSrc: function (src) {
+				try {
+					var protocol = new URL(src).protocol;
+
+					return "https:" === protocol || "http:" === protocol ? src : "";
+				} catch (e) {
+					return "";
+				}
 			},
 
 			playHostedVid: function (item) {
@@ -5110,11 +5139,14 @@
 					.css("visibility", "hidden");
 
 				if ("hosted" !== $videoWrap.data("type")) {
-					var $iframeWrap = $item.find(".premium-adv-carousel__iframe-wrap");
+					var $iframeWrap = $item.find(".premium-adv-carousel__iframe-wrap"),
+						src = getSafeVideoSrc($iframeWrap.data("src"));
+
+					if (!src) return;
 
 					$("<iframe/>")
 						.attr({
-							src: $iframeWrap.data("src").replace("&mute", "&autoplay=1&mute"),
+							src: src.replace("&mute", "&autoplay=1&mute"),
 							frameborder: "0",
 							allowfullscreen: "1",
 							allow: "autoplay;encrypted-media;",
@@ -5128,6 +5160,17 @@
 						.css("visibility", "visible")
 						.get(0)
 						.play();
+				}
+			}
+
+			// Blocks javascript:/data: iframe sources planted in data-src through template markup.
+			function getSafeVideoSrc(src) {
+				try {
+					var protocol = new URL(src).protocol;
+
+					return "https:" === protocol || "http:" === protocol ? src : "";
+				} catch (e) {
+					return "";
 				}
 			}
 

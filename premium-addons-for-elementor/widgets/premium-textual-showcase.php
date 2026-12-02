@@ -2686,7 +2686,7 @@ class Premium_Textual_Showcase extends Widget_Base {
 		}
 
 		?>
-			<<?php echo wp_kses_post( $txt_tag . ' ' . $this->get_render_attribute_string( 'item-content-' . $item['_id'] . $elem_type ) ); ?>> <?php echo $fills_on_scroll ? wp_kses_post( $this->get_clipped_words( $item[ 'item_txt' . $elem_type ] ) ) : esc_html( $item[ 'item_txt' . $elem_type ] ); ?></<?php echo wp_kses_post( $txt_tag ); ?>>
+			<<?php echo wp_kses_post( $txt_tag ); ?> <?php $this->print_render_attribute_string( 'item-content-' . $item['_id'] . $elem_type ); ?>> <?php echo $fills_on_scroll ? wp_kses_post( $this->get_clipped_words( $item[ 'item_txt' . $elem_type ] ) ) : esc_html( $item[ 'item_txt' . $elem_type ] ); ?></<?php echo wp_kses_post( $txt_tag ); ?>>
 		<?php
 	}
 

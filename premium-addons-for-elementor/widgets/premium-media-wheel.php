@@ -2866,7 +2866,7 @@ class Premium_Media_Wheel extends Widget_Base {
 					$link = empty( $item['media_wheel_video_self_url'] ) ? $item['media_wheel_video_self']['url'] : $item['media_wheel_video_self_url'];
 
 					?>
-					<video src="<?php echo esc_url( $link ); ?>" <?php echo wp_kses_post( Utils::render_html_attributes( $params ) ); ?>></video>
+					<video src="<?php echo esc_url( $link ); ?>" <?php Utils::print_html_attributes( $params ); ?>></video>
 				<?php endif; ?>
 				<img  class="premium-adv-carousel__vid-overlay <?php echo esc_attr( $hover_effect ); ?>" src="<?php echo esc_url( $thumbnail ); ?>" alt="<?php echo esc_attr( $video_alt ); ?>">
 

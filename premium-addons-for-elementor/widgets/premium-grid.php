@@ -3166,7 +3166,7 @@ class Premium_Grid extends Widget_Base {
 				else :
 					$link = empty( $item['premium_gallery_video_self_url'] ) ? $item['premium_gallery_video_self']['url'] : $item['premium_gallery_video_self_url'];
 					?>
-					<video src="<?php echo esc_url( $link ); ?>" <?php echo wp_kses_post( Utils::render_html_attributes( $video_params ) ); ?>></video>
+					<video src="<?php echo esc_url( $link ); ?>" <?php Utils::print_html_attributes( $video_params ); ?>></video>
 				<?php endif; ?>
 			</div>
 		<?php } ?>

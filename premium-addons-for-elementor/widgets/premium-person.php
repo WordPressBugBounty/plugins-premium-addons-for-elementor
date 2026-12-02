@@ -353,7 +353,7 @@ class Premium_Person extends Widget_Base {
 					),
 				),
 				'default'      => 'disabled',
-				'condition'          => array(
+				'condition'    => array(
 					'multiple' => 'yes',
 				),
 			)
@@ -2087,7 +2087,7 @@ class Premium_Person extends Widget_Base {
 						$person_image_html      = Group_Control_Image_Size::get_attachment_image_html( $settings, 'thumbnail', 'image_data' );
 
 						if ( 'style3' !== $settings['premium_person_style'] && ! empty( $person['multiple_profile']['url'] ) ) {
-							$person_image_html = '<a ' . wp_kses_post( $this->get_render_attribute_string( 'premium_multiple_profile_' . $index ) ) . '>' . $person_image_html . '</a>';
+							$person_image_html = '<a ' . $this->get_render_attribute_string( 'premium_multiple_profile_' . $index ) . '>' . $person_image_html . '</a>';
 						}
 					}
 
@@ -2235,7 +2235,7 @@ class Premium_Person extends Widget_Base {
 				endif;
 				if ( ! empty( $settings['premium_person_title'] ) ) :
 					?>
-						<<?php echo wp_kses_post( $title_heading . ' ' . $this->get_render_attribute_string( 'premium_person_title' ) ); ?>>
+						<<?php echo wp_kses_post( $title_heading ); ?> <?php $this->print_render_attribute_string( 'premium_person_title' ); ?>>
 							<span><?php echo wp_kses_post( $settings['premium_person_title'] ); ?></span>
 						</<?php echo wp_kses_post( $title_heading ); ?>>
 					<?php
@@ -2336,7 +2336,7 @@ class Premium_Person extends Widget_Base {
 				endif;
 				if ( ! empty( $person['multiple_title'] ) ) :
 					?>
-						<<?php echo wp_kses_post( $title_heading . ' ' . $this->get_render_attribute_string( $title_setting_key ) ); ?>>
+						<<?php echo wp_kses_post( $title_heading ); ?> <?php $this->print_render_attribute_string( $title_setting_key ); ?>>
 							<span><?php echo wp_kses_post( $person['multiple_title'] ); ?></span>
 						</<?php echo wp_kses_post( $title_heading ); ?>>
 					<?php

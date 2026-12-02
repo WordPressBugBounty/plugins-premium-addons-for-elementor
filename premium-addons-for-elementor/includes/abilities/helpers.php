@@ -995,8 +995,28 @@ class Helpers {
 
 		return array(
 			'$$type' => $type,
-			'value'  => $value,
+			'value'  => 'number' === $type ? self::normalize_number( $value ) : $value,
 		);
+	}
+
+	/**
+	 * Store whole-number floats as integers.
+	 *
+	 * WordPress 7.2 prepares every `number` ability input as a float, and Elementor's
+	 * atomic style validation rejects a float zero (0.0), silently dropping the whole
+	 * local style class on save.
+	 *
+	 * @param mixed $value The value to normalize.
+	 *
+	 * @return mixed
+	 */
+	public static function normalize_number( $value ) {
+
+		if ( is_float( $value ) && floor( $value ) === $value ) {
+			return (int) $value;
+		}
+
+		return $value;
 	}
 
 	/**
@@ -1012,7 +1032,7 @@ class Helpers {
 		return self::atomic_value(
 			'size',
 			array(
-				'size' => $size,
+				'size' => self::normalize_number( $size ),
 				'unit' => $unit ? $unit : 'px',
 			)
 		);

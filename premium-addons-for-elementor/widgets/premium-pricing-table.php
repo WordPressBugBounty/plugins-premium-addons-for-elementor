@@ -3802,7 +3802,7 @@ class Premium_Pricing_Table extends Widget_Base {
 
 		if ( $has_title ) :
 			?>
-			<<?php echo wp_kses_post( $title_tag ) . ' ' . wp_kses_post( $this->get_render_attribute_string( 'premium_pricing_table_title_text' ) ); ?>>
+			<<?php echo wp_kses_post( $title_tag ); ?> <?php $this->print_render_attribute_string( 'premium_pricing_table_title_text' ); ?>>
 				<?php echo wp_kses_post( $settings['premium_pricing_table_title_text'] ); ?>
 			</<?php echo wp_kses_post( $title_tag ); ?>>
 		<?php endif; ?>

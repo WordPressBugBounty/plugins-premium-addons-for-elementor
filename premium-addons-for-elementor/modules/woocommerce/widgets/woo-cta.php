@@ -2269,7 +2269,7 @@ class Woo_CTA extends Widget_Base {
 		}
 		?>
 
-		<div <?php echo wp_kses_post( $this->get_render_attribute_string( 'woo_cta_wrapper' ) ); ?> >
+		<div <?php $this->print_render_attribute_string( 'woo_cta_wrapper' ); ?> >
 			<?php
 			if ( ! $product || ! $product->is_in_stock() ) {
 				// Display message if the product is not available.
@@ -2380,7 +2380,7 @@ class Woo_CTA extends Widget_Base {
 						</div>
 				</div>
 				<?php endif; ?>
-			<button <?php echo wp_kses_post( $this->get_render_attribute_string( 'button' ) ); ?> >
+			<button <?php $this->print_render_attribute_string( 'button' ); ?> >
 				<?php
 				if ( 'yes' === $settings['icon_switcher'] ) :
 
@@ -2409,10 +2409,10 @@ class Woo_CTA extends Widget_Base {
 					elseif ( 'lottie' === $icon_type ) :
 						?>
 
-						<div <?php echo wp_kses_post( $this->get_render_attribute_string( 'lottie_icon' ) ); ?>></div>
+						<div <?php $this->print_render_attribute_string( 'lottie_icon' ); ?>></div>
 
 					<?php else : ?>
-						<div <?php echo wp_kses_post( $this->get_render_attribute_string( 'icon' ) ); ?>>
+						<div <?php $this->print_render_attribute_string( 'icon' ); ?>>
 							<?php echo Helper_Functions::sanitize_svg( $this->get_settings_for_display( 'custom_svg' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- sanitize_svg passes through wp_kses with a strict SVG allowlist ?>
 						</div>
 						<?php

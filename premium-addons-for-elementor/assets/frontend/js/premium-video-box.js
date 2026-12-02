@@ -56,7 +56,10 @@
 						),
 						$trigger = $videoContainer.closest(".premium-video-box-trigger");
 
-					vidSrc = $videoContainer.data("src");
+					vidSrc = getSafeVideoSrc($videoContainer.data("src"));
+
+					if (!vidSrc) return;
+
 					vidSrc = vidSrc + "&autoplay=1";
 
 					$trigger.on("click", function () {
@@ -106,7 +109,9 @@
 					eleObserver.observe($videoBoxElement[0]);
 				}
 			} else {
-				vidSrc = $videoContainer.data("src");
+				vidSrc = getSafeVideoSrc($videoContainer.data("src"));
+
+				if (!vidSrc) return;
 
 				if (!thumbnail || -1 !== vidSrc.indexOf("autoplay=1")) {
 					//Check if Autoplay on viewport option is enabled
@@ -187,6 +192,17 @@
 
 			// $(video).get(0).pause();
 			$(video).get(0).currentTime = 0;
+		}
+
+		// Blocks javascript:/data: iframe sources planted in data-src through post markup.
+		function getSafeVideoSrc(src) {
+			try {
+				var protocol = new URL(src).protocol;
+
+				return "https:" === protocol || "http:" === protocol ? src : "";
+			} catch (e) {
+				return "";
+			}
 		}
 
 		function triggerLightbox($container, type) {

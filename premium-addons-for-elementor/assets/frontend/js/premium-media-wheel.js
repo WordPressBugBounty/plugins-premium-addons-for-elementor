@@ -241,11 +241,14 @@
 				.css("visibility", "hidden");
 
 			if ("hosted" !== $videoWrap.data("type")) {
-				var $iframeWrap = $item.find(".premium-adv-carousel__iframe-wrap");
+				var $iframeWrap = $item.find(".premium-adv-carousel__iframe-wrap"),
+					src = getSafeVideoSrc($iframeWrap.data("src"));
+
+				if (!src) return;
 
 				$("<iframe/>")
 					.attr({
-						src: $iframeWrap.data("src").replace("&mute", "&autoplay=1&mute"),
+						src: src.replace("&mute", "&autoplay=1&mute"),
 						frameborder: "0",
 						allowfullscreen: "1",
 						allow: "autoplay;encrypted-media;",
@@ -259,6 +262,17 @@
 					.css("visibility", "visible")
 					.get(0)
 					.play();
+			}
+		}
+
+		// Blocks javascript:/data: iframe sources planted in data-src through template markup.
+		function getSafeVideoSrc(src) {
+			try {
+				var protocol = new URL(src).protocol;
+
+				return "https:" === protocol || "http:" === protocol ? src : "";
+			} catch (e) {
+				return "";
 			}
 		}
 

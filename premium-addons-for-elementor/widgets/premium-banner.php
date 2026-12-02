@@ -1818,7 +1818,7 @@ class Premium_Banner extends Widget_Base {
 
 				<?php if ( ! empty( $settings['premium_banner_title'] ) ) : ?>
 					<?php $title_tag = Helper_Functions::validate_html_tag( $settings['premium_banner_title_tag'] ); ?>
-					<<?php echo wp_kses_post( $title_tag . ' ' . $this->get_render_attribute_string( 'premium_banner_title' ) ); ?>>
+					<<?php echo wp_kses_post( $title_tag ); ?> <?php $this->print_render_attribute_string( 'premium_banner_title' ); ?>>
 						<?php echo wp_kses_post( $settings['premium_banner_title'] ); ?>
 					</<?php echo wp_kses_post( $title_tag ); ?>>
 				<?php endif; ?>

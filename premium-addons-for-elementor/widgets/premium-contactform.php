@@ -1877,7 +1877,7 @@ class Premium_Contactform extends Widget_Base {
 				<div class="premium-cf-head">
 
 					<?php if ( ! empty( $settings['title_text'] ) ) : ?>
-						<<?php echo wp_kses_post( $title_tag ) . ' ' . wp_kses_post( $this->get_render_attribute_string( 'title_text' ) ); ?>>
+						<<?php echo wp_kses_post( $title_tag ); ?> <?php $this->print_render_attribute_string( 'title_text' ); ?>>
 							<?php echo wp_kses_post( $settings['title_text'] ); ?>
 						</<?php echo wp_kses_post( $title_tag ); ?>>
 					<?php endif; ?>

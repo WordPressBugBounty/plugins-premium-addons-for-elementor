@@ -83,7 +83,7 @@ class Ability_Registry {
 				continue;
 			}
 
-			$registration_args                     = $handler->get_registration_args();
+			$registration_args                     = self::with_input_schema( $handler->get_registration_args() );
 			$registration_args['execute_callback'] = array( $handler, 'execute' );
 
 			wp_register_ability( $full_name, $registration_args );
@@ -121,8 +121,8 @@ class Ability_Registry {
 		foreach ( $this->handlers as $name => $handler ) {
 			$registration_args = $handler->get_registration_args();
 			$annotations       = isset( $registration_args['meta']['annotations'] ) ? $registration_args['meta']['annotations'] : array();
-			$description        = isset( $registration_args['description'] ) ? $registration_args['description'] : '';
-			$hint_pos           = strpos( $description, self::AGENT_HINT_DELIMITER );
+			$description       = isset( $registration_args['description'] ) ? $registration_args['description'] : '';
+			$hint_pos          = strpos( $description, self::AGENT_HINT_DELIMITER );
 
 			$ability_metadata[] = array(
 				'name'        => $name,
@@ -158,5 +158,31 @@ class Ability_Registry {
 		}
 
 		return $this->disabled_names;
+	}
+
+	/**
+	 * Give input-less abilities an explicit empty-object input schema.
+	 *
+	 * Without one, the abilities REST discovery publishes `input_schema: []`, which
+	 * MCP clients reject as "not type=object" and fall back to a loose schema.
+	 *
+	 * @param array $args Registration args.
+	 *
+	 * @return array
+	 */
+	private static function with_input_schema( $args ) {
+
+		if ( ! empty( $args['input_schema'] ) ) {
+			return $args;
+		}
+
+		$args['input_schema'] = array(
+			'type'                 => 'object',
+			'properties'           => new \stdClass(),
+			'additionalProperties' => false,
+			'default'              => array(),
+		);
+
+		return $args;
 	}
 }

@@ -2976,7 +2976,7 @@ class Premium_Title extends Widget_Base {
 
 		<div class="premium-title-wrapper">
 			<div <?php $this->print_render_attribute_string( 'container' ); ?>>
-				<<?php echo wp_kses_post( $title_tag . ' ' . $this->get_render_attribute_string( 'title' ) ); ?>>
+				<<?php echo wp_kses_post( $title_tag ); ?> <?php $this->print_render_attribute_string( 'title' ); ?>>
 					<?php if ( 'style7' === $selected_style ) : ?>
 						<?php if ( 'column' !== $icon_position ) : ?>
 							<span class="premium-title-style7-stripe-wrap">

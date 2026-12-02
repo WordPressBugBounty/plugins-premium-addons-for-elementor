@@ -1943,7 +1943,9 @@ class Premium_Mobile_Menu extends Widget_Base {
 														echo '<img src="' . esc_url( $item['custom_image']['url'] ) . '" alt="' . esc_attr( $alt ) . '">';
 													}
 												} else {
-													echo '<div ' . wp_kses_post( $this->get_render_attribute_string( $animation_key ) ) . '></div>';
+													echo '<div ';
+													$this->print_render_attribute_string( $animation_key );
+													echo '></div>';
 												}
 
 												?>

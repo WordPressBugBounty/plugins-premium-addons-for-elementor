@@ -257,7 +257,9 @@
 
 				playVid: function ($this) {
 					var $iframeWrap = $this.find(".premium-gallery-iframe-wrap"),
-						src = $iframeWrap.data("src");
+						src = this.getSafeVideoSrc($iframeWrap.data("src"));
+
+					if (!src) return;
 
 					src = src.replace("&mute", "&autoplay=1&mute");
 
@@ -273,6 +275,17 @@
 					$iframeWrap.html($iframe);
 
 					$iframe.css("visibility", "visible");
+				},
+
+				// Blocks javascript:/data: iframe sources planted in data-src through caption markup.
+				getSafeVideoSrc: function (src) {
+					try {
+						var protocol = new URL(src).protocol;
+
+						return "https:" === protocol || "http:" === protocol ? src : "";
+					} catch (e) {
+						return "";
+					}
 				},
 
 				playHostedVid: function (item) {

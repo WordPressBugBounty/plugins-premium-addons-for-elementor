@@ -4191,7 +4191,7 @@ class Premium_Post_Ticker extends Widget_Base {
 		}
 		?>
 
-		<<?php echo wp_kses_post( $post_tag . ' ' . $this->get_render_attribute_string( 'post-wrapper' . $post_id ) ); ?>>
+		<<?php echo wp_kses_post( $post_tag ); ?> <?php $this->print_render_attribute_string( 'post-wrapper' . $post_id ); ?>>
 
 			<?php if ( $show_thumbnail ) : ?>
 				<div <?php $this->print_render_attribute_string( 'thumbnail' . $post_id ); ?>>
@@ -4211,7 +4211,7 @@ class Premium_Post_Ticker extends Widget_Base {
 			<?php endif; ?>
 
 			<div>
-				<<?php echo wp_kses_post( $title_tag . ' ' . $this->get_render_attribute_string( 'post-title' . $post_id ) ); ?>>
+				<<?php echo wp_kses_post( $title_tag ); ?> <?php $this->print_render_attribute_string( 'post-title' . $post_id ); ?>>
 					<a <?php $this->print_render_attribute_string( 'post-link' . $post_id ); ?>>
 						<?php echo wp_kses_post( $title ); ?>
 					</a>

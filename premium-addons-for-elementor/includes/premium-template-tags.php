@@ -457,7 +457,7 @@ class Premium_Template_Tags {
 		$title_tag = Helper_Functions::validate_html_tag( $settings['premium_blog_title_tag'] );
 
 		?>
-		<<?php echo wp_kses_post( $title_tag . ' ' . $this->get_render_attribute_string( $key . '_title' ) ); ?>>
+		<<?php echo wp_kses_post( $title_tag ); ?> <?php $this->print_render_attribute_string( $key . '_title' ); ?>>
 			<a href="<?php the_permalink(); ?>" target="<?php echo esc_attr( $link_target ); ?>">
 				<?php echo wp_kses_post( get_the_title() ); ?>
 			</a>
@@ -557,7 +557,7 @@ class Premium_Template_Tags {
 
 		$this->add_render_attribute( 'post-content-inner-' . get_the_ID(), 'class', $options['content_classes'] );
 		?>
-		<div <?php echo wp_kses_post( $this->get_render_attribute_string( 'post-content-inner-' . get_the_ID() ) ); ?>>
+		<div <?php $this->print_render_attribute_string( 'post-content-inner-' . get_the_ID() ); ?>>
 		<?php
 		// Get post content.
 		if ( 'excerpt' === $options['source'] ) :
@@ -679,8 +679,8 @@ class Premium_Template_Tags {
 		);
 
 		?>
-		<<?php echo wp_kses_post( $post_tag . ' ' . $this->get_render_attribute_string( $tax_key ) ); ?>>
-			<div <?php echo wp_kses_post( $this->get_render_attribute_string( $wrap_key ) ); ?>>
+		<<?php echo wp_kses_post( $post_tag ); ?> <?php $this->print_render_attribute_string( $tax_key ); ?>>
+			<div <?php $this->print_render_attribute_string( $wrap_key ); ?>>
 				<?php if ( empty( $thumb ) ) : ?>
 					<div class="premium-blog-thumb-effect-wrapper">
 						<div class="premium-blog-thumbnail-container <?php echo esc_attr( 'premium-blog-' . $image_effect . '-effect' ); ?>">
@@ -718,7 +718,7 @@ class Premium_Template_Tags {
 						</div>
 					<?php endif; ?>
 				<?php endif; ?>
-				<div <?php echo wp_kses_post( $this->get_render_attribute_string( $content_key ) ); ?>>
+				<div <?php $this->print_render_attribute_string( $content_key ); ?>>
 
 					<div class="premium-blog-inner-container">
 
@@ -1261,7 +1261,7 @@ class Premium_Template_Tags {
 		?>
 		<div class="premium-search__post-wrap">
 
-			<div <?php echo wp_kses_post( $this->get_render_attribute_string( 'post_inner' . $post_id ) ); ?>>
+			<div <?php $this->print_render_attribute_string( 'post_inner' . $post_id ); ?>>
 
 				<?php if ( $render_thumbnail ) : ?>
 					<div class="premium-search__thumbnail-wrap">
@@ -1291,7 +1291,7 @@ class Premium_Template_Tags {
 
 					?>
 
-					<<?php echo wp_kses_post( $title_tag . ' ' . $this->get_render_attribute_string( $key . '_title' ) ); ?>>
+					<<?php echo wp_kses_post( $title_tag ); ?> <?php $this->print_render_attribute_string( $key . '_title' ); ?>>
 						<a href="<?php the_permalink(); ?>" target="<?php echo esc_attr( $target ); ?>">
 							<?php echo wp_kses_post( $result ); ?>
 						</a>
@@ -1451,6 +1451,21 @@ class Premium_Template_Tags {
 		}
 
 		return implode( ' ', $attributes );
+	}
+
+	/**
+	 * Print the render attribute string of an element.
+	 *
+	 * Values are already escaped with esc_attr(); passing them through
+	 * wp_kses_post() decodes the &quot; entities and breaks JSON attributes.
+	 *
+	 * @since 4.11.123
+	 * @access private
+	 *
+	 * @param array|string $element The element.
+	 */
+	private function print_render_attribute_string( $element ) {
+		echo $this->get_render_attribute_string( $element ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in get_render_attribute_string().
 	}
 
 	/**
@@ -1896,7 +1911,7 @@ class Premium_Template_Tags {
 
 		?>
 		<div class="premium-smart-listing__featured-posts-wrapper">
-			<<?php echo wp_kses_post( $post_tag . ' ' . $this->get_render_attribute_string( $wrap_key ) ); ?>>
+			<<?php echo wp_kses_post( $post_tag ); ?> <?php $this->print_render_attribute_string( $wrap_key ); ?>>
 				<div class="premium-smart-listing__post-thumbnail-wrapper">
 					<?php
 					if ( 'yes' === $settings['pa_featured_categories_meta'] ) {
@@ -1914,7 +1929,7 @@ class Premium_Template_Tags {
 				</div>
 				<div class="premium-smart-listing__post-content-wrapper">
 					<div class="premium-smart-listing__post-title-wrapper"> <?php $this->render_post_title( $target, $key, 'premium-smart-listing__post-title' ); ?> </div>
-					<div <?php echo wp_kses_post( $this->get_render_attribute_string( $meta_key ) ); ?>> <?php Smart_List_Helper::render_smart_post_meta( 'featured', $settings, $post_id ); ?> </div>
+					<div <?php $this->print_render_attribute_string( $meta_key ); ?>> <?php Smart_List_Helper::render_smart_post_meta( 'featured', $settings, $post_id ); ?> </div>
 					<?php $this->get_post_content( $content_options ); ?>
 				</div>
 			</<?php echo wp_kses_post( $post_tag ); ?>>
@@ -1984,7 +1999,7 @@ class Premium_Template_Tags {
 			$this->add_render_attribute( $wrap_key, 'data-pa-badge-text', $per_item_text );
 		}
 		?>
-			<<?php echo wp_kses_post( $post_tag . ' ' . $this->get_render_attribute_string( $wrap_key ) ); ?>>
+			<<?php echo wp_kses_post( $post_tag ); ?> <?php $this->print_render_attribute_string( $wrap_key ); ?>>
 				<?php
 				if ( $show_thumbnail ) :
 					?>
@@ -2006,7 +2021,7 @@ class Premium_Template_Tags {
 						}
 						?>
 						<div class="premium-smart-listing__post-title-wrapper"> <?php $this->render_post_title( $target, $key, 'premium-smart-listing__post-title' ); ?>  </div>
-						<div <?php echo wp_kses_post( $this->get_render_attribute_string( $meta_key ) ); ?>> <?php Smart_List_Helper::render_smart_post_meta( 'post', $settings, $post_id ); ?> </div>
+						<div <?php $this->print_render_attribute_string( $meta_key ); ?>> <?php Smart_List_Helper::render_smart_post_meta( 'post', $settings, $post_id ); ?> </div>
 						<?php $this->get_post_content( $content_options ); ?>
 					</div>
 			</<?php echo wp_kses_post( $post_tag ); ?>>

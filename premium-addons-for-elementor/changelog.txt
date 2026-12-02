@@ -1,5 +1,12 @@
 == Changelog ==
 
+= 4.11.123 - 01/12/2026 =
+
+- Fixed: Improved code security enforcement.
+- Fixed: Carousel layout not working in Woo Products widget on WordPress 7.2.
+- Fixed: Some element styles dropped when edited through AI abilities.
+- Fixed: Invalid input schema for AI abilities that take no input.
+
 = 4.11.122 - 25/11/2026 =
 
 - Fixed: Improved code security enforcement.

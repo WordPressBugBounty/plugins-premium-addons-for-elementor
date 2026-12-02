@@ -149,7 +149,9 @@ class Update_Element_Settings implements Ability_Handler {
 		$element_type = '';
 		$route_error  = null;
 
-		$modify = function ( $element ) use ( $input_settings, $wrap_atomic, &$element_type, &$route_error ) {
+		$style_schema = self::get_style_schema();
+
+		$modify = function ( $element ) use ( $input_settings, $wrap_atomic, $style_schema, &$element_type, &$route_error ) {
 
 			$el_type      = isset( $element['elType'] ) ? $element['elType'] : '';
 			$widget_type  = isset( $element['widgetType'] ) ? $element['widgetType'] : '';
@@ -203,12 +205,10 @@ class Update_Element_Settings implements Ability_Handler {
 
 			foreach ( $input_settings as $key => $value ) {
 
-				$value = $wrap_atomic( $key, $value );
-
 				if ( in_array( $key, $content_keys, true ) ) {
-					$settings[ $key ] = $value;
+					$settings[ $key ] = $wrap_atomic( $key, $value );
 				} else {
-					$style_updates[ $key ] = $value;
+					$style_updates[ $key ] = $wrap_atomic( $key, self::coerce_style_value( $value, isset( $style_schema[ $key ] ) ? $style_schema[ $key ] : null ) );
 				}
 			}
 
@@ -303,6 +303,107 @@ class Update_Element_Settings implements Ability_Handler {
 			'success'      => true,
 			'element_id'   => $element_id,
 			'element_type' => $element_type,
+		);
+	}
+
+	/**
+	 * Elementor's atomic style schema, keyed by CSS prop name.
+	 *
+	 * @return array
+	 */
+	private static function get_style_schema() {
+
+		if ( ! class_exists( '\Elementor\Modules\AtomicWidgets\Styles\Style_Schema' ) ) {
+			return array();
+		}
+
+		$schema = \Elementor\Modules\AtomicWidgets\Styles\Style_Schema::get();
+
+		return is_array( $schema ) ? $schema : array();
+	}
+
+	/**
+	 * Shape a plain style value to the prop type the style schema declares.
+	 *
+	 * A bare number on a size prop (gap, width, padding…) must be a size envelope;
+	 * a number envelope there makes Elementor drop the whole local style class.
+	 *
+	 * @param mixed       $value     The input value.
+	 * @param object|null $prop_type The schema prop type for this CSS prop.
+	 *
+	 * @return mixed
+	 */
+	private static function coerce_style_value( $value, $prop_type ) {
+
+		if ( ! $prop_type || ( is_array( $value ) && isset( $value['$$type'] ) ) ) {
+			return $value;
+		}
+
+		if ( self::prop_accepts( $prop_type, 'size' ) ) {
+			$size = self::parse_size( $value );
+
+			if ( null !== $size ) {
+				return Helpers::atomic_size( $size['size'], $size['unit'] );
+			}
+		}
+
+		if ( self::prop_accepts( $prop_type, 'number' ) && is_string( $value ) && is_numeric( $value ) ) {
+			return $value + 0;
+		}
+
+		return $value;
+	}
+
+	/**
+	 * Whether a prop type, or any branch of a union prop type, has the given key.
+	 *
+	 * @param object $prop_type The prop type.
+	 * @param string $key       The prop type key (size, number, …).
+	 *
+	 * @return bool
+	 */
+	private static function prop_accepts( $prop_type, $key ) {
+
+		if ( method_exists( $prop_type, 'get_key' ) && $key === $prop_type::get_key() ) {
+			return true;
+		}
+
+		if ( ! method_exists( $prop_type, 'get_prop_types' ) ) {
+			return false;
+		}
+
+		foreach ( $prop_type->get_prop_types() as $branch ) {
+			if ( is_object( $branch ) && self::prop_accepts( $branch, $key ) ) {
+				return true;
+			}
+		}
+
+		return false;
+	}
+
+	/**
+	 * Read a number or a "12", "12px", "1.5em" string as a size.
+	 *
+	 * @param mixed $value The input value.
+	 *
+	 * @return array|null { size, unit } or null when the value is not a size.
+	 */
+	private static function parse_size( $value ) {
+
+		if ( is_int( $value ) || is_float( $value ) ) {
+			return array(
+				'size' => $value,
+				'unit' => 'px',
+			);
+		}
+
+		if ( ! is_string( $value ) || ! preg_match( '/^\s*(-?\d*\.?\d+)\s*([a-z%]*)\s*$/i', $value, $matches ) ) {
+			return null;
+		}
+
+		return array(
+			'size' => $matches[1] + 0,
+			'unit' => '' !== $matches[2] ? strtolower( $matches[2] ) : 'px',
 		);
 	}
 }

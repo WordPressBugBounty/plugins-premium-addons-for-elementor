@@ -5,7 +5,7 @@ Donate Link: https://premiumaddons.com/?utm_source=wp-repo&utm_medium=link&utm_c
 Requires at least: 6.6
 Tested Up To: 7.1
 Requires PHP: 7.4
-Stable Tag: 4.11.122
+Stable Tag: 4.11.123
 License: GPL v3.0
 License URI: https://opensource.org/licenses/GPL-3.0
 
@@ -278,6 +278,13 @@ Through the Patchstack Vulnerability Disclosure Program. The Patchstack team val
 14. Premium Progress Bar Widget
 
 == Changelog ==
+
+= 4.11.123 - 01/12/2026 =
+
+- Fixed: Improved code security enforcement.
+- Fixed: Carousel layout not working in Woo Products widget on WordPress 7.2.
+- Fixed: Some element styles dropped when edited through AI abilities.
+- Fixed: Invalid input schema for AI abilities that take no input.
 
 = 4.11.122 - 25/11/2026 =
 

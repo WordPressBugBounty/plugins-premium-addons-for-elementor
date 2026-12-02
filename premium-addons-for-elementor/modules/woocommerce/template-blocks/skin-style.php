@@ -928,7 +928,9 @@ abstract class Skin_Style {
 			)
 		);
 
-		echo '<div ' . wp_kses_post( $this->get_render_attribute_string( 'wrapper' ) ) . '>';
+		echo '<div ';
+		$this->print_render_attribute_string( 'wrapper' );
+		echo '>';
 	}
 
 	/**
@@ -969,7 +971,9 @@ abstract class Skin_Style {
 			);
 		}
 
-		echo '<div ' . wp_kses_post( $this->get_render_attribute_string( 'inner' ) ) . '>';
+		echo '<div ';
+		$this->print_render_attribute_string( 'inner' );
+		echo '>';
 
 		if ( 'carousel' === $settings['layout_type'] && 'above' === $settings['arrows_position'] ) {
 			echo '<div class="premium-carousel-arrows-wrapper"></div>';
@@ -1283,6 +1287,18 @@ abstract class Skin_Style {
 		}
 
 		return implode( ' ', $attributes );
+	}
+
+	/**
+	 * Print the render attribute string of an element.
+	 *
+	 * Values are already escaped with esc_attr(); passing them through
+	 * wp_kses_post() decodes the &quot; entities and breaks JSON attributes.
+	 *
+	 * @param array|string $element The element.
+	 */
+	public function print_render_attribute_string( $element ) {
+		echo $this->get_render_attribute_string( $element ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in get_render_attribute_string().
 	}
 
 	/**
