@@ -64,6 +64,12 @@ if ( ! class_exists( 'PA_Core' ) ) {
 
 			Addons_Integration::get_instance();
 
+			CustomWidgets\Manager::init();
+
+			if ( is_admin() ) {
+				\PremiumAddons\Admin\Includes\Custom_Widget_Dashboard::init();
+			}
+
 			$this->load_abilities();
 		}
 
@@ -202,10 +208,12 @@ if ( ! class_exists( 'PA_Core' ) ) {
 				foreach ( $site_ids as $site_id ) {
 					switch_to_blog( $site_id ); // phpcs:ignore WordPressVIPMinimum.Functions.RestrictedFunctions.switch_to_blog_switch_to_blog -- only the database context is needed to drop per-site tables and options.
 					self::uninstall_oauth();
+					CustomWidgets\Manager::uninstall();
 					restore_current_blog();
 				}
 			} else {
 				self::uninstall_oauth();
+				CustomWidgets\Manager::uninstall();
 			}
 
 			$api_url = 'https://feedbackpa.leap13.com/wp-json/uninstall/v2/add';

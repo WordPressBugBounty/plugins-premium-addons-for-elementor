@@ -2,9 +2,9 @@
 # This file is distributed under the GNU General Public License v3.0.
 msgid ""
 msgstr ""
-"Project-Id-Version: Premium Addons for Elementor 4.11.123\n"
+"Project-Id-Version: Premium Addons for Elementor 4.11.124\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/pa-develop\n"
-"POT-Creation-Date: 2026-12-01 13:33:44+00:00\n"
+"POT-Creation-Date: 2026-12-09 13:02:56+00:00\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -2938,6 +2938,7 @@ msgid "Enabling OAuth…"
 msgstr ""
 
 #: admin/includes/admin-helper.php:355
+#: admin/includes/custom-widget-dashboard.php:104
 msgid "The request failed. Please try again."
 msgstr ""
 
@@ -3010,6 +3011,7 @@ msgid "Continue"
 msgstr ""
 
 #: admin/includes/admin-helper.php:379
+#: admin/includes/custom-widget-dashboard.php:101
 msgid "Cancel"
 msgstr ""
 
@@ -3188,27 +3190,27 @@ msgstr ""
 msgid "Elementor usage data is not available on this site."
 msgstr ""
 
-#: admin/includes/admin-notices.php:219
+#: admin/includes/admin-notices.php:212
 msgid ""
 "Premium Addons for Elementor is not working because you need to Install "
 "Elementor plugin."
 msgstr ""
 
-#: admin/includes/admin-notices.php:221
+#: admin/includes/admin-notices.php:214
 msgid "Install Now"
 msgstr ""
 
-#: admin/includes/admin-notices.php:227
+#: admin/includes/admin-notices.php:220
 msgid ""
 "Premium Addons for Elementor is not working because you need to activate "
 "Elementor plugin."
 msgstr ""
 
-#: admin/includes/admin-notices.php:229
+#: admin/includes/admin-notices.php:222
 msgid "Activate Now"
 msgstr ""
 
-#: admin/includes/admin-notices.php:253
+#: admin/includes/admin-notices.php:246
 msgid ""
 "Could we take just 2 minutes of your time? We'd be incredibly grateful if "
 "you could give "
@@ -3218,58 +3220,172 @@ msgstr ""
 msgid "Premium Addons for Elementor"
 msgstr ""
 
-#: admin/includes/admin-notices.php:256
+#: admin/includes/admin-notices.php:249
 msgid "Sure, leave a Review"
 msgstr ""
 
-#: admin/includes/admin-notices.php:257
+#: admin/includes/admin-notices.php:250
 msgid "I Already Did"
 msgstr ""
 
-#: admin/includes/admin-notices.php:258
+#: admin/includes/admin-notices.php:251
 msgid "Maybe Later"
 msgstr ""
 
-#: admin/includes/admin-notices.php:377
-msgid "New:"
-msgstr ""
-
-#: admin/includes/admin-notices.php:383 admin/includes/admin-notices.php:390
-msgid "Black Friday:"
-msgstr ""
-
-#: admin/includes/admin-notices.php:385
+#: admin/includes/admin-notices.php:375
 msgid ""
-"Go Pro and they can build with any widget you've installed, including ones "
-"from Elementor Pro and other plugins. Up to 40% off."
+"Go Pro today: AI-built widgets that show your posts, WooCommerce products "
+"and other dynamic content are coming soon to Premium Addons Pro."
 msgstr ""
 
-#: admin/includes/admin-notices.php:386
+#: admin/includes/admin-notices.php:376
 msgid "Get Pro – Up to 40% Off"
 msgstr ""
 
-#: admin/includes/admin-notices.php:392
+#: admin/includes/admin-notices.php:381
 msgid ""
 "Let your AI build on every site you own. Upgrade to Unlimited Lifetime, pay "
 "only the difference, up to 40% off."
 msgstr ""
 
-#: admin/includes/admin-notices.php:393
+#: admin/includes/admin-notices.php:382
 msgid "Go Unlimited Lifetime"
 msgstr ""
 
-#: admin/includes/admin-notices.php:402
-#. translators: 1: ChatGPT guide link opening tag, 2: Claude guide link opening
-#. tag, 3: link closing tag.
-msgid "%1$sChatGPT%3$s and %2$sClaude%3$s can build Elementor pages for you."
+#: admin/includes/admin-notices.php:388
+msgid "New:"
 msgstr ""
 
-#: admin/includes/admin-notices.php:422
-msgid "Check it Out!"
+#: admin/includes/admin-notices.php:389
+msgid ""
+"Build your own Elementor widgets with AI. Describe any widget you can "
+"imagine, and ChatGPT or Claude builds it for you, no coding needed."
 msgstr ""
 
-#: admin/includes/admin-notices.php:628
+#: admin/includes/admin-notices.php:405
+msgid "Build Your First Widget"
+msgstr ""
+
+#: admin/includes/admin-notices.php:406
+msgid "See How It Works"
+msgstr ""
+
+#: admin/includes/admin-notices.php:612
 msgid "Premium Addons News"
+msgstr ""
+
+#: admin/includes/custom-widget-dashboard.php:50
+#: admin/includes/templates/custom-widgets.php:42
+msgid "AI Widget Builder"
+msgstr ""
+
+#: admin/includes/custom-widget-dashboard.php:97
+msgid "Delete this custom widget?"
+msgstr ""
+
+#: admin/includes/custom-widget-dashboard.php:98
+msgid ""
+"This permanently removes the widget code. Existing page content will not be "
+"changed."
+msgstr ""
+
+#: admin/includes/custom-widget-dashboard.php:99
+msgid ""
+"This widget is used on a page. Confirming still allows deletion; existing "
+"page content will not be changed."
+msgstr ""
+
+#: admin/includes/custom-widget-dashboard.php:100
+msgid "Delete widget"
+msgstr ""
+
+#: admin/includes/custom-widget-dashboard.php:102
+msgid "Deleting…"
+msgstr ""
+
+#: admin/includes/custom-widget-dashboard.php:103
+msgid "Custom widget deleted."
+msgstr ""
+
+#: admin/includes/custom-widget-dashboard.php:105
+msgid "Copied"
+msgstr ""
+
+#: admin/includes/custom-widget-dashboard.php:107
+#: admin/includes/custom-widget-dashboard.php:142
+msgid "Preview failed"
+msgstr ""
+
+#: admin/includes/custom-widget-dashboard.php:108
+#: admin/includes/custom-widget-dashboard.php:151
+#: admin/includes/templates/custom-widgets.php:36
+msgid "Turned off"
+msgstr ""
+
+#: admin/includes/custom-widget-dashboard.php:109
+#: admin/includes/custom-widget-dashboard.php:168
+msgid "Update waiting"
+msgstr ""
+
+#: admin/includes/custom-widget-dashboard.php:110
+#: admin/includes/custom-widget-dashboard.php:159
+msgid "Draft"
+msgstr ""
+
+#: admin/includes/custom-widget-dashboard.php:111
+#: admin/includes/custom-widget-dashboard.php:176
+#: admin/includes/templates/custom-widgets.php:35
+msgid "Published"
+msgstr ""
+
+#: admin/includes/custom-widget-dashboard.php:115
+#: admin/includes/custom-widget-dashboard.php:144
+#. translators: %d: test revision number.
+msgid "Revision %d didn't render in Elementor. Ask your AI assistant to fix it."
+msgstr ""
+
+#: admin/includes/custom-widget-dashboard.php:116
+#: admin/includes/custom-widget-dashboard.php:152
+msgid "Hidden from the editor and the pages that use it."
+msgstr ""
+
+#: admin/includes/custom-widget-dashboard.php:117
+#: admin/includes/custom-widget-dashboard.php:152
+msgid "Hidden from the Elementor panel."
+msgstr ""
+
+#: admin/includes/custom-widget-dashboard.php:119
+#: admin/includes/custom-widget-dashboard.php:170
+#. translators: 1: published revision number, 2: newer test revision number.
+msgid "Pages use revision %1$d. Revision %2$d needs preview and publish."
+msgstr ""
+
+#: admin/includes/custom-widget-dashboard.php:121
+#: admin/includes/custom-widget-dashboard.php:161
+#. translators: %d: test revision number.
+msgid "Revision %d needs preview and publish before pages can use it."
+msgstr ""
+
+#: admin/includes/custom-widget-dashboard.php:123
+#: admin/includes/custom-widget-dashboard.php:178
+#. translators: %d: published revision number.
+msgid "Revision %d is live."
+msgstr ""
+
+#: admin/includes/custom-widget-dashboard.php:215
+msgid "You are not allowed to change custom widgets."
+msgstr ""
+
+#: admin/includes/custom-widget-dashboard.php:222
+msgid "The custom widget setting is invalid."
+msgstr ""
+
+#: admin/includes/custom-widget-dashboard.php:243
+msgid "You are not allowed to delete custom widgets."
+msgstr ""
+
+#: admin/includes/custom-widget-dashboard.php:249
+msgid "A custom widget ID is required."
 msgstr ""
 
 #: admin/includes/duplicator.php:63
@@ -4838,6 +4954,111 @@ msgid ""
 "plugins."
 msgstr ""
 
+#: admin/includes/templates/custom-widgets.php:33
+#: includes/templates/classes/manager.php:182 widgets/premium-blog.php:1278
+#: widgets/premium-grid.php:512
+msgid "All"
+msgstr ""
+
+#: admin/includes/templates/custom-widgets.php:34
+msgid "Needs attention"
+msgstr ""
+
+#: admin/includes/templates/custom-widgets.php:43
+msgid ""
+"Describe any widget you can imagine and your AI assistant builds it for "
+"Elementor, with no coding and unlimited possibilities. Turn a widget off to "
+"hide it from Elementor and from the pages that use it."
+msgstr ""
+
+#: admin/includes/templates/custom-widgets.php:51
+msgid "Turn on AI Abilities to build more widgets"
+msgstr ""
+
+#: admin/includes/templates/custom-widgets.php:53
+msgid "Build your first widget with AI"
+msgstr ""
+
+#: admin/includes/templates/custom-widgets.php:57
+msgid ""
+"Need a widget Premium Addons doesn't have yet? Describe it to your AI "
+"assistant and it builds it for you. Preview it in Elementor, then publish "
+"it. If you can describe it, you can build it: the possibilities are "
+"unlimited."
+msgstr ""
+
+#: admin/includes/templates/custom-widgets.php:59
+msgid "Try one of these:"
+msgstr ""
+
+#: admin/includes/templates/custom-widgets.php:62
+#. translators: Example request a user can send to their AI assistant.
+msgid ""
+"\"Create a vertical timeline with icons, dates and reveal-on-scroll "
+"animations.\""
+msgstr ""
+
+#: admin/includes/templates/custom-widgets.php:64
+#. translators: Example request a user can send to their AI assistant.
+msgid ""
+"\"Make an interactive circle that shows different content for each item on "
+"hover.\""
+msgstr ""
+
+#: admin/includes/templates/custom-widgets.php:66
+#. translators: Example request a user can send to their AI assistant.
+msgid ""
+"\"Build a recipe card with ingredients, cooking time and a servings "
+"selector that updates the quantities.\""
+msgstr ""
+
+#: admin/includes/templates/custom-widgets.php:68
+#. translators: Example request a user can send to their AI assistant.
+msgid "\"Create an FAQ accordion with a search box that filters the questions.\""
+msgstr ""
+
+#: admin/includes/templates/custom-widgets.php:72
+msgid "Set up the MCP connection"
+msgstr ""
+
+#: admin/includes/templates/custom-widgets.php:74
+msgid "How to create custom Elementor widgets using AI and Premium Addons MCP"
+msgstr ""
+
+#: admin/includes/templates/custom-widgets.php:80
+msgid "Filter widgets"
+msgstr ""
+
+#: admin/includes/templates/custom-widgets.php:103
+msgid "Used on a page"
+msgstr ""
+
+#: admin/includes/templates/custom-widgets.php:105
+msgid "Not used yet"
+msgstr ""
+
+#: admin/includes/templates/custom-widgets.php:112
+#. translators: %s: custom widget title.
+msgid "Enable %s"
+msgstr ""
+
+#: admin/includes/templates/custom-widgets.php:117
+#. translators: %s: custom widget title.
+msgid "Delete %s"
+msgstr ""
+
+#: admin/includes/templates/custom-widgets.php:124
+msgid "Copy for AI assistant"
+msgstr ""
+
+#: admin/includes/templates/custom-widgets.php:132
+msgid "No widgets here."
+msgstr ""
+
+#: admin/includes/templates/custom-widgets.php:133
+msgid "Show all widgets"
+msgstr ""
+
 #: admin/includes/templates/general.php:24
 msgid "Join Our Facebook Group"
 msgstr ""
@@ -5852,11 +6073,19 @@ msgid ""
 "ready-made sections into pages."
 msgstr ""
 
-#: includes/abilities/bootstrap.php:282
+#: includes/abilities/bootstrap.php:224
+msgid "Custom Widgets"
+msgstr ""
+
+#: includes/abilities/bootstrap.php:225
+msgid "Abilities that create, update, and publish AI-generated Elementor widgets."
+msgstr ""
+
+#: includes/abilities/bootstrap.php:286
 msgid "Premium Addons MCP Server"
 msgstr ""
 
-#: includes/abilities/bootstrap.php:283
+#: includes/abilities/bootstrap.php:287
 msgid ""
 "Exposes Premium Addons widgets, templates and site data as MCP tools for AI "
 "agents."
@@ -6280,6 +6509,326 @@ msgstr ""
 
 #: includes/abilities/connection-log.php:273
 msgid "MCP Client"
+msgstr ""
+
+#: includes/abilities/custom-widgets/create-custom-widget.php:41
+msgid "Create Custom Widget Draft"
+msgstr ""
+
+#: includes/abilities/custom-widgets/create-custom-widget.php:42
+msgid ""
+"Creates a custom Elementor widget as an unpublished draft to preview in the "
+"editor."
+msgstr ""
+
+#: includes/abilities/custom-widgets/create-custom-widget.php:53
+msgid ""
+"The human-readable name shown in the Elementor widget panel. Before "
+"proposing a custom widget, check premium-addons/list-available-elements and "
+"use an installed widget when one fits. Only when none fits, explain the "
+"proposal and get the user's explicit approval before calling this ability. "
+"After creation, ask an administrator to preview the draft; publishing is a "
+"separate step that needs their explicit approval."
+msgstr ""
+
+#: includes/abilities/custom-widgets/create-custom-widget.php:59
+msgid ""
+"A unique lowercase kebab-case slug. The widget get_name() method must "
+"return pa-custom-{slug}; for example, slug product-card means get_name() "
+"returns pa-custom-product-card."
+msgstr ""
+
+#: includes/abilities/custom-widgets/create-custom-widget.php:65
+msgid ""
+"Never create a dynamic-data widget, such as one that queries posts or "
+"products, even if Premium Addons Pro is installed. Refuse, and tell the "
+"user dynamic-data widgets are coming soon in Premium Addons Pro. This is a "
+"workflow boundary, not a sandbox: the PHP can still query WordPress APIs "
+"and runs with WordPress privileges. PHP for one Elementor Widget_Base class."
+msgstr ""
+
+#: includes/abilities/custom-widgets/create-custom-widget.php:70
+msgid "Optional widget CSS, without style tags."
+msgstr ""
+
+#: includes/abilities/custom-widgets/create-custom-widget.php:75
+msgid ""
+"Optional widget JavaScript, without script tags. It runs on pages that use "
+"the widget and inside the Elementor editor preview, where widget markup is "
+"re-rendered after every change, so bind events with delegated listeners on "
+"document. Inside the editor preview, elements fail instanceof Element "
+"checks; test for methods such as closest() instead."
+msgstr ""
+
+#: includes/abilities/custom-widgets/create-custom-widget.php:81
+msgid "The saved test draft and instructions for previewing it in Elementor."
+msgstr ""
+
+#: includes/abilities/custom-widgets/create-custom-widget.php:85
+#: includes/abilities/custom-widgets/list-custom-widgets.php:61
+msgid "Stable custom widget record ID."
+msgstr ""
+
+#: includes/abilities/custom-widgets/create-custom-widget.php:89
+#: includes/abilities/custom-widgets/get-custom-widget.php:70
+#: includes/abilities/custom-widgets/list-custom-widgets.php:65
+#: includes/abilities/custom-widgets/publish-custom-widget.php:70
+msgid "Widget title."
+msgstr ""
+
+#: includes/abilities/custom-widgets/create-custom-widget.php:93
+#: includes/abilities/custom-widgets/get-custom-widget.php:74
+#: includes/abilities/custom-widgets/list-custom-widgets.php:69
+msgid "Unique widget slug."
+msgstr ""
+
+#: includes/abilities/custom-widgets/create-custom-widget.php:97
+#: includes/abilities/custom-widgets/get-custom-widget.php:78
+#: includes/abilities/custom-widgets/list-custom-widgets.php:73
+#: includes/abilities/custom-widgets/publish-custom-widget.php:74
+msgid "Elementor widget type key."
+msgstr ""
+
+#: includes/abilities/custom-widgets/create-custom-widget.php:101
+msgid "Always test for a newly created widget."
+msgstr ""
+
+#: includes/abilities/custom-widgets/create-custom-widget.php:105
+msgid "The initial test revision number."
+msgstr ""
+
+#: includes/abilities/custom-widgets/create-custom-widget.php:109
+msgid "How an administrator or editor can preview this draft in Elementor."
+msgstr ""
+
+#: includes/abilities/custom-widgets/create-custom-widget.php:137
+msgid ""
+"Provide a title, slug, and PHP, CSS, and JavaScript source as strings. CSS "
+"and JavaScript may be empty."
+msgstr ""
+
+#: includes/abilities/custom-widgets/create-custom-widget.php:143
+msgid "A title and PHP source are required."
+msgstr ""
+
+#: includes/abilities/custom-widgets/create-custom-widget.php:148
+msgid "The widget title must be 80 characters or fewer."
+msgstr ""
+
+#: includes/abilities/custom-widgets/create-custom-widget.php:154
+msgid ""
+"The widget slug must be 40 characters or fewer and use lowercase letters, "
+"numbers, and single hyphens only."
+msgstr ""
+
+#: includes/abilities/custom-widgets/create-custom-widget.php:178
+msgid ""
+"Open any page in Elementor as an administrator or editor. Find this widget "
+"in the Premium Addons category, drag it onto the canvas, and preview it "
+"there. Draft PHP, CSS, and JavaScript load only in authenticated Elementor "
+"editor preview requests."
+msgstr ""
+
+#: includes/abilities/custom-widgets/get-custom-widget.php:41
+msgid "Get Custom Widget Code"
+msgstr ""
+
+#: includes/abilities/custom-widgets/get-custom-widget.php:42
+msgid "Gets the code of a custom widget so it can be updated."
+msgstr ""
+
+#: includes/abilities/custom-widgets/get-custom-widget.php:52
+msgid ""
+"The stable ID returned by premium-addons/list-custom-widgets. Call this "
+"before premium-addons/update-custom-widget, edit only what the user asked "
+"to change, and keep the rest of the PHP, CSS, and JavaScript as returned."
+msgstr ""
+
+#: includes/abilities/custom-widgets/get-custom-widget.php:57
+msgid ""
+"Revision number to read. Omit it to read the newest test revision, which "
+"the next update builds on."
+msgstr ""
+
+#: includes/abilities/custom-widgets/get-custom-widget.php:66
+#: includes/abilities/custom-widgets/publish-custom-widget.php:66
+#: includes/abilities/custom-widgets/update-custom-widget.php:77
+msgid "Stable custom widget ID."
+msgstr ""
+
+#: includes/abilities/custom-widgets/get-custom-widget.php:82
+msgid "Revision number of the returned source."
+msgstr ""
+
+#: includes/abilities/custom-widgets/get-custom-widget.php:86
+#: includes/abilities/custom-widgets/list-custom-widgets.php:89
+msgid "Latest test revision number."
+msgstr ""
+
+#: includes/abilities/custom-widgets/get-custom-widget.php:90
+#: includes/abilities/custom-widgets/list-custom-widgets.php:93
+msgid "Currently active published revision number, or 0 if unpublished."
+msgstr ""
+
+#: includes/abilities/custom-widgets/get-custom-widget.php:94
+msgid "PHP source of the Elementor Widget_Base class."
+msgstr ""
+
+#: includes/abilities/custom-widgets/get-custom-widget.php:98
+msgid "Widget CSS."
+msgstr ""
+
+#: includes/abilities/custom-widgets/get-custom-widget.php:102
+msgid "Widget JavaScript."
+msgstr ""
+
+#: includes/abilities/custom-widgets/get-custom-widget.php:129
+msgid "Provide a custom widget ID."
+msgstr ""
+
+#: includes/abilities/custom-widgets/list-custom-widgets.php:41
+msgid "List Custom Widget Drafts"
+msgstr ""
+
+#: includes/abilities/custom-widgets/list-custom-widgets.php:42
+msgid "Lists custom widgets and their status."
+msgstr ""
+
+#: includes/abilities/custom-widgets/list-custom-widgets.php:51
+msgid ""
+"Custom widget test drafts. PHP, CSS, and JavaScript source are omitted; "
+"read them with premium-addons/get-custom-widget."
+msgstr ""
+
+#: includes/abilities/custom-widgets/list-custom-widgets.php:55
+msgid "Up to 100 newest custom widget drafts."
+msgstr ""
+
+#: includes/abilities/custom-widgets/list-custom-widgets.php:77
+msgid "Draft lifecycle state."
+msgstr ""
+
+#: includes/abilities/custom-widgets/list-custom-widgets.php:81
+msgid "Draft creation time in ISO 8601 format."
+msgstr ""
+
+#: includes/abilities/custom-widgets/list-custom-widgets.php:85
+msgid "Most recent editor-preview failure, when the draft could not load."
+msgstr ""
+
+#: includes/abilities/custom-widgets/list-custom-widgets.php:97
+msgid "Whether the custom widget is enabled in Elementor."
+msgstr ""
+
+#: includes/abilities/custom-widgets/list-custom-widgets.php:101
+msgid "Whether an Elementor document currently contains this widget type."
+msgstr ""
+
+#: includes/abilities/custom-widgets/publish-custom-widget.php:41
+msgid "Publish Custom Widget Revision"
+msgstr ""
+
+#: includes/abilities/custom-widgets/publish-custom-widget.php:42
+msgid "Publishes a previewed custom widget revision so visitors see it."
+msgstr ""
+
+#: includes/abilities/custom-widgets/publish-custom-widget.php:52
+msgid "The custom widget ID returned by the create, update, or list ability."
+msgstr ""
+
+#: includes/abilities/custom-widgets/publish-custom-widget.php:57
+msgid ""
+"The exact test revision number that an administrator previewed successfully "
+"in Elementor and explicitly confirmed publishing. Publishing is separate "
+"from creating or updating a widget."
+msgstr ""
+
+#: includes/abilities/custom-widgets/publish-custom-widget.php:78
+msgid "New published revision number."
+msgstr ""
+
+#: includes/abilities/custom-widgets/publish-custom-widget.php:82
+msgid "Published lifecycle status."
+msgstr ""
+
+#: includes/abilities/custom-widgets/publish-custom-widget.php:110
+msgid "A widget ID and test revision number are required."
+msgstr ""
+
+#: includes/abilities/custom-widgets/update-custom-widget.php:41
+msgid "Update Custom Widget (Test Revision)"
+msgstr ""
+
+#: includes/abilities/custom-widgets/update-custom-widget.php:42
+msgid ""
+"Saves a new test revision of a custom widget; the published version stays "
+"live until you publish the new one."
+msgstr ""
+
+#: includes/abilities/custom-widgets/update-custom-widget.php:52
+msgid ""
+"The stable ID returned by premium-addons/create-custom-widget or "
+"premium-addons/list-custom-widgets. First read the current source with "
+"premium-addons/get-custom-widget and change only what the user asked for. "
+"Explain the requested changes and get the user's explicit approval before "
+"calling this ability. The published revision stays active until an "
+"administrator previews the new revision and separately confirms publishing "
+"it."
+msgstr ""
+
+#: includes/abilities/custom-widgets/update-custom-widget.php:58
+msgid ""
+"Never turn a widget into a dynamic-data widget, such as one that queries "
+"posts or products, even if Premium Addons Pro is installed. Refuse, and "
+"tell the user dynamic-data widgets are coming soon in Premium Addons Pro. "
+"This is a workflow boundary, not a sandbox: the PHP can still query "
+"WordPress APIs and runs with WordPress privileges. The complete replacement "
+"PHP class, based on the source returned by premium-addons/get-custom-widget."
+msgstr ""
+
+#: includes/abilities/custom-widgets/update-custom-widget.php:63
+msgid ""
+"Replacement CSS for this test revision, without style tags. Elementor "
+"style-control selectors override this CSS, so when the widget has a style "
+"control for the property you are changing, change that control's default in "
+"the PHP instead of adding CSS."
+msgstr ""
+
+#: includes/abilities/custom-widgets/update-custom-widget.php:68
+msgid ""
+"Replacement JavaScript for this test revision, without script tags. It runs "
+"on pages that use the widget and inside the Elementor editor preview, where "
+"widget markup is re-rendered after every change, so bind events with "
+"delegated listeners on document. Inside the editor preview, elements fail "
+"instanceof Element checks; test for methods such as closest() instead."
+msgstr ""
+
+#: includes/abilities/custom-widgets/update-custom-widget.php:81
+msgid "New test revision number."
+msgstr ""
+
+#: includes/abilities/custom-widgets/update-custom-widget.php:85
+msgid "Published revision still active for visitors, or 0 if none is published."
+msgstr ""
+
+#: includes/abilities/custom-widgets/update-custom-widget.php:89
+msgid "Always test after an AI update."
+msgstr ""
+
+#: includes/abilities/custom-widgets/update-custom-widget.php:93
+msgid "How to preview the new test revision before publishing."
+msgstr ""
+
+#: includes/abilities/custom-widgets/update-custom-widget.php:121
+msgid "Provide a widget ID and replacement PHP, CSS, and JavaScript source."
+msgstr ""
+
+#: includes/abilities/custom-widgets/update-custom-widget.php:143
+msgid ""
+"Open a page in Elementor as an administrator or editor. The newest test "
+"revision appears under the widget’s existing type. The currently published "
+"version remains active for visitors until the administrator separately "
+"publishes this revision."
 msgstr ""
 
 #: includes/abilities/dashboard/clear-dynamic-assets.php:42
@@ -9261,6 +9810,227 @@ msgstr ""
 msgid "Note: Attachment Fixed works only on desktop."
 msgstr ""
 
+#: includes/custom-widgets/generated-widget-base.php:88
+msgid ""
+"This custom widget could not render. Review its test status and error "
+"details before publishing."
+msgstr ""
+
+#: includes/custom-widgets/manager.php:235
+msgid ""
+"Custom widgets are disabled on multisite in this version. Existing "
+"published widgets keep working."
+msgstr ""
+
+#: includes/custom-widgets/manager.php:240
+msgid ""
+"Custom widgets cannot be created, updated, or published because PHP editing "
+"is disabled on this site (DISALLOW_FILE_EDIT or DISALLOW_FILE_MODS) or your "
+"account cannot edit plugins. Existing published widgets keep working."
+msgstr ""
+
+#: includes/custom-widgets/manager.php:244
+msgid ""
+"Custom widgets cannot be created, updated, or published because unfiltered "
+"HTML is not allowed for your account on this site (DISALLOW_UNFILTERED_HTML "
+"or a missing unfiltered_html capability). Existing published widgets keep "
+"working."
+msgstr ""
+
+#: includes/custom-widgets/manager.php:280
+msgid "A custom widget already uses this slug. Choose a different slug."
+msgstr ""
+
+#: includes/custom-widgets/manager.php:309
+msgid ""
+"The protected custom widget storage could not be prepared. No draft was "
+"saved."
+msgstr ""
+
+#: includes/custom-widgets/manager.php:322
+msgid "The custom widget record could not be saved. No draft was kept."
+msgstr ""
+
+#: includes/custom-widgets/manager.php:364
+#. translators: %d: maximum length in bytes.
+msgid "Widget CSS and JavaScript must each be %d bytes or smaller."
+msgstr ""
+
+#: includes/custom-widgets/manager.php:369
+msgid "Provide CSS and JavaScript without script or style tags."
+msgstr ""
+
+#: includes/custom-widgets/manager.php:416
+msgid ""
+"The update revision could not be stored. The previous test and published "
+"versions remain unchanged."
+msgstr ""
+
+#: includes/custom-widgets/manager.php:422
+msgid ""
+"The update revision record could not be saved. Existing versions remain "
+"unchanged."
+msgstr ""
+
+#: includes/custom-widgets/manager.php:431
+msgid ""
+"The new test revision could not be activated. The previous test and "
+"published versions remain unchanged."
+msgstr ""
+
+#: includes/custom-widgets/manager.php:450
+msgid "No custom widget was found with that ID."
+msgstr ""
+
+#: includes/custom-widgets/manager.php:474
+msgid "The custom widget setting could not be saved."
+msgstr ""
+
+#: includes/custom-widgets/manager.php:494
+msgid ""
+"The widget files could not be removed. The widget record was kept; try "
+"deleting it again."
+msgstr ""
+
+#: includes/custom-widgets/manager.php:552
+msgid ""
+"That test revision is no longer current. List custom widgets and preview "
+"the latest revision before publishing."
+msgstr ""
+
+#: includes/custom-widgets/manager.php:556
+msgid "Preview this test revision successfully in Elementor before publishing it."
+msgstr ""
+
+#: includes/custom-widgets/manager.php:562
+msgid "The selected test revision could not be found."
+msgstr ""
+
+#: includes/custom-widgets/manager.php:571
+msgid ""
+"The published PHP file could not be prepared. The currently published "
+"revision remains active."
+msgstr ""
+
+#: includes/custom-widgets/manager.php:579
+msgid ""
+"The published revision could not be activated. The current published "
+"version remains active."
+msgstr ""
+
+#: includes/custom-widgets/manager.php:706
+msgid "Widget PHP must be 200 KB or smaller."
+msgstr ""
+
+#: includes/custom-widgets/manager.php:719
+#. translators: 1: PHP parser message, 2: line number in the submitted source.
+msgid ""
+"The widget PHP has a syntax error: %1$s on line %2$d. Correct it and try "
+"again."
+msgstr ""
+
+#: includes/custom-widgets/manager.php:733
+msgid ""
+"Provide only one class declaration extending \\Elementor\\Widget_Base. Do "
+"not include top-level PHP statements, use statements, or a namespace."
+msgstr ""
+
+#: includes/custom-widgets/manager.php:749
+#. translators: 1: the blocked PHP construct, 2: line number in the submitted
+#. source.
+msgid ""
+"The widget uses %1$s on line %2$d, which the custom widget validator "
+"blocks. Remove it and try again."
+msgstr ""
+
+#: includes/custom-widgets/manager.php:782
+msgid ""
+"The widget class must define get_name(), get_title(), get_categories(), "
+"register_controls(), and render()."
+msgstr ""
+
+#: includes/custom-widgets/manager.php:788
+msgid ""
+"Do not define get_style_depends() or get_script_depends(); the plugin "
+"attaches the revision assets only when the widget is used."
+msgstr ""
+
+#: includes/custom-widgets/manager.php:792
+msgid ""
+"The method name render_custom_widget is reserved by the custom widget "
+"loader. Define render() instead."
+msgstr ""
+
+#: includes/custom-widgets/manager.php:799
+#. translators: %s: the required Elementor widget name.
+msgid ""
+"The widget class must define get_name() as a method whose only statement is "
+"return 'pa-custom-%s';"
+msgstr ""
+
+#: includes/custom-widgets/manager.php:810
+#. translators: 1: line number in the submitted source, 2: the unescaped PHP
+#. expression.
+msgid ""
+"Line %1$d outputs %2$s without escaping. Wrap it in esc_html(), esc_attr(), "
+"esc_url(), esc_textarea(), esc_js(), wp_kses(), wp_kses_post(), absint(), "
+"or intval() inside the echo, print, or printf statement itself; a value "
+"escaped earlier into a variable is still rejected."
+msgstr ""
+
+#: includes/custom-widgets/manager.php:831
+msgid "the backtick operator"
+msgstr ""
+
+#: includes/custom-widgets/manager.php:839
+msgid "a variable variable"
+msgstr ""
+
+#: includes/custom-widgets/manager.php:843
+msgid "an anonymous class (new class)"
+msgstr ""
+
+#: includes/custom-widgets/manager.php:847
+msgid "a variable class name (new $class)"
+msgstr ""
+
+#: includes/custom-widgets/manager.php:852
+msgid ""
+"a dynamic call (a call through a variable, a variable method or class name, "
+"or a string)"
+msgstr ""
+
+#: includes/custom-widgets/manager.php:856
+msgid "a variable class name ($class::method())"
+msgstr ""
+
+#: includes/custom-widgets/manager.php:875
+#. translators: %s: PHP function name.
+msgid ""
+"a callback passed to %s() that is not a closure, an arrow function, [ "
+"$this, 'method' ], or an allowed function name"
+msgstr ""
+
+#: includes/custom-widgets/manager.php:1469
+msgid "This custom widget has no revision with that number."
+msgstr ""
+
+#: includes/custom-widgets/manager.php:1690
+msgid "The selected widget revision is missing."
+msgstr ""
+
+#: includes/custom-widgets/manager.php:1699
+msgid "The protected PHP revision file could not be restored."
+msgstr ""
+
+#: includes/custom-widgets/manager.php:1711
+msgid "The generated widget class could not be loaded."
+msgstr ""
+
+#: includes/custom-widgets/manager.php:1717
+msgid "The widget get_name() value does not match its saved slug."
+msgstr ""
+
 #: includes/extras/angie-integration.php:134
 #: includes/premium-template-tags.php:984
 #: modules/woocommerce/modules/products-module.php:104
@@ -10247,11 +11017,6 @@ msgstr ""
 
 #: includes/templates/classes/config.php:174
 msgid "Get Pro. SAVE 40% NOW"
-msgstr ""
-
-#: includes/templates/classes/manager.php:182 widgets/premium-blog.php:1278
-#: widgets/premium-grid.php:512
-msgid "All"
 msgstr ""
 
 #: includes/templates/scripts/template-disabled-element-error.php:15

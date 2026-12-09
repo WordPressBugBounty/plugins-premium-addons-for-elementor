@@ -3,9 +3,9 @@ Contributors: Leap13, Rimoun
 Tags: elementor addons, elementor widgets, elementor templates, AI, mcp
 Donate Link: https://premiumaddons.com/?utm_source=wp-repo&utm_medium=link&utm_campaign=readme
 Requires at least: 6.6
-Tested Up To: 7.1
+Tested Up To: 7.2
 Requires PHP: 7.4
-Stable Tag: 4.11.123
+Stable Tag: 4.11.124
 License: GPL v3.0
 License URI: https://opensource.org/licenses/GPL-3.0
 
@@ -15,7 +15,7 @@ License URI: https://opensource.org/licenses/GPL-3.0
 
 Build faster in [Elementor](https://wordpress.org/plugins/elementor/) with 90+ Elementor widgets and addons, 600+ ready-made Elementor templates, without writing code. Premium Addons powers 600,000+ websites with the Elementor carousel, mega menu, blog posts list and slider, WooCommerce widgets, display conditions, AJAX search, testimonials, pricing tables and much more.
 
-It is also the only Elementor addon built for AI agents. Connect Claude, ChatGPT, Cursor, Elementor's Angie or any MCP (Model Context Protocol) client and let it build pages on your real site, insert and customize every Premium Addons widget and addon, and pull sections from the templates library. You connect it with one click over OAuth and never touch an API key.
+It is also the only Elementor addon built for AI agents. Connect Claude, ChatGPT, Cursor, Elementor's Angie or any MCP (Model Context Protocol) client and let it build pages on your real site, insert and customize every Premium Addons widget and addon, and pull sections from the templates library. You connect it with one click over OAuth and never touch an API key. And when the widget you need doesn't exist yet, your AI agent builds it for you: describe it, preview it, publish it. If you can describe it, you can build it.
 
 [**Check Elementor Widgets & Addons Demo Pages**](https://premiumaddons.com/?utm_source=wp-repo&utm_medium=link&utm_campaign=readme&utm_content=demos) | [**Watch AI Agents Build Elementor Pages**](https://premiumaddons.com/elementor-mcp-and-ai-abilities/?utm_source=wp-repo&utm_medium=link&utm_campaign=readme&utm_content=ai)
 
@@ -34,6 +34,9 @@ Setup guides: [Connect ChatGPT to Your WordPress/Elementor Website](https://prem
 Watch the video tutorial: connect Claude, ChatGPT or Cursor and build Elementor pages with Premium Addons MCP and AI Abilities.
 
 https://www.youtube.com/watch?v=f1XB6s3TsV4
+
+### AI Widget Builder: Create Custom Elementor Widgets with AI, Unlimited Possibilities
+Need a widget no plugin has yet? Describe it, and Claude, ChatGPT or any connected AI agent builds a custom Elementor widget for you, with its own content and style controls, no coding needed. Timelines, interactive circles, recipe cards and searchable FAQs: if you can describe it, you can build it, so the possibilities are unlimited. Every new widget starts as a test draft you preview in the Elementor editor, and goes live only after you approve publishing it. Manage your widgets from Premium Addons > AI Widget Builder: check their status, turn them off or delete them. The AI Widget Builder is included in the free plugin. Widgets that show posts, WooCommerce products and other dynamic content are coming soon to Premium Addons Pro. [How to Create Custom Elementor Widgets with AI](https://premiumaddons.com/docs/create-custom-elementor-widgets-with-ai/?utm_source=wp-repo&utm_medium=link&utm_campaign=readme&utm_content=ai-widget-builder)
 
 ### Elementor Mega Menu & Mobile Menu Builder
 Build responsive navigation menus and mega menus with four layouts, Elementor templates inside dropdowns, badges, icons and dozens of style options. Pair it with the Mobile Menu widget for an off-canvas mobile navigation in a few clicks. [Mega Menu Demo](https://premiumaddons.com/elementor-mega-menu-widget/?utm_source=wp-repo&utm_medium=link&utm_campaign=readme&utm_content=mega-menu) | [Mobile Menu Demo](https://premiumaddons.com/elementor-mobile-menu-widget/?utm_source=wp-repo&utm_medium=link&utm_campaign=readme&utm_content=mobile-menu)
@@ -58,6 +61,7 @@ Browse, preview and insert container blocks and full landing page templates from
 - 90+ Free and Pro Elementor Widgets and Addons
 - 600+ Ready-made Elementor Container and Full Page Templates
 - 37+ AI Abilities (MCP Tools) to build and customize Elementor pages
+- AI Widget Builder: create unlimited custom Elementor widgets with AI, preview, then publish
 - OAuth or Application Password connection for 15 AI clients, plus Angie
 - Modular and lightweight, loads only the elements you use
 - Carousel and Advanced Media Carousel Widgets
@@ -209,6 +213,7 @@ Love Premium Addons? Rate us on [WordPress.org](https://wordpress.org/support/pl
 2. Upload the plugin to `/wp-content/plugins/` or install it from the WordPress Plugins screen, then activate it.
 3. Find the widgets under the "Premium Addons" category in the Elementor editor panel, and the templates library button on any container.
 4. To connect an AI agent, open Premium Addons > MCP Config & AI Abilities, enable AI Abilities and follow the setup steps for your client (requires WordPress 6.9 or higher).
+5. To create a custom widget, connect your AI agent (step 4) and describe the widget. Preview it in the Elementor editor, then approve publishing it. Your widgets are listed under Premium Addons > AI Widget Builder.
 
 == Frequently Asked Questions ==
 
@@ -228,6 +233,10 @@ Yes. It works with any WordPress theme as long as you are using Elementor as you
 
 Any MCP (Model Context Protocol) client. The dashboard includes step-by-step setup for Claude Desktop, Claude Code, Claude.ai, ChatGPT, Codex, Cursor, VS Code, GitHub Copilot, Windsurf, Cline, Gemini CLI, Antigravity, Kilo Code and OpenCode. Elementor's Angie plugin needs no connection setup: it finds Premium Addons on its own.
 
+= Can AI create a custom Elementor widget for me? =
+
+Yes. With the AI Widget Builder, describe the widget you need and your connected AI agent builds it as a test draft with its own content and style controls. Preview it in the Elementor editor, then approve publishing it. Until you do, visitors keep seeing the last published version. It is included in the free plugin and needs an administrator connection. Widgets that show posts, WooCommerce products or other dynamic content are coming soon to Premium Addons Pro. [Read the guide](https://premiumaddons.com/docs/create-custom-elementor-widgets-with-ai/?utm_source=wp-repo&utm_medium=link&utm_campaign=readme&utm_content=faq-ai-widget-builder)
+
 = How does the MCP connection work, and is it secure? =
 
 Premium Addons runs an MCP server on your site, built on the WordPress Abilities API and the official WordPress MCP Adapter. You connect a client with one-click OAuth or an application password, and every action runs under your own WordPress user and its capabilities. There is no API key to store and no third-party service in between.
@@ -238,7 +247,7 @@ Yes. Angie discovers Premium Addons widgets, addons and the templates library th
 
 = What WordPress version do AI Abilities need? =
 
-AI Abilities and the MCP server need WordPress 6.9 or higher, which ships the Abilities API. Everything else in Premium Addons works from WordPress 6.6.
+AI Abilities, the AI Widget Builder and the MCP server need WordPress 6.9 or higher, which ships the Abilities API. Everything else in Premium Addons works from WordPress 6.6.
 
 = Will Premium Addons slow down my website? =
 
@@ -278,6 +287,10 @@ Through the Patchstack Vulnerability Disclosure Program. The Patchstack team val
 14. Premium Progress Bar Widget
 
 == Changelog ==
+
+= 4.11.124 - 09/12/2026 =
+
+- New: Added abilities to allow AI to create custom Elementor widgets - [here](https://premiumaddons.com/docs/create-custom-elementor-widgets-with-ai/?utm_source=wp-repo&utm_medium=link&utm_campaign=readme&utm_content=ai-widget-builder).
 
 = 4.11.123 - 01/12/2026 =
 

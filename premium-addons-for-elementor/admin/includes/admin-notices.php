@@ -64,13 +64,6 @@ class Admin_Notices {
 	const STORIES_TRANSIENT = 'pa_stories_bf';
 
 	/**
-	 * Connect AI notice key. Changing it shows the notice again to admins who dismissed an older version.
-	 *
-	 * @var string
-	 */
-	const CONNECT_AI_NOTICE = 'pa-connect-ai-bf26-not';
-
-	/**
 	 * Constructor for the class
 	 */
 	public function __construct() {
@@ -87,7 +80,7 @@ class Admin_Notices {
 
 		self::$notices = array(
 			'pa-review',
-			self::CONNECT_AI_NOTICE,
+			'pa-ai-widget-builder-not',
 		);
 
 		if ( Helper_Functions::check_hide_notifications() ) {
@@ -159,7 +152,7 @@ class Admin_Notices {
 			return;
 		}
 
-		$this->get_connect_ai_notice();
+		$this->get_ai_widget_builder_notice();
 	}
 
 	/**
@@ -348,17 +341,17 @@ class Admin_Notices {
 	}
 
 	/**
-	 * Points admins to the ChatGPT/Claude connection guides, with the sale CTA per license tier.
+	 * Introduces the AI Widget Builder, with the sale CTA per license tier.
 	 * Admins only, dismissed per user.
 	 *
-	 * @since 4.11.100
+	 * @since 4.11.124
 	 * @access private
 	 *
 	 * @return void
 	 */
-	private function get_connect_ai_notice() {
+	private function get_ai_widget_builder_notice() {
 
-		$notice_key = self::CONNECT_AI_NOTICE;
+		$notice_key = 'pa-ai-widget-builder-not';
 
 		if ( ! current_user_can( 'manage_options' ) ) {
 			return;
@@ -370,25 +363,21 @@ class Admin_Notices {
 
 		$tier = Admin_Helper::get_license_tier();
 
-		$chatgpt_link = Helper_Functions::get_campaign_link( 'https://premiumaddons.com/docs/connect-chatgpt-to-wordpress-elementor-website/', 'connect-ai-notification', 'wp-dash', 'connect-ai', $tier );
-		$claude_link  = Helper_Functions::get_campaign_link( 'https://premiumaddons.com/docs/connect-claude-to-build-wordpress-elementor-pages/', 'connect-ai-notification', 'wp-dash', 'connect-ai', $tier );
-		$mcp_link     = Helper_Functions::get_campaign_link( 'https://premiumaddons.com/elementor-mcp-and-ai-abilities/', 'connect-ai-notification', 'wp-dash', 'connect-ai', $tier );
+		$builder_link = admin_url( 'admin.php?page=premium-addons#tab=custom-widgets' );
+		$guide_link   = Helper_Functions::get_campaign_link( 'https://premiumaddons.com/docs/create-custom-elementor-widgets-with-ai/', 'ai-widget-builder-notification', 'wp-dash', 'ai-widget-builder', $tier );
 
-		$label     = __( 'New:', 'premium-addons-for-elementor' );
 		$sale_line = '';
 		$sale_btn  = '';
 
 		if ( 'free' === $tier ) {
 
-			$label     = __( 'Black Friday:', 'premium-addons-for-elementor' );
-			$sale_link = Helper_Functions::get_campaign_link( 'https://premiumaddons.com/get/papro/#get-pa-pro', 'connect-ai-notification', 'wp-dash', 'bf26', 'free' );
-			$sale_line = __( 'Go Pro and they can build with any widget you\'ve installed, including ones from Elementor Pro and other plugins. Up to 40% off.', 'premium-addons-for-elementor' );
+			$sale_link = Helper_Functions::get_campaign_link( 'https://premiumaddons.com/get/papro/#get-pa-pro', 'ai-widget-builder-notification', 'wp-dash', 'bf26', 'free' );
+			$sale_line = __( 'Go Pro today: AI-built widgets that show your posts, WooCommerce products and other dynamic content are coming soon to Premium Addons Pro.', 'premium-addons-for-elementor' );
 			$sale_btn  = __( 'Get Pro – Up to 40% Off', 'premium-addons-for-elementor' );
 
 		} elseif ( 'pro' === $tier ) {
 
-			$label     = __( 'Black Friday:', 'premium-addons-for-elementor' );
-			$sale_link = Helper_Functions::get_campaign_link( 'https://premiumaddons.com/upgrade-to-premium-addons-pro-lifetime-license/', 'connect-ai-notification', 'wp-dash', 'bf26', 'pro' );
+			$sale_link = Helper_Functions::get_campaign_link( 'https://premiumaddons.com/upgrade-to-premium-addons-pro-lifetime-license/', 'ai-widget-builder-notification', 'wp-dash', 'bf26', 'pro' );
 			$sale_line = __( 'Let your AI build on every site you own. Upgrade to Unlimited Lifetime, pay only the difference, up to 40% off.', 'premium-addons-for-elementor' );
 			$sale_btn  = __( 'Go Unlimited Lifetime', 'premium-addons-for-elementor' );
 		}
@@ -396,14 +385,8 @@ class Admin_Notices {
 		$html  = '<div class="pa-notice-row">';
 		$html .= '<img class="pa-notice-logo" src="' . esc_url( PREMIUM_ADDONS_URL . 'admin/images/pa-logo-symbol.png' ) . '" alt="" width="40" height="40">';
 		$html .= '<div class="pa-notice-text">';
-		$html .= '<span class="pa-notice-desc"><strong>' . esc_html( $label ) . '</strong> ';
-		$html .= sprintf(
-			/* translators: 1: ChatGPT guide link opening tag, 2: Claude guide link opening tag, 3: link closing tag. */
-			esc_html__( '%1$sChatGPT%3$s and %2$sClaude%3$s can build Elementor pages for you.', 'premium-addons-for-elementor' ),
-			'<a href="' . esc_url( $chatgpt_link ) . '" target="_blank" rel="noopener">',
-			'<a href="' . esc_url( $claude_link ) . '" target="_blank" rel="noopener">',
-			'</a>'
-		);
+		$html .= '<span class="pa-notice-desc"><strong>' . esc_html__( 'New:', 'premium-addons-for-elementor' ) . '</strong> ';
+		$html .= esc_html__( 'Build your own Elementor widgets with AI. Describe any widget you can imagine, and ChatGPT or Claude builds it for you, no coding needed.', 'premium-addons-for-elementor' );
 		$html .= '</span>';
 
 		if ( '' !== $sale_line ) {
@@ -417,9 +400,10 @@ class Admin_Notices {
 			$html .= '<a class="button button-primary" href="' . esc_url( $sale_link ) . '" target="_blank" rel="noopener">' . esc_html( $sale_btn ) . '</a>';
 		}
 
-		$learn_more_class = '' !== $sale_btn ? 'button' : 'button button-primary';
+		$builder_class = '' !== $sale_btn ? 'button' : 'button button-primary';
 
-		$html .= '<a class="' . $learn_more_class . '" href="' . esc_url( $mcp_link ) . '" target="_blank" rel="noopener">' . esc_html__( 'Check it Out!', 'premium-addons-for-elementor' ) . '</a>';
+		$html .= '<a class="' . $builder_class . '" href="' . esc_url( $builder_link ) . '">' . esc_html__( 'Build Your First Widget', 'premium-addons-for-elementor' ) . '</a>';
+		$html .= '<a class="button" href="' . esc_url( $guide_link ) . '" target="_blank" rel="noopener">' . esc_html__( 'See How It Works', 'premium-addons-for-elementor' ) . '</a>';
 		$html .= '</div>';
 		$html .= '</div>';
 
@@ -429,7 +413,7 @@ class Admin_Notices {
 				'type'               => 'info',
 				'dismissible'        => true,
 				'paragraph_wrap'     => false,
-				'additional_classes' => array( 'pa-notice', 'pa-connect-ai-notice' ),
+				'additional_classes' => array( 'pa-notice', 'pa-ai-widget-builder-notice' ),
 				'attributes'         => array( 'data-notice' => $notice_key ),
 			)
 		);
@@ -540,7 +524,7 @@ class Admin_Notices {
 
 		if ( ! empty( $key ) && in_array( $key, self::$notices, true ) ) {
 
-			if ( self::CONNECT_AI_NOTICE === $key ) {
+			if ( 'pa-ai-widget-builder-not' === $key ) {
 
 				// Per user: other admins keep seeing it.
 				$uid       = get_current_user_id();

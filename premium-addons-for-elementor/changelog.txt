@@ -1,5 +1,9 @@
 == Changelog ==
 
+= 4.11.124 - 09/12/2026 =
+
+- New: Added abilities to allow AI to create custom Elementor widgets - [here](https://premiumaddons.com/docs/create-custom-elementor-widgets-with-ai/?utm_source=wp-repo&utm_medium=link&utm_campaign=readme&utm_content=ai-widget-builder).
+
 = 4.11.123 - 01/12/2026 =
 
 - Fixed: Improved code security enforcement.

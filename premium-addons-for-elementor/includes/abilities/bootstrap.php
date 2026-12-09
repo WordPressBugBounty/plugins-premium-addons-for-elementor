@@ -220,6 +220,10 @@ class Bootstrap {
 				'label'       => __( 'Premium Templates', 'premium-addons-for-elementor' ),
 				'description' => __( 'Abilities that browse the Premium Templates catalog and insert its ready-made sections into pages.', 'premium-addons-for-elementor' ),
 			),
+			'pa-custom-widgets'       => array(
+				'label'       => __( 'Custom Widgets', 'premium-addons-for-elementor' ),
+				'description' => __( 'Abilities that create, update, and publish AI-generated Elementor widgets.', 'premium-addons-for-elementor' ),
+			),
 		);
 	}
 
@@ -395,6 +399,11 @@ class Bootstrap {
 			Menus\List_Menus::class,
 			Menus\Save_Menu::class,
 			Menus\Configure_Menu_Item::class,
+			CustomWidgets\Create_Custom_Widget::class,
+			CustomWidgets\List_Custom_Widgets::class,
+			CustomWidgets\Get_Custom_Widget::class,
+			CustomWidgets\Update_Custom_Widget::class,
+			CustomWidgets\Publish_Custom_Widget::class,
 		);
 	}
 
