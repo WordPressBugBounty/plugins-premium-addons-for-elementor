@@ -24,6 +24,10 @@
 
 namespace PremiumAddons\Includes\Helpers;
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit; // Exit if accessed directly.
+}
+
 class Device_Detector {
 
 	/**

@@ -30,6 +30,13 @@ class Admin_Helper {
 	const SCAN_BATCH_SIZE = 20;
 
 	/**
+	 * Keys that default to OFF and turn on only when the saved option says so.
+	 *
+	 * @since 4.11.125
+	 */
+	const OPT_IN_KEYS = array( 'pa_mc_temp', 'premium-ai-abilities' );
+
+	/**
 	 * Admin settings tabs
 	 *
 	 * @var tabs
@@ -417,12 +424,13 @@ class Admin_Helper {
 				'pa-wizard',
 				'paWizardSettings',
 				array(
-					'ajaxurl'       => admin_url( 'admin-ajax.php' ),
-					'nonce'         => wp_create_nonce( 'pa-wizard-nonce' ),
-					'exitWizardURL' => admin_url( 'plugins.php' ),
-					'isSecondRun'   => $is_second_run,
-					'dashboardURL'  => admin_url( 'admin.php' ) . '?page=premium-addons#tab=elements',
-					'newPageURL'    => Plugin::$instance->documents->get_create_new_post_url(),
+					'ajaxurl'        => admin_url( 'admin-ajax.php' ),
+					'nonce'          => wp_create_nonce( 'pa-wizard-nonce' ),
+					'exitWizardURL'  => admin_url( 'plugins.php' ),
+					'isSecondRun'    => $is_second_run,
+					'dashboardURL'   => admin_url( 'admin.php' ) . '?page=premium-addons#tab=elements',
+					'aiAbilitiesURL' => admin_url( 'admin.php' ) . '?page=premium-addons#tab=ai-abilities',
+					'newPageURL'     => Plugin::$instance->documents->get_create_new_post_url(),
 				),
 			);
 
@@ -1049,20 +1057,30 @@ class Admin_Helper {
 
 		$defaults = self::get_default_keys();
 
+		// The wizard has no form for the opt-in keys, so it keeps their stored value.
+		$is_wizard = isset( $_POST['source'] ) && 'wizard' === sanitize_key( wp_unslash( $_POST['source'] ) );
+		$stored    = self::get_enabled_elements();
+
 		// Full-replace semantics: a key present in the posted form is enabled,
 		// every other known key is disabled.
 		$enabled_map = array();
 		foreach ( $defaults as $key => $value ) {
-			$enabled_map[ $key ] = isset( $settings[ $key ] );
+			$keep_stored         = $is_wizard && in_array( $key, self::OPT_IN_KEYS, true ) && ! empty( $stored[ $key ] );
+			$enabled_map[ $key ] = isset( $settings[ $key ] ) || $keep_stored;
 		}
 
 		self::persist_elements_settings( $enabled_map );
 
-		// Save the global addons only if it's the second run.
-		$is_second_run = get_option( 'pa_complete_wizard' ) ? false : true;
-		if ( $is_second_run ) {
-			self::update_global_addons_option( $settings );
-		} else {
+		$is_first_run = (bool) get_option( 'pa_complete_wizard' );
+
+		// A first-run wizard save before Finish keeps the flag, so a reload still shows the first run.
+		if ( $is_first_run && $is_wizard && empty( $_POST['wizard_finish'] ) ) {
+			wp_send_json_success();
+		}
+
+		self::update_global_addons_option( $settings );
+
+		if ( $is_first_run ) {
 			update_option( 'pa_complete_wizard', false );
 		}
 
@@ -1780,14 +1798,11 @@ class Admin_Helper {
 
 		$enabled_keys = get_option( 'pa_save_settings', $defaults );
 
-		// Keys that default to OFF and must only turn on when the saved option says so.
-		$opt_in_keys = array( 'pa_mc_temp', 'premium-ai-abilities' );
-
 		foreach ( $defaults as $key => $value ) {
 
-			if ( ! in_array( $key, $opt_in_keys, true ) && ! isset( $enabled_keys[ $key ] ) ) {
+			if ( ! in_array( $key, self::OPT_IN_KEYS, true ) && ! isset( $enabled_keys[ $key ] ) ) {
 				$defaults[ $key ] = false;
-			} elseif ( in_array( $key, $opt_in_keys, true ) ) {
+			} elseif ( in_array( $key, self::OPT_IN_KEYS, true ) ) {
 				$defaults[ $key ] = ( isset( $enabled_keys[ $key ] ) && $enabled_keys[ $key ] ) ? true : false;
 			}
 		}
@@ -2007,6 +2022,15 @@ class Admin_Helper {
 	public function run_pa_rollback() {
 
 		check_admin_referer( 'premium_addons_rollback' );
+
+		// On multisite, core grants update_plugins to super admins only.
+		if ( ! current_user_can( 'update_plugins' ) ) {
+			wp_die(
+				esc_html__( 'Sorry, you are not allowed to roll back plugins on this site.', 'premium-addons-for-elementor' ),
+				'',
+				array( 'response' => 403 )
+			);
+		}
 
 		$plugin_slug = basename( PREMIUM_ADDONS_FILE, '.php' );
 

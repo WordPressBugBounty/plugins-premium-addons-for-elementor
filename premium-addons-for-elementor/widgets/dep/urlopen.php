@@ -132,7 +132,9 @@ if ( ! function_exists( 'rplg_urlopen' ) ) {
 			);
 		}
 
-		ini_set( 'user_agent', RPLG_USER_AGENT );
+		// Per-request user agent: ini_set() would change it for every later stream in the request.
+		$params['http']['user_agent'] = RPLG_USER_AGENT;
+
 		$ctx = stream_context_create( $params );
 		$fp  = fopen( $url, 'rb', false, $ctx );
 		if ( ! $fp ) {

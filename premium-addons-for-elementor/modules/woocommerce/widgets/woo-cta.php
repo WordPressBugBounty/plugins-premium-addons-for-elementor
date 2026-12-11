@@ -229,7 +229,7 @@ class Woo_CTA extends Widget_Base {
 		$this->add_control(
 			'product_id',
 			array(
-				'label'       => __( 'Select Products', 'premium-addons-pro' ),
+				'label'       => __( 'Select Products', 'premium-addons-for-elementor' ),
 				'type'        => Premium_Post_Filter::TYPE,
 				'label_block' => true,
 				'multiple'    => false,

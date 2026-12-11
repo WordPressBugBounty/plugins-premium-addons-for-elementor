@@ -1,5 +1,16 @@
 == Changelog ==
 
+= 4.11.126 - 10/12/2026 =
+
+- Tweak: Deactivation feedback form now sends anonymous feedback by default.
+- Fixed: Improved code security enforcement.
+
+= 4.11.125 - 10/12/2026 =
+
+- Tweak: Added a "Build with AI" step to the setup wizard.
+- Tweak: Improved setup wizard RTL compatibility.
+- Fixed: Page and Post Duplicator not enabled by default after finishing the setup wizard.
+
 = 4.11.124 - 09/12/2026 =
 
 - New: Added abilities to allow AI to create custom Elementor widgets - [here](https://premiumaddons.com/docs/create-custom-elementor-widgets-with-ai/?utm_source=wp-repo&utm_medium=link&utm_campaign=readme&utm_content=ai-widget-builder).

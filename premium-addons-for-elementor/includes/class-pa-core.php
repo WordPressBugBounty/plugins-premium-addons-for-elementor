@@ -130,26 +130,6 @@ if ( ! class_exists( 'PA_Core' ) ) {
 			update_option( 'pa_complete_wizard', true );
 			update_option( 'pa_install_time', $current_time );
 
-			$api_url = 'https://feedbackpa.leap13.com/wp-json/install/v2/add';
-
-			wp_safe_remote_request(
-				$api_url,
-				array(
-					'headers'     => array(
-						'Content-Type' => 'application/json',
-					),
-					'body'        => wp_json_encode(
-						array(
-							'time' => $current_time,
-						)
-					),
-					'blocking'    => false,
-					'timeout'     => 3,
-					'method'      => 'POST',
-					'httpversion' => '1.1',
-				)
-			);
-
 			set_transient( 'pa_activation_redirect', true, 30 );
 		}
 
@@ -215,28 +195,6 @@ if ( ! class_exists( 'PA_Core' ) ) {
 				self::uninstall_oauth();
 				CustomWidgets\Manager::uninstall();
 			}
-
-			$api_url = 'https://feedbackpa.leap13.com/wp-json/uninstall/v2/add';
-
-			$current_time = gmdate( 'j F, Y', time() );
-
-			wp_safe_remote_request(
-				$api_url,
-				array(
-					'headers'     => array(
-						'Content-Type' => 'application/json',
-					),
-					'body'        => wp_json_encode(
-						array(
-							'time' => $current_time,
-						)
-					),
-					'blocking'    => false,
-					'timeout'     => 3,
-					'method'      => 'POST',
-					'httpversion' => '1.1',
-				)
-			);
 		}
 
 		/**

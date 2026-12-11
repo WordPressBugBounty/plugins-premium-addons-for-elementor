@@ -197,7 +197,7 @@ class Feedback {
 						</section>
 						<section class="options-wrap hidden" data-feedback>
 							<label>
-								<input type="checkbox" name="anonymous" value="1">
+								<input type="checkbox" name="anonymous" value="1" checked>
 							<?php echo esc_html( __( 'No, I\'d like to stay anonymous', 'premium-addons-for-elementor' ) ); ?>
 							</label>
 						</section>
@@ -229,7 +229,7 @@ class Feedback {
 		);
 
 		if ( Helper_Functions::check_papro_version() ) {
-			$data['deactivated_plugin']['papro'] = 'PAPRO: ' . PREMIUM_PRO_ADDONS_VERSION . get_option( 'papro_license_key', false );
+			$data['deactivated_plugin']['papro'] = 'PAPRO: ' . PREMIUM_PRO_ADDONS_VERSION;
 		}
 
 		if ( $detailed ) {

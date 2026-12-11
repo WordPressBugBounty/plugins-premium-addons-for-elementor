@@ -178,7 +178,7 @@ class PAPRO_Promotion {
 		$element->start_controls_section(
 			'section_premium_mscroll',
 			array(
-				'label' => sprintf( '<i class="pa-extension-icon pa-dash-icon"></i> %s', __( 'Magic Scroll', 'premium-addons-pro' ) ),
+				'label' => sprintf( '<i class="pa-extension-icon pa-dash-icon"></i> %s', __( 'Magic Scroll', 'premium-addons-for-elementor' ) ),
 				'tab'   => Controls_Manager::TAB_ADVANCED,
 			)
 		);

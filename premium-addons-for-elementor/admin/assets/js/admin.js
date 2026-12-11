@@ -1247,7 +1247,7 @@
 					});
 				} else {
 					defaultAddons =
-						"&premium-assets-generator=on&premium-templates=on&premium-equal-height=on&premium-wrapper-link=on&pa-display-conditions=on&premium-duplicator";
+						"&premium-assets-generator=on&premium-templates=on&premium-equal-height=on&premium-wrapper-link=on&pa-display-conditions=on&premium-duplicator=on";
 				}
 			}
 
@@ -1275,6 +1275,8 @@
 				data: {
 					action: action,
 					security: settings.nonce,
+					source: source,
+					wizard_finish: redirectURL ? 1 : 0,
 					fields: $form.serialize() + defaultAddons,
 				},
 				success: function () {

@@ -1074,9 +1074,9 @@ class Helper_Functions {
 	public static function get_all_breakpoints( $type = 'assoc' ) {
 
 		$devices = array(
-			'desktop' => __( 'Desktop', 'elementor' ),
-			'tablet'  => __( 'Tablet', 'elementor' ),
-			'mobile'  => __( 'Mobile', 'elementor' ),
+			'desktop' => __( 'Desktop', 'premium-addons-for-elementor' ),
+			'tablet'  => __( 'Tablet', 'premium-addons-for-elementor' ),
+			'mobile'  => __( 'Mobile', 'premium-addons-for-elementor' ),
 		);
 
 		$method_available = method_exists( Plugin::$instance->breakpoints, 'has_custom_breakpoints' );
@@ -1087,10 +1087,10 @@ class Helper_Functions {
 				$devices = array_merge(
 					$devices,
 					array(
-						'widescreen'   => __( 'Widescreen', 'elementor' ),
-						'laptop'       => __( 'Laptop', 'elementor' ),
-						'tablet_extra' => __( 'Tablet Extra', 'elementor' ),
-						'mobile_extra' => __( 'Mobile Extra', 'elementor' ),
+						'widescreen'   => __( 'Widescreen', 'premium-addons-for-elementor' ),
+						'laptop'       => __( 'Laptop', 'premium-addons-for-elementor' ),
+						'tablet_extra' => __( 'Tablet Extra', 'premium-addons-for-elementor' ),
+						'mobile_extra' => __( 'Mobile Extra', 'premium-addons-for-elementor' ),
 					)
 				);
 			}

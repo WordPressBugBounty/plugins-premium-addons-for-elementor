@@ -5,7 +5,7 @@ Donate Link: https://premiumaddons.com/?utm_source=wp-repo&utm_medium=link&utm_c
 Requires at least: 6.6
 Tested Up To: 7.2
 Requires PHP: 7.4
-Stable Tag: 4.11.124
+Stable Tag: 4.11.126
 License: GPL v3.0
 License URI: https://opensource.org/licenses/GPL-3.0
 
@@ -269,6 +269,62 @@ An Elementor editor panel that will not load is almost always a PHP memory limit
 
 Through the Patchstack Vulnerability Disclosure Program. The Patchstack team validates, triages and handles any reported vulnerability. [Report a security vulnerability.](https://patchstack.com/database/vdp/premium-addons-for-elementor)
 
+== External services ==
+
+Premium Addons connects to the external services below. Each one is contacted only when the feature that needs it is used, as described. Nothing is sent on plugin activation.
+
+= Premium Addons feedback (Leap13) =
+Used to receive feedback you choose to send us.
+* Deactivation feedback: when you click "Submit & Deactivate" on the Plugins screen, the selected reason, your optional comment, plugin version, PHP memory and time limits, install and deactivation dates, site locale and the list of active themes and plugins are sent. Your email, name, site domain and Elementor widget usage are sent only if you uncheck "No, I'd like to stay anonymous" (checked by default). Clicking "Skip & Deactivate" sends nothing.
+* Widget feedback: when you submit feedback about a widget from the Elementor editor, your message, the widget name and your WordPress account email are sent.
+Sent to feedbackpa.leap13.com. [Terms of use](https://premiumaddons.com/terms-and-conditions/), [Privacy policy](https://premiumaddons.com/privacy-policy/).
+
+= Premium Addons newsletter (premiumaddons.com, delivered through Mailchimp) =
+Used to subscribe you to the Premium Addons newsletter. Your email is sent only when you submit the subscribe form in the dashboard or the setup wizard. [Terms of use](https://premiumaddons.com/terms-and-conditions/), [Privacy policy](https://premiumaddons.com/privacy-policy/), [Mailchimp terms](https://mailchimp.com/legal/terms/), [Mailchimp privacy policy](https://www.intuit.com/privacy/statement/).
+
+= Premium Addons news, stories and video tutorials (premiumaddons.com) =
+Used to show the latest Premium Addons articles, stories and MCP video tutorials in the plugin dashboard. The content is downloaded when you open the Premium Addons dashboard pages and is cached for days. No site or user data is sent beyond the standard request (such as your server's IP address). [Terms of use](https://premiumaddons.com/terms-and-conditions/), [Privacy policy](https://premiumaddons.com/privacy-policy/).
+
+= Premium Templates library (premiumtemplates.io) =
+Used to list, preview and insert templates from the templates library, from the Elementor editor or by a connected AI agent. Catalog requests send no personal data. When you insert a template, your site URL and, if Premium Addons PRO is active, your PRO license key are sent to validate access to PRO templates. [Terms of use](https://premiumaddons.com/terms-and-conditions/), [Privacy policy](https://premiumaddons.com/privacy-policy/).
+
+= Premium Addons social feed connector (appfb.premiumaddons.com) =
+Used by the Pinterest Feed and TikTok Feed widgets to connect your account and refresh its access token. It is contacted when you connect an account in the Elementor editor and when a stored token needs refreshing. The refresh token is sent when refreshing. [Terms of use](https://premiumaddons.com/terms-and-conditions/), [Privacy policy](https://premiumaddons.com/privacy-policy/).
+
+= findip.net =
+Used to find a visitor's location and time zone from their IP address, for the IP Location display condition, the "visitor's local time" option of the date, day and time display conditions, and the Weather and Google Maps widgets when set to the visitor's location. The visitor's IP address is sent when a page that uses one of these is viewed, and the result is cached. [Terms of use](https://findip.net/), [Privacy policy](https://findip.net/).
+
+= Google Maps Platform =
+Used by the Google Maps widget to display maps. The Maps JavaScript API is loaded in the visitor's browser, with your API key, on pages that contain the widget. [Terms of service](https://cloud.google.com/maps-platform/terms), [Privacy policy](https://policies.google.com/privacy).
+
+= YouTube Data API and YouTube thumbnails =
+Used by the Video Box widget to load playlist or channel videos (with your API key) and video thumbnails, when a page with the widget is rendered. [YouTube terms of service](https://www.youtube.com/t/terms), [Google privacy policy](https://policies.google.com/privacy).
+
+= Vimeo =
+Used by the Video Box widget to get a Vimeo video's thumbnail and details. The video ID is sent when a page with the widget is rendered. [Terms of service](https://vimeo.com/terms), [Privacy policy](https://vimeo.com/privacy).
+
+= Dailymotion =
+Used by the Video Box widget to get a Dailymotion video's thumbnail. The video ID is sent when a page with the widget is rendered. [Terms of use](https://legal.dailymotion.com/en/terms-of-use/), [Privacy policy](https://legal.dailymotion.com/en/privacy-policy/).
+
+= OpenWeather =
+Used by the Weather widget to show weather data. Your API key and the city name or coordinates set in the widget are sent when a page with the widget is rendered. [Terms of service](https://openweather.co.uk/storage/app/media/Terms/Openweather_terms_and_conditions_of_sale.pdf), [Privacy policy](https://openweather.co.uk/privacy-policy).
+
+= Pinterest API =
+Used by the Pinterest Feed widget to load your boards and pins with your access token. [Terms of service](https://policy.pinterest.com/en/terms-of-service), [Privacy policy](https://policy.pinterest.com/en/privacy-policy).
+
+= TikTok API =
+Used by the TikTok Feed widget to load your videos with your access token. [Terms of service](https://www.tiktok.com/legal/page/global/terms-of-service/en), [Privacy policy](https://www.tiktok.com/legal/page/row/privacy-policy/en).
+
+== Source code ==
+
+Every minified JavaScript and CSS file in this plugin ships with its human-readable source:
+* JavaScript: `assets/frontend/min-js/*.min.js` is built from `assets/frontend/js/*.js`.
+* CSS: `assets/frontend/min-css/*.min.css` is built from `assets/frontend/css/*.css`.
+* Templates library editor script: `assets/editor/templates/js/editor.min.js` is built from `assets/editor/templates/js/editor.js`.
+* The Angie integration bundle `assets/editor/js/pa-angie-server.min.js` is built from `assets/editor/js/src/pa-angie-server.js` with esbuild: `npx esbuild assets/editor/js/src/pa-angie-server.js --bundle --format=iife --minify --outfile=assets/editor/js/pa-angie-server.min.js`.
+
+Third-party libraries are included in their original form. Their source code is available from their projects, for example [Odometer](https://github.com/HubSpot/odometer) and [Google Maps MarkerClusterer](https://github.com/googlemaps/js-markerclusterer).
+
 == Screenshots ==
 
 1. Premium Addons Dashboard Tab
@@ -287,6 +343,17 @@ Through the Patchstack Vulnerability Disclosure Program. The Patchstack team val
 14. Premium Progress Bar Widget
 
 == Changelog ==
+
+= 4.11.126 - 10/12/2026 =
+
+- Tweak: Deactivation feedback form now sends anonymous feedback by default.
+- Fixed: Improved code security enforcement.
+
+= 4.11.125 - 10/12/2026 =
+
+- Tweak: Added a "Build with AI" step to the setup wizard.
+- Tweak: Improved setup wizard RTL compatibility.
+- Fixed: Page and Post Duplicator not enabled by default after finishing the setup wizard.
 
 = 4.11.124 - 09/12/2026 =
 
@@ -849,59 +916,5 @@ Through the Patchstack Vulnerability Disclosure Program. The Patchstack team val
 
 - Fixed: Security issue in TikTok Feed widget handler.
 - Fixed: Page Publish button not detecting Premium Templates insert.
-
-= 4.11.41 - 05/10/2025 =
-
-- New: Added Order controls in Pricing Table to allow content reordering.
-- Tweak: Improve Button and Image Buttons widget performance by removing duplicate Icon Spacing control.
-- Tweak: Added Media Info option for videos in Advanced Carousel widget.
-- Fixed: Link not working in Animated Text widget.
-
-= 4.11.40 - 28/09/2025 =
-
-- New: Gallery option in Carousel widget to create image carousel much easier.
-- Tweak: Code improvements for better performance.
-- Fixed: SVG Draw not working when draw option is disabled.
-- Fixed: Link not working in Animated Text widget.
-
-= 4.11.39  - 24/09/2025 =
-
-- Tweak: Load JS libraries only when needed for Contact Form, Dual Heading, Lottie Animation, Media Grid, News Ticker, Mega Menu and SVG Draw widgets.
-- Fixed: Close Icon not showing in Recent Posts Notification widget.
-- Fixed: Bullet List alignment issue.
-
-= 4.11.38 - 22/09/2025 =
-
-- New: Load JS libraries only when needed to improve loading speed.
-- Fixed: Returning Visitor Display Condition not working correctly.
-- Fixed: View Cart string not being translated in Woo Mini Products Listing widget.
-
-= 4.11.37 - 17/09/2025 =
-
-- New: Added Slide Bullet and Translate Bullet effects in Bullet List widget.
-- Tweak: Added Sort By select in Premium Templates.
-- Tweak: Improved compatibility between Bullet List, Weather Forecast and WPML translation plugin.
-- Fixed: Accessibility issue in Advanced Carousel widget.
-- Fixed: Gradient Effect not working in Bullet List widget.
-
-= 4.11.36 - 15/09/2025 =
-
-- Tweak: Improved compatibility between Dynamic Assets feature and LiteSpeed caching plugin.
-- Tweak: Compatibility with Elementor v3.32.
-
-= 4.11.35 - 11/09/2025 =
-
-- Tweak: Code improvements in Tooltips addon, Advanced Carousel and Textual Showcase widgets for better performance and faster loading speed.
-- Tweak: Make arrows in Carousel widget accessible via keyboard.
-- Fixed: Thin Circle navigation dot icon not working in Carousel widget.
-
-= 4.11.34 - 08/09/2025 =
-
-- Tweak: Code improvements in all widgets for better performance and faster loading speed.
-
-= 4.11.33 - 08/09/2025 =
-
-- Tweak: Code improvements in Dynamic Assets feature for better performance and faster loading speed.
-- Tweak: Loading speed improvements in Video Box and News Ticker widgets.
 
 [See changelog for all versions.](https://gitlab.com/Leap13/Elementor/premium-addons/-/raw/master/changelog.txt)

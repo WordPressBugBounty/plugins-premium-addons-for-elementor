@@ -43,24 +43,24 @@ if ( $product->is_in_stock() ) {
 
 	switch ( $product_type ) {
 		case 'simple':
-			$cta_string = __( 'Add To Cart', 'elementor' );
+			$cta_string = __( 'Add To Cart', 'premium-addons-for-elementor' );
 			break;
 
 		case 'grouped':
-			$cta_string = __( 'View Products', 'elementor' );
+			$cta_string = __( 'View Products', 'premium-addons-for-elementor' );
 			break;
 
 		case 'external':
-			$cta_string = __( 'Purchase', 'elementor' );
+			$cta_string = __( 'Purchase', 'premium-addons-for-elementor' );
 			break;
 
 		case 'variable':
 		case 'variation':
-			$cta_string = __( 'Select Options', 'elementor' );
+			$cta_string = __( 'Select Options', 'premium-addons-for-elementor' );
 			break;
 	}
 } else {
-	$cta_string = __( 'Read More', 'elementor' );
+	$cta_string = __( 'Read More', 'premium-addons-for-elementor' );
 }
 
 $out_of_stock = 'outofstock' === get_post_meta( $product_id, '_stock_status', true ) && 'yes' === self::$settings['sold_out'];

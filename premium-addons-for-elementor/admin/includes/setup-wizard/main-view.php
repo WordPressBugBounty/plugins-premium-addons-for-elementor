@@ -12,8 +12,16 @@ if ( ! defined( 'ABSPATH' ) ) {
 	use PremiumAddons\Includes\Helper_Functions;
 
 	$steps = array(
-		'welcome'   => __( 'Website Type', 'premium-addons-for-elementor' ),
-		'widgets'   => __( 'Widgets', 'premium-addons-for-elementor' ),
+		'welcome' => __( 'Website Type', 'premium-addons-for-elementor' ),
+		'widgets' => __( 'Widgets', 'premium-addons-for-elementor' ),
+	);
+
+	// The AI step shows only where the Abilities API exists (WordPress 7.0+).
+	if ( function_exists( 'wp_register_ability' ) ) {
+		$steps['ai'] = __( 'Build with AI', 'premium-addons-for-elementor' );
+	}
+
+	$steps += array(
 		'upgrade'   => __( 'Get PRO', 'premium-addons-for-elementor' ),
 		'community' => __( 'Get Involved', 'premium-addons-for-elementor' ),
 		'finish'    => __( 'Finish', 'premium-addons-for-elementor' ),
@@ -36,6 +44,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 	<div id="premium-addons-setup-wizard" class="pa-wz-outer-wrapper pa-wz-flex pa-wz-flex-d-col "
 	pa-current-step="<?php echo esc_attr( $current_step ); ?>"
+	pa-current-step-key="<?php echo esc_attr( array_key_first( $steps ) ); ?>"
 	data-second-run="<?php echo esc_attr( $is_second_run ); ?>"
 	>
 
@@ -82,6 +91,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 								// translators: %s is the step key.
 								printf( esc_html__( '%1$s', 'premium-addons-for-elementor' ), esc_html( $step ) );
 								?>
+								<?php if ( 'ai' === $key ) : ?>
+									<span class="pa-wz-ai-new pa-wz-ai-new-step"><?php esc_html_e( 'NEW', 'premium-addons-for-elementor' ); ?></span>
+								<?php endif; ?>
 								</span>
 						</div>
 						<?php

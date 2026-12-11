@@ -32,7 +32,7 @@ class Post extends Condition {
 	public function get_control_options() {
 
 		return array(
-			'label'       => __( 'Value', 'premium-addons-pro' ),
+			'label'       => __( 'Value', 'premium-addons-for-elementor' ),
 			'type'        => Premium_Post_Filter::TYPE,
 			'label_block' => true,
 			'multiple'    => true,

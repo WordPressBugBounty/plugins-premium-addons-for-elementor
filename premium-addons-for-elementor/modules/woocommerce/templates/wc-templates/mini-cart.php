@@ -334,7 +334,7 @@ $cart_items = WC()->cart->get_cart();
 		if ( empty( $cart_items ) ) {
 			$image_url = PREMIUM_ADDONS_URL . 'modules/woocommerce/icons/empty-cart-icon.png';
 			$image_url = apply_filters( 'pa_woo_mc_empty_cart_image', $image_url );
-			$empty_msg = apply_filters( 'pa_woo_mc_empty_cart_message', __( 'Your cart is currently empty!', 'woocommerce' ) );
+			$empty_msg = apply_filters( 'pa_woo_mc_empty_cart_message', __( 'Your cart is currently empty!', 'premium-addons-for-elementor' ) );
 			$btn_msg   = apply_filters( 'pa_woo_mc_empty_cart_btn_message', __( 'Return to Shop', 'premium-addons-for-elementor' ) );
 			?>
 		<div class="pa-woo-mc__empty-msg-wrapper">

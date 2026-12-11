@@ -1580,7 +1580,7 @@ class Assets_Manager {
 				array(
 					'ajaxurl'         => esc_url( admin_url( 'admin-ajax.php' ) ),
 					'cta_nonce'       => wp_create_nonce( 'pa-woo-cta-nonce' ),
-					'view_cart'       => __( 'View cart', 'woocommerce' ),
+					'view_cart'       => __( 'View cart', 'premium-addons-for-elementor' ),
 					'mini_cart_nonce' => wp_create_nonce( 'pa-mini-cart-nonce' ),
 					'qv_nonce'        => wp_create_nonce( 'pa-woo-qv-nonce' ),
 				)
@@ -1594,7 +1594,7 @@ class Assets_Manager {
 				array(
 					'ajaxurl'            => esc_url( admin_url( 'admin-ajax.php' ) ),
 					'cta_nonce'          => wp_create_nonce( 'pa-woo-cta-nonce' ),
-					'view_cart'          => __( 'View cart', 'woocommerce' ),
+					'view_cart'          => __( 'View cart', 'premium-addons-for-elementor' ),
 					'mini_cart_nonce'    => wp_create_nonce( 'pa-mini-cart-nonce' ),
 					'qv_nonce'           => wp_create_nonce( 'pa-woo-qv-nonce' ),
 					'stock_msg'          => __( '*The current stock is only ', 'premium-addons-for-elementor' ),
@@ -1611,7 +1611,7 @@ class Assets_Manager {
 					'qv_nonce'        => wp_create_nonce( 'pa-woo-qv-nonce' ),
 					'cta_nonce'       => wp_create_nonce( 'pa-woo-cta-nonce' ),
 					'woo_cart_url'    => get_permalink( wc_get_page_id( 'cart' ) ),
-					'view_cart'       => __( 'View cart', 'woocommerce' ),
+					'view_cart'       => __( 'View cart', 'premium-addons-for-elementor' ),
 					'mini_cart_nonce' => wp_create_nonce( 'pa-mini-cart-nonce' ),
 				)
 			);
