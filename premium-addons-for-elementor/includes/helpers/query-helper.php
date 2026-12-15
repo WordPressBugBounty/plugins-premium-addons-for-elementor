@@ -7,6 +7,8 @@
 
 namespace PremiumAddons\Includes\Helpers;
 
+use Elementor\Controls_Manager;
+
 if ( ! defined( 'ABSPATH' ) ) {
 	exit; // Exit if accessed directly.
 }
@@ -262,6 +264,99 @@ class Query_Helper {
 		$post_args['post__not_in'] = $excluded_posts; // phpcs:ignore WordPressVIPMinimum.Performance.WPQueryParams.PostNotIn_post__not_in -- user-selected exclusions.
 
 		return $post_args;
+	}
+
+	/**
+	 * Add the per-taxonomy filter rule and terms controls for each post type.
+	 *
+	 * Their IDs are the tax_{taxonomy}_{post_type}_filter keys get_query_args() reads.
+	 *
+	 * @since 4.11.127
+	 * @access public
+	 *
+	 * @param \Elementor\Controls_Stack $element    element to add the controls to.
+	 * @param array                     $post_types post type name => label.
+	 */
+	public static function add_taxonomy_filter_controls( $element, $post_types ) {
+
+		foreach ( $post_types as $key => $type ) {
+
+			// Get all the taxonomies associated with the selected post type.
+			$taxonomy = self::get_taxnomies( $key );
+
+			if ( ! empty( $taxonomy ) ) {
+
+				// Batch-fetch terms for all taxonomies of this post type in one query.
+				$all_terms    = get_terms(
+					array(
+						'taxonomy'   => array_keys( $taxonomy ),
+						'hide_empty' => false,
+					)
+				);
+				$terms_by_tax = array();
+				if ( ! is_wp_error( $all_terms ) ) {
+					foreach ( $all_terms as $t ) {
+						$terms_by_tax[ $t->taxonomy ][] = $t;
+					}
+				}
+
+				// Get all taxonomy values under the taxonomy.
+				foreach ( $taxonomy as $index => $tax ) {
+
+					$terms = isset( $terms_by_tax[ $index ] ) ? $terms_by_tax[ $index ] : array();
+
+					$related_tax = array();
+
+					if ( ! empty( $terms ) ) {
+
+						foreach ( $terms as $t_index => $t_obj ) {
+
+							$related_tax[ $t_obj->slug ] = $t_obj->name;
+						}
+
+						// Add filter rule for the each taxonomy.
+						$element->add_control(
+							$index . '_' . $key . '_filter_rule',
+							array(
+								/* translators: %s Taxonomy Label */
+								'label'       => sprintf( __( '%s Filter Rule', 'premium-addons-for-elementor' ), $tax->label ),
+								'type'        => Controls_Manager::SELECT,
+								'default'     => 'IN',
+								'label_block' => true,
+								'options'     => array(
+									/* translators: %s: Taxonomy Label */
+									'IN'     => sprintf( __( 'Match %s', 'premium-addons-for-elementor' ), $tax->label ),
+									/* translators: %s: Taxonomy Label */
+									'NOT IN' => sprintf( __( 'Exclude %s', 'premium-addons-for-elementor' ), $tax->label ),
+								),
+								'condition'   => array(
+									'post_type_filter' => $key,
+								),
+							)
+						);
+
+						// Add select control for each taxonomy.
+						$element->add_control(
+							'tax_' . $index . '_' . $key . '_filter',
+							array(
+								/* translators: %s Taxonomy Label */
+								'label'       => sprintf( __( '%s Filter', 'premium-addons-for-elementor' ), $tax->label ),
+								'type'        => Controls_Manager::SELECT2,
+								'default'     => '',
+								'multiple'    => true,
+								'label_block' => true,
+								'options'     => $related_tax,
+								'condition'   => array(
+									'post_type_filter' => $key,
+								),
+								'separator'   => 'after',
+							)
+						);
+
+					}
+				}
+			}
+		}
 	}
 
 	/**

@@ -175,6 +175,7 @@ class Upload_Media implements Ability_Handler {
 					'readonly'    => false,
 					'destructive' => false,
 					'idempotent'  => false,
+					'open_world'  => true,
 				),
 			),
 		);

@@ -146,6 +146,7 @@ class Insert_Premium_Template implements Ability_Handler {
 					'readonly'    => false,
 					'destructive' => false,
 					'idempotent'  => false,
+					'open_world'  => true,
 				),
 			),
 		);
@@ -167,7 +168,7 @@ class Insert_Premium_Template implements Ability_Handler {
 
 		if ( ! Admin_Helper::check_premium_templates() ) {
 			return new \WP_Error(
-				'premium_addons_templates_disabled',
+				'premium_addons_not_initialized_premium_templates',
 				__( 'Premium Templates is disabled in the Premium Addons dashboard. Enable it under Global Features to use this ability.', 'premium-addons-for-elementor' )
 			);
 		}

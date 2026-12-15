@@ -26,16 +26,17 @@ Tool calls succeed but writes fail → the connected WordPress user lacks capabi
 
 **Known error codes (verified against source):**
 
-- `premium_addons_invalid_widget_type` — the widget isn't registered; a PA widget disabled in the dashboard is not registered (enable it, or check the name).
-- `premium_addons_atomic_widget_unsupported` — v4 atomic widgets can't be inserted; use the classic widget equivalent.
-- `premium_addons_pro_widget_missing` — a Premium Addons Pro widget on a site without Pro; the error includes the demo and upgrade links — relay them, per the PRO boundary rules.
-- `premium_addons_widget_source_locked` — third-party widget on a free site; the error includes an upgrade link — relay it, per the PRO boundary rules.
-- `premium_addons_widget_source_disabled` — PRO is active but third-party building is off: Premium Addons → AI Abilities → Build → third-party toggle.
+- `premium_addons_invalid_widget_type` — the widget isn't registered (a PA widget disabled in the dashboard is not registered: enable it, or check the name), or it's a v4 atomic widget, which can't be inserted (use the classic widget equivalent).
+- `premium_addons_not_initialized_papro_widget` — a Premium Addons Pro widget on a site without Pro; the error includes the demo and upgrade links — relay them, per the PRO boundary rules.
+- `premium_addons_not_initialized_widget_source_papro` — third-party widget on a free site; the error includes an upgrade link — relay it, per the PRO boundary rules.
+- `premium_addons_not_initialized_widget_source_switch` — PRO is active but third-party building is off: Premium Addons → AI Abilities → Build → third-party toggle.
+- `premium_addons_not_initialized_dynamic_widgets_papro` — a custom widget that shows site content, on a site without Pro; the error includes an upgrade link — relay it and offer a static alternative. See `part: ["custom-widgets"]`.
+- `premium_addons_not_initialized_dynamic_widgets_switch` — PRO is active but dynamic custom widgets are off: Premium Addons → AI Abilities → Build → Build dynamic data widgets.
 
 ## Premium Templates (catalog)
 
 - **Both template tools missing from context** → toggled off in AI Abilities (Toolset states). **Present but erroring:**
-- `premium_addons_templates_disabled` — the Premium Templates feature is off: **Premium Addons → Features → Premium Templates**; offer to enable it via `premium-addons-update-setting` (key `premium-templates`), on a yes.
+- `premium_addons_not_initialized_premium_templates` — the Premium Templates feature is off: **Premium Addons → Features → Premium Templates**; offer to enable it via `premium-addons-update-setting` (key `premium-templates`), on a yes.
 - `premium_addons_catalog_data_unavailable` — the _site_ can't reach premiumtemplates.io (outbound HTTP blocked by host/firewall, or the catalog is down). Retry once later; if it persists, say so and scratch-build.
 - `premium_addons_template_data_unavailable` — two causes, read the message: no cached metadata for that id (`premium-addons-list-premium-templates` hasn't returned it — list so the id appears in a result, then retry), or the catalog returned a template with no content (retry later; re-listing won't help).
 - `premium_addons_invalid_template_id` / `premium_addons_missing_template_id` — the id isn't in the catalog or wasn't sent. Never guess ids; re-list.

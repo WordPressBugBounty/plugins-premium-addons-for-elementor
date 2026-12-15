@@ -47,6 +47,7 @@ class Design_Guide {
 		'global-addons'     => 'includes/abilities/skills/pafe-design/references/global-addons.md',
 		'page-patterns'     => 'includes/abilities/skills/pafe-design/references/page-patterns.md',
 		'troubleshooting'   => 'includes/abilities/skills/pafe-design/references/troubleshooting.md',
+		'custom-widgets'    => 'includes/abilities/skills/pafe-design/references/custom-widgets.md',
 	);
 
 	/**

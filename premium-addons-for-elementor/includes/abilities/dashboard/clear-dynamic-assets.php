@@ -97,7 +97,7 @@ class Clear_Dynamic_Assets implements Ability_Handler {
 
 		if ( empty( $enabled['premium-assets-generator'] ) ) {
 			return new \WP_Error(
-				'premium_addons_assets_generator_disabled',
+				'premium_addons_not_initialized_assets_generator',
 				__( 'The Assets Generator feature is disabled, so there are no dynamic assets to clear. Enable it from the Premium Addons dashboard first.', 'premium-addons-for-elementor' )
 			);
 		}

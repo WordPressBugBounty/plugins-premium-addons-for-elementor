@@ -3400,10 +3400,22 @@ class Premium_Grid extends Widget_Base {
 		$media_lib = $item['premmium_gallery_img_info'];
 
 		if ( 'yes' === $media_lib ) {
-			$title = Control_Media::get_image_title( $item['premium_gallery_img'] );
+			$title       = '';
+			$description = '';
 
-			$post_obj    = get_post( $item['premium_gallery_img']['id'] );
-			$description = $post_obj ? $post_obj->post_content : '';
+			$img_id   = isset( $item['premium_gallery_img']['id'] ) ? absint( $item['premium_gallery_img']['id'] ) : 0;
+			$post_obj = $img_id ? get_post( $img_id ) : null;
+
+			// Only read title/description from an attachment the current visitor is allowed to see.
+			if (
+				$post_obj
+				&& 'attachment' === $post_obj->post_type
+				&& ( is_post_publicly_viewable( $post_obj ) || current_user_can( 'read_post', $img_id ) )
+				&& ! post_password_required( $post_obj )
+			) {
+				$title       = Control_Media::get_image_title( $item['premium_gallery_img'] );
+				$description = $post_obj->post_content;
+			}
 		} else {
 			$title = $item['premium_gallery_img_name'];
 

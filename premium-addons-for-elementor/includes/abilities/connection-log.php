@@ -42,13 +42,6 @@ class Connection_Log {
 	const WRITE_INTERVAL = 300;
 
 	/**
-	 * User meta the MCP adapter stores its live sessions in.
-	 *
-	 * @var string
-	 */
-	const SESSION_META_KEY = 'mcp_adapter_sessions';
-
-	/**
 	 * Name prefix of every application password the dashboard generates.
 	 * Lives here, not in MCP_Settings: read on REST requests where the admin
 	 * classes are not loaded.
@@ -60,14 +53,7 @@ class Connection_Log {
 	const PASSWORD_PREFIX = 'Premium Addons MCP - ';
 
 	/**
-	 * A client is talking to the site right now.
-	 *
-	 * @var string
-	 */
-	const STATE_ACTIVE = 'active';
-
-	/**
-	 * A client completed a handshake before, but has no session open now.
+	 * A client connected as this user and a Premium Addons credential is still live.
 	 *
 	 * @var string
 	 */
@@ -90,6 +76,9 @@ class Connection_Log {
 		// Record the handshake, and clear it when the user's last password is deleted.
 		add_filter( 'mcp_adapter_initialize_response', array( __CLASS__, 'record' ), 10, 2 );
 		add_action( 'wp_delete_application_password', array( __CLASS__, 'forget' ) );
+
+		// MCP 2026-07-28 clients never send initialize; every client lists tools.
+		add_filter( 'mcp_adapter_tools_list', array( __CLASS__, 'record' ), 10, 2 );
 	}
 
 	/**
@@ -178,51 +167,23 @@ class Connection_Log {
 	 * with no Premium Addons credential is back where a new user starts no
 	 * matter what was recorded earlier.
 	 *
-	 * The handshake record is required before live sessions count: the
-	 * adapter stores sessions per user with no server id, so a session opened
-	 * through Elementor MCP looks identical here.
-	 *
 	 * @return array {
 	 *     @type string $state One of the STATE_* constants.
-	 *     @type int    $time  Last activity for active, handshake time otherwise.
-	 *     @type int    $count Live sessions, 0 when none are open.
 	 * }
 	 */
 	public static function get_state() {
 
-		$none = array(
-			'state' => self::STATE_NONE,
-			'time'  => 0,
-			'count' => 0,
-		);
+		$user_id = get_current_user_id();
 
-		$user_id   = get_current_user_id();
-		$connected = self::get_user_connection( $user_id );
-
-		if ( ! $connected || ! self::has_own_credential( $user_id ) ) {
-			return $none;
+		if ( ! self::get_user_connection( $user_id ) || ! self::has_own_credential( $user_id ) ) {
+			return array( 'state' => self::STATE_NONE );
 		}
 
-		$sessions = self::get_active_sessions( $user_id );
-
-		if ( null !== $sessions ) {
-			return array(
-				'state' => self::STATE_ACTIVE,
-				'time'  => $sessions['last_activity'],
-				'count' => $sessions['count'],
-			);
-		}
-
-		return array(
-			'state' => self::STATE_CONNECTED,
-			'time'  => $connected,
-			'count' => 0,
-		);
+		return array( 'state' => self::STATE_CONNECTED );
 	}
 
 	/**
-	 * Whether the viewing user has a Premium Addons MCP connection. The
-	 * dashboard shows two states only; the active/connected split stays internal.
+	 * Whether the viewing user has a Premium Addons MCP connection.
 	 *
 	 * @since 4.11.107
 	 *
@@ -299,50 +260,5 @@ class Connection_Log {
 		$user_id = $user_id ? $user_id : get_current_user_id();
 
 		return (int) get_user_meta( $user_id, self::META_KEY, true );
-	}
-
-	/**
-	 * Get the sessions a user currently has open with the MCP adapter.
-	 *
-	 * Expired sessions are only pruned on that user's next MCP request, so they
-	 * are filtered out here as well. This answers "connected right now", while
-	 * the record above answers "connected at least once".
-	 *
-	 * @param int $user_id User ID. Defaults to the current user.
-	 * @return array|null {
-	 *     Session summary, or null when the user has no live session.
-	 *
-	 *     @type int $count         Number of live sessions.
-	 *     @type int $last_activity Timestamp of the most recent request.
-	 * }
-	 */
-	public static function get_active_sessions( $user_id = 0 ) {
-
-		$user_id  = $user_id ? $user_id : get_current_user_id();
-		$sessions = get_user_meta( $user_id, self::SESSION_META_KEY, true );
-
-		if ( ! is_array( $sessions ) ) {
-			return null;
-		}
-
-		/** This filter is documented in includes/abilities/vendor/wordpress/mcp-adapter/includes/Transport/Infrastructure/SessionManager.php */
-		$timeout = (int) apply_filters( 'mcp_adapter_session_inactivity_timeout', DAY_IN_SECONDS );
-		$now     = time();
-		$summary = array(
-			'count'         => 0,
-			'last_activity' => 0,
-		);
-
-		foreach ( $sessions as $session ) {
-
-			if ( ! isset( $session['last_activity'] ) || $session['last_activity'] + $timeout < $now ) {
-				continue;
-			}
-
-			++$summary['count'];
-			$summary['last_activity'] = max( $summary['last_activity'], $session['last_activity'] );
-		}
-
-		return $summary['count'] ? $summary : null;
 	}
 }

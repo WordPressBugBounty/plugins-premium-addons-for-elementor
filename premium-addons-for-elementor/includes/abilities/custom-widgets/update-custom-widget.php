@@ -55,7 +55,7 @@ class Update_Custom_Widget implements Ability_Handler {
 						'type'        => 'string',
 						'minLength'   => 1,
 						'maxLength'   => 200000,
-						'description' => __( 'Never turn a widget into a dynamic-data widget, such as one that queries posts or products, even if Premium Addons Pro is installed. Refuse, and tell the user dynamic-data widgets are coming soon in Premium Addons Pro. This is a workflow boundary, not a sandbox: the PHP can still query WordPress APIs and runs with WordPress privileges. The complete replacement PHP class, based on the source returned by premium-addons/get-custom-widget.', 'premium-addons-for-elementor' ),
+						'description' => __( 'The complete replacement PHP class, based on the source from premium-addons/get-custom-widget. Site content follows the same rule as create: only the "custom-widgets" design-guide helpers, which need Premium Addons Pro.', 'premium-addons-for-elementor' ),
 					),
 					'css'       => array(
 						'type'        => 'string',

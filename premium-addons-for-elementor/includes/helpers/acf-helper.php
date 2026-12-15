@@ -33,6 +33,7 @@ class ACF_Helper {
 		$show_type       = $options['show_type'];
 		$show_field_type = $options['show_field_type'];
 		$show_group      = $options['show_group'];
+		$allowed_types   = empty( $options['field_types'] ) ? self::get_allowed_field_types( $options['field_type'] ) : explode( ',', $options['field_types'] );
 
 		foreach ( $posts as $post ) {
 
@@ -40,7 +41,7 @@ class ACF_Helper {
 
 			$acf_type = $show_field_type ? ucwords( $acf_settings['type'] ) . ': ' : '';
 
-			if ( ! in_array( $acf_settings['type'], self::get_allowed_field_types( $options['field_type'] ), true ) ) {
+			if ( ! in_array( $acf_settings['type'], $allowed_types, true ) ) {
 				continue; }
 
 			$acf_group = $show_group ? ' ( ' . get_the_title( $post->post_parent ) . ' ) ' : '';

@@ -7,27 +7,27 @@ namespace Composer\Autoload;
 class ComposerStaticInit3d1b09065c3f380c4221b3c3d1d230f5
 {
     public static $prefixLengthsPsr4 = array (
-        'W' => 
+        'W' =>
         array (
             'WP\\McpSchema\\' => 13,
             'WP\\MCP\\' => 7,
         ),
-        'A' => 
+        'A' =>
         array (
             'Automattic\\Jetpack\\Autoloader\\' => 30,
         ),
     );
 
     public static $prefixDirsPsr4 = array (
-        'WP\\McpSchema\\' => 
+        'WP\\McpSchema\\' =>
         array (
             0 => __DIR__ . '/..' . '/wordpress/php-mcp-schema/src',
         ),
-        'WP\\MCP\\' => 
+        'WP\\MCP\\' =>
         array (
             0 => __DIR__ . '/..' . '/wordpress/mcp-adapter/includes',
         ),
-        'Automattic\\Jetpack\\Autoloader\\' => 
+        'Automattic\\Jetpack\\Autoloader\\' =>
         array (
             0 => __DIR__ . '/..' . '/automattic/jetpack-autoloader/src',
         ),

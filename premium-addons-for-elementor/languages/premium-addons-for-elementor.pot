@@ -2,9 +2,9 @@
 # This file is distributed under the GNU General Public License v3.0.
 msgid ""
 msgstr ""
-"Project-Id-Version: Premium Addons for Elementor 4.11.125\n"
+"Project-Id-Version: Premium Addons for Elementor 4.11.127\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/pa-develop\n"
-"POT-Creation-Date: 2026-12-10 19:55:47+00:00\n"
+"POT-Creation-Date: 2026-12-14 15:12:56+00:00\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -257,7 +257,7 @@ msgstr ""
 #: addons/display-conditions.php:430
 #: modules/woocommerce/widgets/mini-cart.php:2383
 #: modules/woocommerce/widgets/woo-products.php:1503
-#: widgets/premium-banner.php:842 widgets/premium-blog.php:1822
+#: widgets/premium-banner.php:842 widgets/premium-blog.php:1745
 #: widgets/premium-button.php:1120 widgets/premium-carousel.php:1456
 #: widgets/premium-countdown.php:931 widgets/premium-counter.php:804
 #: widgets/premium-dual-header.php:1009 widgets/premium-fancytext.php:706
@@ -281,7 +281,7 @@ msgstr ""
 #: addons/display-conditions.php:440
 #: modules/woocommerce/widgets/mini-cart.php:2394
 #: modules/woocommerce/widgets/woo-products.php:1508
-#: widgets/premium-banner.php:852 widgets/premium-blog.php:1827
+#: widgets/premium-banner.php:852 widgets/premium-blog.php:1750
 #: widgets/premium-button.php:1125 widgets/premium-carousel.php:1461
 #: widgets/premium-countdown.php:941 widgets/premium-counter.php:814
 #: widgets/premium-dual-header.php:1019 widgets/premium-fancytext.php:711
@@ -438,8 +438,8 @@ msgstr ""
 #: modules/woocommerce/widgets/woo-products.php:1629
 #: modules/woocommerce/widgets/woo-products.php:1902
 #: modules/woocommerce/widgets/woo-products.php:2096
-#: widgets/premium-banner.php:1448 widgets/premium-blog.php:2732
-#: widgets/premium-blog.php:3063 widgets/premium-button.php:1435
+#: widgets/premium-banner.php:1448 widgets/premium-blog.php:2655
+#: widgets/premium-blog.php:2986 widgets/premium-button.php:1435
 #: widgets/premium-carousel.php:2131 widgets/premium-carousel.php:2875
 #: widgets/premium-contactform.php:1595 widgets/premium-grid.php:1813
 #: widgets/premium-grid.php:2041 widgets/premium-grid.php:2373
@@ -498,7 +498,7 @@ msgstr ""
 #: addons/floating-effects.php:205
 #: modules/woocommerce/widgets/woo-categories.php:544
 #: modules/woocommerce/widgets/woo-products.php:1703
-#: widgets/premium-blog.php:769 widgets/premium-grid.php:1144
+#: widgets/premium-blog.php:692 widgets/premium-grid.php:1144
 #: widgets/premium-notifications.php:1930 widgets/premium-person.php:301
 #: widgets/premium-search-form.php:2057 widgets/premium-videobox.php:1227
 msgid "Translate"
@@ -574,7 +574,7 @@ msgstr ""
 #: addons/floating-effects.php:503
 #: modules/woocommerce/widgets/woo-categories.php:540
 #: modules/woocommerce/widgets/woo-products.php:1699
-#: widgets/premium-banner.php:283 widgets/premium-blog.php:764
+#: widgets/premium-banner.php:283 widgets/premium-blog.php:687
 #: widgets/premium-grid.php:1139 widgets/premium-notifications.php:1925
 #: widgets/premium-person.php:296 widgets/premium-search-form.php:2052
 #: widgets/premium-videobox.php:1222
@@ -675,12 +675,12 @@ msgstr ""
 #: modules/woocommerce/widgets/woo-products.php:2645
 #: modules/woocommerce/widgets/woo-products.php:2894
 #: widgets/premium-banner.php:1344 widgets/premium-banner.php:1522
-#: widgets/premium-blog.php:1904 widgets/premium-blog.php:1962
-#: widgets/premium-blog.php:2393 widgets/premium-blog.php:2586
-#: widgets/premium-blog.php:2699 widgets/premium-blog.php:2750
-#: widgets/premium-blog.php:2857 widgets/premium-blog.php:2996
-#: widgets/premium-blog.php:3085 widgets/premium-blog.php:3174
-#: widgets/premium-blog.php:3401 widgets/premium-button.php:1283
+#: widgets/premium-blog.php:1827 widgets/premium-blog.php:1885
+#: widgets/premium-blog.php:2316 widgets/premium-blog.php:2509
+#: widgets/premium-blog.php:2622 widgets/premium-blog.php:2673
+#: widgets/premium-blog.php:2780 widgets/premium-blog.php:2919
+#: widgets/premium-blog.php:3008 widgets/premium-blog.php:3097
+#: widgets/premium-blog.php:3324 widgets/premium-button.php:1283
 #: widgets/premium-button.php:1540 widgets/premium-carousel.php:2098
 #: widgets/premium-carousel.php:2153 widgets/premium-carousel.php:2227
 #: widgets/premium-carousel.php:3021 widgets/premium-contactform.php:408
@@ -749,7 +749,7 @@ msgid "Filters"
 msgstr ""
 
 #: addons/floating-effects.php:952 widgets/premium-banner.php:285
-#: widgets/premium-blog.php:766 widgets/premium-grid.php:1141
+#: widgets/premium-blog.php:689 widgets/premium-grid.php:1141
 #: widgets/premium-icon-list.php:1558 widgets/premium-image-scroll.php:433
 #: widgets/premium-notifications.php:1927 widgets/premium-person.php:298
 #: widgets/premium-search-form.php:230 widgets/premium-search-form.php:2054
@@ -764,7 +764,7 @@ msgstr ""
 #: addons/floating-effects.php:984
 #: modules/woocommerce/widgets/woo-categories.php:541
 #: modules/woocommerce/widgets/woo-products.php:1700
-#: widgets/premium-banner.php:284 widgets/premium-blog.php:765
+#: widgets/premium-banner.php:284 widgets/premium-blog.php:688
 #: widgets/premium-grid.php:1140 widgets/premium-notifications.php:1926
 #: widgets/premium-person.php:297 widgets/premium-search-form.php:2053
 #: widgets/premium-videobox.php:1223
@@ -837,8 +837,8 @@ msgstr ""
 #: modules/woocommerce/widgets/woo-products.php:1799
 #: modules/woocommerce/widgets/woo-products.php:2045
 #: widgets/premium-banner.php:1067 widgets/premium-banner.php:1323
-#: widgets/premium-blog.php:1764 widgets/premium-blog.php:1883
-#: widgets/premium-blog.php:2680 widgets/premium-blog.php:2974
+#: widgets/premium-blog.php:1687 widgets/premium-blog.php:1806
+#: widgets/premium-blog.php:2603 widgets/premium-blog.php:2897
 #: widgets/premium-button.php:1218 widgets/premium-carousel.php:2076
 #: widgets/premium-carousel.php:2816 widgets/premium-contactform.php:788
 #: widgets/premium-contactform.php:1481 widgets/premium-dual-header.php:1079
@@ -880,7 +880,7 @@ msgstr ""
 #: modules/woocommerce/widgets/woo-cta.php:550
 #: modules/woocommerce/widgets/woo-cta.php:750
 #: modules/woocommerce/widgets/woo-products.php:742
-#: widgets/premium-banner.php:622 widgets/premium-blog.php:1765
+#: widgets/premium-banner.php:622 widgets/premium-blog.php:1688
 #: widgets/premium-button.php:764 widgets/premium-button.php:1034
 #: widgets/premium-carousel.php:755 widgets/premium-counter.php:604
 #: widgets/premium-icon-list.php:587 widgets/premium-image-button.php:751
@@ -1239,8 +1239,8 @@ msgstr ""
 #: modules/woocommerce/widgets/woo-products.php:981
 #: modules/woocommerce/widgets/woo-products.php:1695
 #: widgets/premium-banner.php:280 widgets/premium-banner.php:440
-#: widgets/premium-blog.php:612 widgets/premium-blog.php:737
-#: widgets/premium-blog.php:761 widgets/premium-blog.php:821
+#: widgets/premium-blog.php:535 widgets/premium-blog.php:660
+#: widgets/premium-blog.php:684 widgets/premium-blog.php:744
 #: widgets/premium-button.php:274 widgets/premium-button.php:1306
 #: widgets/premium-carousel.php:432 widgets/premium-carousel.php:795
 #: widgets/premium-contactform.php:329 widgets/premium-contactform.php:815
@@ -1334,6 +1334,7 @@ msgid "Content"
 msgstr ""
 
 #: addons/shape-divider.php:209
+#: includes/custom-widgets/generated-widget-base.php:222
 #: includes/pa-display-conditions/conditions/woo-total-price.php:55
 #: modules/woocommerce/widgets/mini-cart.php:430
 #: modules/woocommerce/widgets/woo-cta.php:623
@@ -1362,7 +1363,7 @@ msgstr ""
 #: modules/woocommerce/widgets/mini-cart.php:2190
 #: modules/woocommerce/widgets/mini-cart.php:3216
 #: modules/woocommerce/widgets/woo-products.php:494
-#: widgets/premium-blog.php:1518 widgets/premium-carousel.php:945
+#: widgets/premium-blog.php:1441 widgets/premium-carousel.php:945
 #: widgets/premium-carousel.php:2576 widgets/premium-grid.php:463
 #: widgets/premium-grid.php:1678 widgets/premium-image-scroll.php:485
 #: widgets/premium-media-wheel.php:1704 widgets/premium-media-wheel.php:2248
@@ -1380,7 +1381,7 @@ msgstr ""
 #: addons/shape-divider.php:249 modules/woocommerce/skins/skin-8.php:314
 #: modules/woocommerce/widgets/mini-cart.php:271
 #: modules/woocommerce/widgets/mini-cart.php:1503
-#: modules/woocommerce/widgets/mini-cart.php:1654 widgets/premium-blog.php:988
+#: modules/woocommerce/widgets/mini-cart.php:1654 widgets/premium-blog.php:911
 #: widgets/premium-carousel.php:551 widgets/premium-carousel.php:2594
 #: widgets/premium-countdown.php:521 widgets/premium-counter.php:697
 #: widgets/premium-dual-header.php:444 widgets/premium-dual-header.php:518
@@ -1401,7 +1402,7 @@ msgstr ""
 #: addons/shape-divider.php:253 modules/woocommerce/skins/skin-8.php:322
 #: modules/woocommerce/widgets/mini-cart.php:279
 #: modules/woocommerce/widgets/mini-cart.php:1511
-#: modules/woocommerce/widgets/mini-cart.php:1662 widgets/premium-blog.php:996
+#: modules/woocommerce/widgets/mini-cart.php:1662 widgets/premium-blog.php:919
 #: widgets/premium-carousel.php:559 widgets/premium-carousel.php:2586
 #: widgets/premium-countdown.php:529 widgets/premium-dual-header.php:452
 #: widgets/premium-dual-header.php:526 widgets/premium-dual-header.php:952
@@ -1555,8 +1556,9 @@ msgid "Use this option to change the width of the divider."
 msgstr ""
 
 #: addons/shape-divider.php:436
+#: includes/custom-widgets/generated-widget-base.php:342
 #: modules/woocommerce/widgets/woo-products.php:938
-#: widgets/premium-blog.php:579 widgets/premium-nav-menu.php:4079
+#: widgets/premium-blog.php:502 widgets/premium-nav-menu.php:4079
 #: widgets/premium-notifications.php:1475 widgets/premium-post-ticker.php:1388
 #: widgets/premium-search-form.php:3265
 msgid "Offset"
@@ -1588,7 +1590,7 @@ msgstr ""
 
 #: addons/shape-divider.php:528
 #: modules/woocommerce/widgets/woo-products.php:737
-#: widgets/premium-blog.php:1760 widgets/premium-media-wheel.php:1155
+#: widgets/premium-blog.php:1683 widgets/premium-media-wheel.php:1155
 msgid "Animation Direction"
 msgstr ""
 
@@ -1608,7 +1610,7 @@ msgstr ""
 #: modules/woocommerce/widgets/mini-cart.php:1458
 #: modules/woocommerce/widgets/woo-categories.php:570
 #: modules/woocommerce/widgets/woo-products.php:1754
-#: widgets/premium-banner.php:789 widgets/premium-blog.php:804
+#: widgets/premium-banner.php:789 widgets/premium-blog.php:727
 #: widgets/premium-carousel.php:1529 widgets/premium-carousel.php:2448
 #: widgets/premium-grid.php:251 widgets/premium-image-scroll.php:651
 #: widgets/premium-image-separator.php:357 widgets/premium-media-wheel.php:330
@@ -1719,13 +1721,13 @@ msgstr ""
 #: modules/woocommerce/widgets/woo-products.php:2883
 #: widgets/premium-banner.php:1101 widgets/premium-banner.php:1180
 #: widgets/premium-banner.php:1251 widgets/premium-banner.php:1330
-#: widgets/premium-banner.php:1455 widgets/premium-blog.php:1890
-#: widgets/premium-blog.php:1948 widgets/premium-blog.php:2116
-#: widgets/premium-blog.php:2304 widgets/premium-blog.php:2371
-#: widgets/premium-blog.php:2688 widgets/premium-blog.php:2739
-#: widgets/premium-blog.php:2822 widgets/premium-blog.php:2982
-#: widgets/premium-blog.php:3071 widgets/premium-blog.php:3160
-#: widgets/premium-blog.php:3317 widgets/premium-blog.php:3360
+#: widgets/premium-banner.php:1455 widgets/premium-blog.php:1813
+#: widgets/premium-blog.php:1871 widgets/premium-blog.php:2039
+#: widgets/premium-blog.php:2227 widgets/premium-blog.php:2294
+#: widgets/premium-blog.php:2611 widgets/premium-blog.php:2662
+#: widgets/premium-blog.php:2745 widgets/premium-blog.php:2905
+#: widgets/premium-blog.php:2994 widgets/premium-blog.php:3083
+#: widgets/premium-blog.php:3240 widgets/premium-blog.php:3283
 #: widgets/premium-carousel.php:1616 widgets/premium-carousel.php:2083
 #: widgets/premium-carousel.php:2138 widgets/premium-carousel.php:2215
 #: widgets/premium-carousel.php:2393 widgets/premium-contactform.php:384
@@ -1860,7 +1862,7 @@ msgstr ""
 #: modules/woocommerce/widgets/woo-cta.php:369
 #: modules/woocommerce/widgets/woo-products.php:1681
 #: widgets/premium-banner.php:224 widgets/premium-banner.php:442
-#: widgets/premium-blog.php:2035 widgets/premium-carousel.php:1497
+#: widgets/premium-blog.php:1958 widgets/premium-carousel.php:1497
 #: widgets/premium-counter.php:360 widgets/premium-grid.php:1421
 #: widgets/premium-icon-list.php:314 widgets/premium-image-scroll.php:172
 #: widgets/premium-image-scroll.php:776 widgets/premium-image-separator.php:215
@@ -2055,7 +2057,7 @@ msgstr ""
 #: modules/woocommerce/widgets/woo-cta.php:1481
 #: modules/woocommerce/widgets/woo-cta.php:1538
 #: modules/woocommerce/widgets/woo-products.php:1806
-#: widgets/premium-blog.php:2554 widgets/premium-button.php:1225
+#: widgets/premium-blog.php:2477 widgets/premium-button.php:1225
 #: widgets/premium-button.php:1442 widgets/premium-contactform.php:1086
 #: widgets/premium-contactform.php:1378 widgets/premium-dual-header.php:1092
 #: widgets/premium-dual-header.php:1434 widgets/premium-grid.php:1939
@@ -2152,7 +2154,7 @@ msgstr ""
 #: addons/tooltips.php:588 modules/woocommerce/widgets/mini-cart.php:1459
 #: modules/woocommerce/widgets/woo-categories.php:571
 #: modules/woocommerce/widgets/woo-products.php:1755
-#: widgets/premium-banner.php:788 widgets/premium-blog.php:803
+#: widgets/premium-banner.php:788 widgets/premium-blog.php:726
 #: widgets/premium-carousel.php:1530 widgets/premium-carousel.php:2563
 #: widgets/premium-grid.php:252 widgets/premium-image-scroll.php:308
 #: widgets/premium-image-scroll.php:652 widgets/premium-image-separator.php:356
@@ -2169,7 +2171,7 @@ msgstr ""
 #: addons/tooltips.php:590 modules/woocommerce/widgets/mini-cart.php:1460
 #: modules/woocommerce/widgets/woo-categories.php:572
 #: modules/woocommerce/widgets/woo-products.php:1756
-#: widgets/premium-banner.php:790 widgets/premium-blog.php:805
+#: widgets/premium-banner.php:790 widgets/premium-blog.php:728
 #: widgets/premium-carousel.php:1531 widgets/premium-carousel.php:2564
 #: widgets/premium-image-scroll.php:307 widgets/premium-image-separator.php:358
 #: widgets/premium-image-separator.php:692 widgets/premium-media-wheel.php:331
@@ -2291,14 +2293,14 @@ msgstr ""
 #: widgets/premium-banner.php:1022 widgets/premium-banner.php:1046
 #: widgets/premium-banner.php:1363 widgets/premium-banner.php:1387
 #: widgets/premium-banner.php:1544 widgets/premium-banner.php:1611
-#: widgets/premium-blog.php:1926 widgets/premium-blog.php:1984
-#: widgets/premium-blog.php:2271 widgets/premium-blog.php:2423
-#: widgets/premium-blog.php:2718 widgets/premium-blog.php:2769
-#: widgets/premium-blog.php:2877 widgets/premium-blog.php:2901
-#: widgets/premium-blog.php:3019 widgets/premium-blog.php:3043
-#: widgets/premium-blog.php:3108 widgets/premium-blog.php:3132
-#: widgets/premium-blog.php:3197 widgets/premium-blog.php:3221
-#: widgets/premium-blog.php:3429 widgets/premium-button.php:1335
+#: widgets/premium-blog.php:1849 widgets/premium-blog.php:1907
+#: widgets/premium-blog.php:2194 widgets/premium-blog.php:2346
+#: widgets/premium-blog.php:2641 widgets/premium-blog.php:2692
+#: widgets/premium-blog.php:2800 widgets/premium-blog.php:2824
+#: widgets/premium-blog.php:2942 widgets/premium-blog.php:2966
+#: widgets/premium-blog.php:3031 widgets/premium-blog.php:3055
+#: widgets/premium-blog.php:3120 widgets/premium-blog.php:3144
+#: widgets/premium-blog.php:3352 widgets/premium-button.php:1335
 #: widgets/premium-button.php:1359 widgets/premium-button.php:1601
 #: widgets/premium-button.php:1625 widgets/premium-carousel.php:1570
 #: widgets/premium-carousel.php:1644 widgets/premium-carousel.php:2117
@@ -2502,10 +2504,10 @@ msgstr ""
 #: modules/woocommerce/widgets/woo-products.php:2751
 #: modules/woocommerce/widgets/woo-products.php:2920
 #: widgets/premium-banner.php:1426 widgets/premium-banner.php:1577
-#: widgets/premium-blog.php:2021 widgets/premium-blog.php:2466
-#: widgets/premium-blog.php:2633 widgets/premium-blog.php:2785
-#: widgets/premium-blog.php:2939 widgets/premium-blog.php:3256
-#: widgets/premium-blog.php:3441 widgets/premium-button.php:1421
+#: widgets/premium-blog.php:1944 widgets/premium-blog.php:2389
+#: widgets/premium-blog.php:2556 widgets/premium-blog.php:2708
+#: widgets/premium-blog.php:2862 widgets/premium-blog.php:3179
+#: widgets/premium-blog.php:3364 widgets/premium-button.php:1421
 #: widgets/premium-button.php:1703 widgets/premium-carousel.php:3052
 #: widgets/premium-contactform.php:459 widgets/premium-contactform.php:774
 #: widgets/premium-contactform.php:1345 widgets/premium-contactform.php:1581
@@ -2602,7 +2604,7 @@ msgid "Padding"
 msgstr ""
 
 #: addons/tooltips.php:672 modules/woocommerce/skins/skin-base.php:1196
-#: widgets/premium-blog.php:822 widgets/premium-notifications.php:1986
+#: widgets/premium-blog.php:745 widgets/premium-notifications.php:1986
 #: widgets/premium-progressbar.php:899 widgets/premium-progressbar.php:1573
 msgid "Arrow"
 msgstr ""
@@ -2611,7 +2613,7 @@ msgstr ""
 msgid "Arrow Color"
 msgstr ""
 
-#: addons/tooltips.php:716 admin/includes/admin-helper.php:614
+#: addons/tooltips.php:716 admin/includes/admin-helper.php:622
 msgid "Settings"
 msgstr ""
 
@@ -2707,8 +2709,8 @@ msgstr ""
 #: modules/woocommerce/widgets/mini-cart.php:2337
 #: modules/woocommerce/widgets/woo-products.php:553
 #: modules/woocommerce/widgets/woo-products.php:1422
-#: widgets/premium-blog.php:1579 widgets/premium-blog.php:2667
-#: widgets/premium-blog.php:2927 widgets/premium-carousel.php:685
+#: widgets/premium-blog.php:1502 widgets/premium-blog.php:2590
+#: widgets/premium-blog.php:2850 widgets/premium-carousel.php:685
 #: widgets/premium-carousel.php:1081 widgets/premium-countdown.php:1348
 #: widgets/premium-countdown.php:1436 widgets/premium-grid.php:1556
 #: widgets/premium-media-wheel.php:1039 widgets/premium-notifications.php:3411
@@ -2745,7 +2747,7 @@ msgstr ""
 
 #: addons/tooltips.php:838 modules/woocommerce/widgets/mini-cart.php:1009
 #: modules/woocommerce/widgets/woo-products.php:1732
-#: widgets/premium-blog.php:701 widgets/premium-blog.php:2153
+#: widgets/premium-blog.php:624 widgets/premium-blog.php:2076
 #: widgets/premium-contactform.php:927 widgets/premium-counter.php:950
 #: widgets/premium-fancytext.php:1264 widgets/premium-grid.php:221
 #: widgets/premium-grid.php:436 widgets/premium-grid.php:699
@@ -2770,7 +2772,7 @@ msgstr ""
 msgid "Animation"
 msgstr ""
 
-#: addons/tooltips.php:868 widgets/premium-blog.php:1394
+#: addons/tooltips.php:868 widgets/premium-blog.php:1317
 #: widgets/premium-carousel.php:1237 widgets/premium-pinterest-feed.php:1070
 #: widgets/premium-post-ticker.php:2039 widgets/premium-search-form.php:1438
 #: widgets/premium-tiktok-feed.php:1040
@@ -2918,133 +2920,133 @@ msgstr ""
 msgid "Learn More"
 msgstr ""
 
-#: admin/includes/admin-helper.php:357
+#: admin/includes/admin-helper.php:365
 msgid "Your submission was successful."
 msgstr ""
 
-#: admin/includes/admin-helper.php:358
+#: admin/includes/admin-helper.php:366
 msgid "Your submission failed because of an error"
 msgstr ""
 
-#: admin/includes/admin-helper.php:359
+#: admin/includes/admin-helper.php:367
 msgid "Saving AI ability settings…"
 msgstr ""
 
-#: admin/includes/admin-helper.php:360
+#: admin/includes/admin-helper.php:368
 msgid "AI ability settings could not be saved."
 msgstr ""
 
-#: admin/includes/admin-helper.php:361
+#: admin/includes/admin-helper.php:369
 msgid "Enabling OAuth…"
 msgstr ""
 
-#: admin/includes/admin-helper.php:362
+#: admin/includes/admin-helper.php:370
 #: admin/includes/custom-widget-dashboard.php:104
 msgid "The request failed. Please try again."
 msgstr ""
 
-#: admin/includes/admin-helper.php:363
+#: admin/includes/admin-helper.php:371
 msgid "Checking…"
 msgstr ""
 
-#: admin/includes/admin-helper.php:364
+#: admin/includes/admin-helper.php:372
 msgid "Revoke this connection? The client stops working right away."
 msgstr ""
 
-#: admin/includes/admin-helper.php:365
+#: admin/includes/admin-helper.php:373
 msgid "Revoking…"
 msgstr ""
 
-#: admin/includes/admin-helper.php:366
+#: admin/includes/admin-helper.php:374
 msgid "The connection could not be revoked. Please try again."
 msgstr ""
 
-#: admin/includes/admin-helper.php:367
+#: admin/includes/admin-helper.php:375
 #: admin/includes/templates/modules-settings.php:63
 msgid "Scan & Disable Unused Widgets"
 msgstr ""
 
-#: admin/includes/admin-helper.php:368
+#: admin/includes/admin-helper.php:376
 msgid "Scanning your site…"
 msgstr ""
 
-#: admin/includes/admin-helper.php:369
+#: admin/includes/admin-helper.php:377
 msgid "Scan Failed"
 msgstr ""
 
-#: admin/includes/admin-helper.php:370
+#: admin/includes/admin-helper.php:378
 msgid "The scan could not be completed. Please try again."
 msgstr ""
 
-#: admin/includes/admin-helper.php:372
+#: admin/includes/admin-helper.php:380
 #. translators: %d: number of widgets that were disabled
 msgid "%d Widgets Disabled!"
 msgstr ""
 
-#: admin/includes/admin-helper.php:373
+#: admin/includes/admin-helper.php:381
 msgid "Your Elementor editor should load faster now."
 msgstr ""
 
-#: admin/includes/admin-helper.php:374
+#: admin/includes/admin-helper.php:382
 msgid "Nothing to Disable"
 msgstr ""
 
-#: admin/includes/admin-helper.php:375
+#: admin/includes/admin-helper.php:383
 msgid "Every unused widget was already switched off."
 msgstr ""
 
-#: admin/includes/admin-helper.php:376
+#: admin/includes/admin-helper.php:384
 msgid "All of your Premium Addons widgets are in use."
 msgstr ""
 
-#: admin/includes/admin-helper.php:382 admin/includes/admin-helper.php:2050
+#: admin/includes/admin-helper.php:390 admin/includes/admin-helper.php:2059
 #: admin/includes/templates/version-control.php:22
 msgid "Rollback to Previous Version"
 msgstr ""
 
-#: admin/includes/admin-helper.php:384 admin/includes/admin-helper.php:399
+#: admin/includes/admin-helper.php:392 admin/includes/admin-helper.php:407
 #. translators: %s: PA stable version
 msgid "Are you sure you want to reinstall version %s?"
 msgstr ""
 
-#: admin/includes/admin-helper.php:385
+#: admin/includes/admin-helper.php:393
 msgid "Continue"
 msgstr ""
 
-#: admin/includes/admin-helper.php:386
+#: admin/includes/admin-helper.php:394
 #: admin/includes/custom-widget-dashboard.php:101
 msgid "Cancel"
 msgstr ""
 
-#: admin/includes/admin-helper.php:626
+#: admin/includes/admin-helper.php:634
 msgid "Save 40%"
 msgstr ""
 
-#: admin/includes/admin-helper.php:670
+#: admin/includes/admin-helper.php:678
 msgid "View Premium Addons for Elementor Documentation"
 msgstr ""
 
-#: admin/includes/admin-helper.php:670
+#: admin/includes/admin-helper.php:678
 msgid "Docs & FAQs"
 msgstr ""
 
-#: admin/includes/admin-helper.php:672
+#: admin/includes/admin-helper.php:680
 msgid "View Premium Addons Video Tutorials"
 msgstr ""
 
-#: admin/includes/admin-helper.php:672
+#: admin/includes/admin-helper.php:680
 msgid "Video Tutorials"
 msgstr ""
 
-#: admin/includes/admin-helper.php:674
+#: admin/includes/admin-helper.php:682
 msgid "Rate plugin"
 msgstr ""
 
-#: admin/includes/admin-helper.php:674
+#: admin/includes/admin-helper.php:682
 msgid "Rate the plugin ★★★★★"
 msgstr ""
 
-#: admin/includes/admin-helper.php:699
+#: admin/includes/admin-helper.php:707
 #: modules/woocommerce/widgets/woo-categories.php:157
 #: modules/woocommerce/widgets/woo-cta.php:188
 #: modules/woocommerce/widgets/woo-products.php:253
@@ -3055,144 +3057,144 @@ msgstr ""
 msgid "General"
 msgstr ""
 
-#: admin/includes/admin-helper.php:706
+#: admin/includes/admin-helper.php:714
 msgid "Widgets & Add-ons"
 msgstr ""
 
-#: admin/includes/admin-helper.php:713 widgets/premium-pricing-table.php:1211
+#: admin/includes/admin-helper.php:721 widgets/premium-pricing-table.php:1211
 #: widgets/premium-pricing-table.php:1787
 #: widgets/premium-pricing-table.php:2638
 msgid "Features"
 msgstr ""
 
-#: admin/includes/admin-helper.php:720 widgets/premium-videobox.php:3750
+#: admin/includes/admin-helper.php:728 widgets/premium-videobox.php:3750
 msgid "Integrations"
 msgstr ""
 
-#: admin/includes/admin-helper.php:727
+#: admin/includes/admin-helper.php:735
 msgid "Version Control"
 msgstr ""
 
-#: admin/includes/admin-helper.php:734
+#: admin/includes/admin-helper.php:742
 msgid "White Labeling"
 msgstr ""
 
-#: admin/includes/admin-helper.php:741
+#: admin/includes/admin-helper.php:749
 msgid "System Info"
 msgstr ""
 
-#: admin/includes/admin-helper.php:759
+#: admin/includes/admin-helper.php:767
 #: admin/includes/setup-wizard/content-views/ai.php:151
 msgid "MCP Config & AI Abilities"
 msgstr ""
 
-#: admin/includes/admin-helper.php:772
+#: admin/includes/admin-helper.php:780
 msgid "License"
 msgstr ""
 
-#: admin/includes/admin-helper.php:826
+#: admin/includes/admin-helper.php:834
 msgid "PA Setup Wizard"
 msgstr ""
 
-#: admin/includes/admin-helper.php:827
+#: admin/includes/admin-helper.php:835
 msgid "Run Setup Wizard"
 msgstr ""
 
-#: admin/includes/admin-helper.php:1014
+#: admin/includes/admin-helper.php:1022
 msgid "Black Friday SALE 2026"
 msgstr ""
 
-#: admin/includes/admin-helper.php:1015
+#: admin/includes/admin-helper.php:1023
 msgid ""
 "Supercharge your Elementor with PRO Widgets & Addons that you won't find "
 "anywhere else."
 msgstr ""
 
-#: admin/includes/admin-helper.php:1015
+#: admin/includes/admin-helper.php:1023
 msgid "save up to 40%!"
 msgstr ""
 
-#: admin/includes/admin-helper.php:1016
+#: admin/includes/admin-helper.php:1024
 msgid "Get Pro"
 msgstr ""
 
-#: admin/includes/admin-helper.php:1026
+#: admin/includes/admin-helper.php:1034
 msgid "Upgrade to Lifetime!"
 msgstr ""
 
-#: admin/includes/admin-helper.php:1027
+#: admin/includes/admin-helper.php:1035
 msgid ""
 "Pay only the difference and enjoy an <span class=\"papro-sale-notice\"> "
 "EXTRA 40% OFF</span> when you upgrade your Premium Addons Pro license to "
 "Lifetime — no renewals, no hassle, just lifetime access forever."
 msgstr ""
 
-#: admin/includes/admin-helper.php:1028
+#: admin/includes/admin-helper.php:1036
 #: admin/includes/setup-wizard/content-views/upgrade.php:111
 msgid "Upgrade Now"
 msgstr ""
 
-#: admin/includes/admin-helper.php:1049 admin/includes/admin-helper.php:1570
-#: admin/includes/admin-helper.php:1609 admin/includes/admin-helper.php:2069
-#: admin/includes/admin-helper.php:2094 admin/includes/admin-helper.php:2307
-#: admin/includes/admin-helper.php:2332 includes/assets-manager.php:778
+#: admin/includes/admin-helper.php:1057 admin/includes/admin-helper.php:1581
+#: admin/includes/admin-helper.php:1620 admin/includes/admin-helper.php:2078
+#: admin/includes/admin-helper.php:2103 admin/includes/admin-helper.php:2316
+#: admin/includes/admin-helper.php:2341 includes/assets-manager.php:778
 msgid "You are not allowed to do this action"
 msgstr ""
 
-#: admin/includes/admin-helper.php:1323 admin/includes/admin-helper.php:1373
-#: admin/includes/admin-helper.php:1397 admin/includes/admin-helper.php:1472
-#: admin/includes/admin-helper.php:1547
+#: admin/includes/admin-helper.php:1327 admin/includes/admin-helper.php:1384
+#: admin/includes/admin-helper.php:1408 admin/includes/admin-helper.php:1483
+#: admin/includes/admin-helper.php:1558
 msgid "You are not allowed to do this action."
 msgstr ""
 
-#: admin/includes/admin-helper.php:1331
+#: admin/includes/admin-helper.php:1335
 msgid "No AI ability settings were provided."
 msgstr ""
 
-#: admin/includes/admin-helper.php:1342
+#: admin/includes/admin-helper.php:1346
 msgid "The AI ability settings could not be saved."
 msgstr ""
 
-#: admin/includes/admin-helper.php:1353
+#: admin/includes/admin-helper.php:1364
 msgid "AI ability settings saved."
 msgstr ""
 
-#: admin/includes/admin-helper.php:1409
+#: admin/includes/admin-helper.php:1420
 msgid "Invalid connection."
 msgstr ""
 
-#: admin/includes/admin-helper.php:1427
+#: admin/includes/admin-helper.php:1438
 msgid "That connection no longer exists. Reload the page."
 msgstr ""
 
-#: admin/includes/admin-helper.php:1440
+#: admin/includes/admin-helper.php:1451
 msgid "The connection could not be revoked. Try again."
 msgstr ""
 
-#: admin/includes/admin-helper.php:1491
+#: admin/includes/admin-helper.php:1502
 #. translators: %s: error message from the REST authentication filter.
 msgid ""
 "A password-protection or firewall plugin on this site blocks "
 "unauthenticated REST API requests, which OAuth needs: %s"
 msgstr ""
 
-#: admin/includes/admin-helper.php:1501
+#: admin/includes/admin-helper.php:1512
 msgid ""
 "OAuth tables could not be created. Confirm that your database user can "
 "create tables, then try again."
 msgstr ""
 
-#: admin/includes/admin-helper.php:1526
+#: admin/includes/admin-helper.php:1537
 msgid ""
 "OAuth connection enabled. Connect your AI client with the configuration "
 "below."
 msgstr ""
 
-#: admin/includes/admin-helper.php:2029
+#: admin/includes/admin-helper.php:2038
 msgid "Sorry, you are not allowed to roll back plugins on this site."
 msgstr ""
 
-#: admin/includes/admin-helper.php:2315
+#: admin/includes/admin-helper.php:2324
 msgid "Elementor usage data is not available on this site."
 msgstr ""
 
@@ -3238,45 +3240,19 @@ msgstr ""
 msgid "Maybe Later"
 msgstr ""
 
+#: admin/includes/admin-notices.php:372
+msgid "A few examples of what you can create using AI Widget Builder."
+msgstr ""
+
 #: admin/includes/admin-notices.php:375
-msgid ""
-"Go Pro today: AI-built widgets that show your posts, WooCommerce products "
-"and other dynamic content are coming soon to Premium Addons Pro."
+msgid "See the Examples"
 msgstr ""
 
 #: admin/includes/admin-notices.php:376
-msgid "Get Pro – Up to 40% Off"
+msgid "Build Your Own"
 msgstr ""
 
-#: admin/includes/admin-notices.php:381
-msgid ""
-"Let your AI build on every site you own. Upgrade to Unlimited Lifetime, pay "
-"only the difference, up to 40% off."
-msgstr ""
-
-#: admin/includes/admin-notices.php:382
-msgid "Go Unlimited Lifetime"
-msgstr ""
-
-#: admin/includes/admin-notices.php:388
-msgid "New:"
-msgstr ""
-
-#: admin/includes/admin-notices.php:389
-msgid ""
-"Build your own Elementor widgets with AI. Describe any widget you can "
-"imagine, and ChatGPT or Claude builds it for you, no coding needed."
-msgstr ""
-
-#: admin/includes/admin-notices.php:405
-msgid "Build Your First Widget"
-msgstr ""
-
-#: admin/includes/admin-notices.php:406
-msgid "See How It Works"
-msgstr ""
-
-#: admin/includes/admin-notices.php:612
+#: admin/includes/admin-notices.php:582
 msgid "Premium Addons News"
 msgstr ""
 
@@ -3523,7 +3499,7 @@ msgstr ""
 #: modules/woocommerce/widgets/woo-categories.php:170
 #: modules/woocommerce/widgets/woo-products.php:283
 #: modules/woocommerce/widgets/woo-products.php:2213
-#: widgets/premium-blog.php:1354 widgets/premium-carousel.php:55
+#: widgets/premium-blog.php:1277 widgets/premium-carousel.php:55
 #: widgets/premium-carousel.php:186 widgets/premium-person.php:1180
 #: widgets/premium-person.php:1873 widgets/premium-pinterest-feed.php:1049
 #: widgets/premium-search-form.php:1419 widgets/premium-testimonials.php:450
@@ -3724,7 +3700,7 @@ msgstr ""
 #: modules/woocommerce/widgets/woo-cta.php:327
 #: modules/woocommerce/widgets/woo-cta.php:926 widgets/premium-banner.php:637
 #: widgets/premium-banner.php:647 widgets/premium-banner.php:1298
-#: widgets/premium-blog.php:2647 widgets/premium-button.php:75
+#: widgets/premium-blog.php:2570 widgets/premium-button.php:75
 #: widgets/premium-button.php:204 widgets/premium-button.php:1158
 #: widgets/premium-image-button.php:201 widgets/premium-image-button.php:1127
 #: widgets/premium-modalbox.php:266 widgets/premium-notifications.php:3390
@@ -4959,7 +4935,7 @@ msgid "Back"
 msgstr ""
 
 #: admin/includes/setup-wizard/main-view.php:141
-#: includes/premium-template-tags.php:935 widgets/premium-blog.php:1703
+#: includes/premium-template-tags.php:988 widgets/premium-blog.php:1626
 #: widgets/premium-search-form.php:1376
 msgid "Next"
 msgstr ""
@@ -5072,6 +5048,7 @@ msgid "Use Elementor 3rd Party Plugins Widgets"
 msgstr ""
 
 #: admin/includes/templates/ai-abilities.php:327
+#: admin/includes/templates/ai-abilities.php:341
 msgid "Pro"
 msgstr ""
 
@@ -5081,8 +5058,19 @@ msgid ""
 "plugins."
 msgstr ""
 
+#: admin/includes/templates/ai-abilities.php:334
+#: admin/includes/templates/ai-abilities.php:340
+msgid "Build dynamic data widgets"
+msgstr ""
+
+#: admin/includes/templates/ai-abilities.php:343
+msgid ""
+"Allow AI assistants to build custom widgets that show posts, products, "
+"categories and ACF fields."
+msgstr ""
+
 #: admin/includes/templates/custom-widgets.php:33
-#: includes/templates/classes/manager.php:182 widgets/premium-blog.php:1278
+#: includes/templates/classes/manager.php:182 widgets/premium-blog.php:1201
 #: widgets/premium-grid.php:512
 msgid "All"
 msgstr ""
@@ -5419,7 +5407,7 @@ msgstr ""
 msgid "This will exclude the dynamic generated CSS/JS files from being minified."
 msgstr ""
 
-#: admin/includes/templates/license.php:14 includes/abilities/helpers.php:178
+#: admin/includes/templates/license.php:14 includes/abilities/helpers.php:217
 msgid "40% OFF"
 msgstr ""
 
@@ -6127,92 +6115,94 @@ msgid ""
 "able to reset White Labeling tab options."
 msgstr ""
 
-#: includes/abilities/bootstrap.php:192
+#: includes/abilities/bootstrap.php:202
 msgid "Discovery"
 msgstr ""
 
-#: includes/abilities/bootstrap.php:193
+#: includes/abilities/bootstrap.php:203
 msgid "Abilities that read site and content state without changing anything."
 msgstr ""
 
-#: includes/abilities/bootstrap.php:196
+#: includes/abilities/bootstrap.php:206
 msgid "Page/Post Management"
 msgstr ""
 
-#: includes/abilities/bootstrap.php:197
+#: includes/abilities/bootstrap.php:207
 msgid ""
 "Abilities that create and manage WordPress pages and posts as Elementor "
 "documents."
 msgstr ""
 
-#: includes/abilities/bootstrap.php:200
+#: includes/abilities/bootstrap.php:210
 msgid "Menus"
 msgstr ""
 
-#: includes/abilities/bootstrap.php:201
+#: includes/abilities/bootstrap.php:211
 msgid "Abilities that create and edit WordPress menus and Premium Mega Menu items."
 msgstr ""
 
-#: includes/abilities/bootstrap.php:204
+#: includes/abilities/bootstrap.php:214
 msgid "Build"
 msgstr ""
 
-#: includes/abilities/bootstrap.php:205
+#: includes/abilities/bootstrap.php:215
 msgid ""
 "Abilities that create, edit, and remove Elementor elements on a page — "
 "containers, atomic flexbox, element settings, and deletion."
 msgstr ""
 
-#: includes/abilities/bootstrap.php:208
+#: includes/abilities/bootstrap.php:218
 msgid "Media"
 msgstr ""
 
-#: includes/abilities/bootstrap.php:209
+#: includes/abilities/bootstrap.php:219
 msgid "Abilities that read and add images in the WordPress media library."
 msgstr ""
 
-#: includes/abilities/bootstrap.php:212
+#: includes/abilities/bootstrap.php:222
 msgid "Dashboard"
 msgstr ""
 
-#: includes/abilities/bootstrap.php:213
+#: includes/abilities/bootstrap.php:223
 msgid "Abilities for managing the Premium Addons dashboard."
 msgstr ""
 
-#: includes/abilities/bootstrap.php:216
+#: includes/abilities/bootstrap.php:226
 msgid "Cross Domain Copy & Paste"
 msgstr ""
 
-#: includes/abilities/bootstrap.php:217
+#: includes/abilities/bootstrap.php:227
 msgid ""
 "Abilities that copy Elementor elements from one site to another without the "
 "content passing through the AI client."
 msgstr ""
 
-#: includes/abilities/bootstrap.php:220
+#: includes/abilities/bootstrap.php:230
 #: includes/templates/classes/config.php:53
 msgid "Premium Templates"
 msgstr ""
 
-#: includes/abilities/bootstrap.php:221
+#: includes/abilities/bootstrap.php:231
 msgid ""
 "Abilities that browse the Premium Templates catalog and insert its "
 "ready-made sections into pages."
 msgstr ""
 
-#: includes/abilities/bootstrap.php:224
+#: includes/abilities/bootstrap.php:234
 msgid "Custom Widgets"
 msgstr ""
 
-#: includes/abilities/bootstrap.php:225
-msgid "Abilities that create, update, and publish AI-generated Elementor widgets."
+#: includes/abilities/bootstrap.php:235
+msgid ""
+"Abilities that create, update, publish, and move AI-generated Elementor "
+"widgets between sites."
 msgstr ""
 
-#: includes/abilities/bootstrap.php:286
+#: includes/abilities/bootstrap.php:296
 msgid "Premium Addons MCP Server"
 msgstr ""
 
-#: includes/abilities/bootstrap.php:287
+#: includes/abilities/bootstrap.php:297
 msgid ""
 "Exposes Premium Addons widgets, templates and site data as MCP tools for AI "
 "agents."
@@ -6634,7 +6624,7 @@ msgid ""
 "be updated."
 msgstr ""
 
-#: includes/abilities/connection-log.php:273
+#: includes/abilities/connection-log.php:234
 msgid "MCP Client"
 msgstr ""
 
@@ -6650,12 +6640,13 @@ msgstr ""
 
 #: includes/abilities/custom-widgets/create-custom-widget.php:53
 msgid ""
-"The human-readable name shown in the Elementor widget panel. Before "
-"proposing a custom widget, check premium-addons/list-available-elements and "
-"use an installed widget when one fits. Only when none fits, explain the "
-"proposal and get the user's explicit approval before calling this ability. "
-"After creation, ask an administrator to preview the draft; publishing is a "
-"separate step that needs their explicit approval."
+"The widget name shown on the AI Widget Builder dashboard and in the "
+"Elementor widget panel. Before proposing a custom widget, check "
+"premium-addons/list-available-elements and use an installed widget when one "
+"fits. Only when none fits, explain the proposal and get the user's explicit "
+"approval before calling this ability. After creation, ask an administrator "
+"to preview the draft; publishing is a separate step that needs their "
+"explicit approval."
 msgstr ""
 
 #: includes/abilities/custom-widgets/create-custom-widget.php:59
@@ -6667,11 +6658,9 @@ msgstr ""
 
 #: includes/abilities/custom-widgets/create-custom-widget.php:65
 msgid ""
-"Never create a dynamic-data widget, such as one that queries posts or "
-"products, even if Premium Addons Pro is installed. Refuse, and tell the "
-"user dynamic-data widgets are coming soon in Premium Addons Pro. This is a "
-"workflow boundary, not a sandbox: the PHP can still query WordPress APIs "
-"and runs with WordPress privileges. PHP for one Elementor Widget_Base class."
+"PHP for one Elementor Widget_Base class. To show site content (posts, "
+"products, terms, ACF fields, templates), use only the \"custom-widgets\" "
+"design-guide helpers, which need Premium Addons Pro."
 msgstr ""
 
 #: includes/abilities/custom-widgets/create-custom-widget.php:70
@@ -6697,6 +6686,7 @@ msgid "Stable custom widget record ID."
 msgstr ""
 
 #: includes/abilities/custom-widgets/create-custom-widget.php:89
+#: includes/abilities/custom-widgets/export-custom-widget.php:90
 #: includes/abilities/custom-widgets/get-custom-widget.php:70
 #: includes/abilities/custom-widgets/list-custom-widgets.php:65
 #: includes/abilities/custom-widgets/publish-custom-widget.php:70
@@ -6711,6 +6701,7 @@ msgstr ""
 
 #: includes/abilities/custom-widgets/create-custom-widget.php:97
 #: includes/abilities/custom-widgets/get-custom-widget.php:78
+#: includes/abilities/custom-widgets/import-custom-widget.php:81
 #: includes/abilities/custom-widgets/list-custom-widgets.php:73
 #: includes/abilities/custom-widgets/publish-custom-widget.php:74
 msgid "Elementor widget type key."
@@ -6739,6 +6730,7 @@ msgid "A title and PHP source are required."
 msgstr ""
 
 #: includes/abilities/custom-widgets/create-custom-widget.php:148
+#: includes/custom-widgets/manager.php:546
 msgid "The widget title must be 80 characters or fewer."
 msgstr ""
 
@@ -6754,6 +6746,71 @@ msgid ""
 "in the Premium Addons category, drag it onto the canvas, and preview it "
 "there. Draft PHP, CSS, and JavaScript load only in authenticated Elementor "
 "editor preview requests."
+msgstr ""
+
+#: includes/abilities/custom-widgets/export-custom-widget.php:51
+msgid "Export Custom Widgets for Copy"
+msgstr ""
+
+#: includes/abilities/custom-widgets/export-custom-widget.php:52
+msgid "Packages custom widgets so they can be copied to another site."
+msgstr ""
+
+#: includes/abilities/custom-widgets/export-custom-widget.php:66
+msgid ""
+"Custom widget IDs from premium-addons/list-custom-widgets. Each widget "
+"travels with its published revision, or its test revision when it was never "
+"published. One unknown ID fails the whole export."
+msgstr ""
+
+#: includes/abilities/custom-widgets/export-custom-widget.php:72
+msgid ""
+"The signed transfer reference. The widget code is never returned; it stays "
+"on this site until the destination fetches it."
+msgstr ""
+
+#: includes/abilities/custom-widgets/export-custom-widget.php:76
+msgid ""
+"Signed, single-use URL to hand to premium-addons/import-custom-widget on "
+"the destination site, where the widgets land as test revisions to preview "
+"and publish. It does not work with premium-addons/import-elements."
+msgstr ""
+
+#: includes/abilities/custom-widgets/export-custom-widget.php:80
+msgid ""
+"Unix timestamp the transfer URL stops working at. Tell the user when it "
+"expires."
+msgstr ""
+
+#: includes/abilities/custom-widgets/export-custom-widget.php:84
+msgid "The packaged widgets."
+msgstr ""
+
+#: includes/abilities/custom-widgets/export-custom-widget.php:94
+msgid "Elementor widget type key. It stays the same on the destination."
+msgstr ""
+
+#: includes/abilities/custom-widgets/export-custom-widget.php:98
+msgid "Revision number that was packaged."
+msgstr ""
+
+#: includes/abilities/custom-widgets/export-custom-widget.php:102
+msgid ""
+"Whether the widget shows site content, so importing it needs Premium Addons "
+"Pro on the destination."
+msgstr ""
+
+#: includes/abilities/custom-widgets/export-custom-widget.php:135
+msgid "Provide at least one custom widget ID."
+msgstr ""
+
+#: includes/abilities/custom-widgets/export-custom-widget.php:148
+#. translators: %d: custom widget ID.
+msgid "No custom widget with ID %d exists. Nothing was exported."
+msgstr ""
+
+#: includes/abilities/custom-widgets/export-custom-widget.php:189
+msgid "The selected custom widgets could not be packaged for transfer."
 msgstr ""
 
 #: includes/abilities/custom-widgets/get-custom-widget.php:41
@@ -6779,6 +6836,7 @@ msgstr ""
 
 #: includes/abilities/custom-widgets/get-custom-widget.php:66
 #: includes/abilities/custom-widgets/publish-custom-widget.php:66
+#: includes/abilities/custom-widgets/rename-custom-widget.php:67
 #: includes/abilities/custom-widgets/update-custom-widget.php:77
 msgid "Stable custom widget ID."
 msgstr ""
@@ -6809,8 +6867,138 @@ msgstr ""
 msgid "Widget JavaScript."
 msgstr ""
 
-#: includes/abilities/custom-widgets/get-custom-widget.php:129
+#: includes/abilities/custom-widgets/get-custom-widget.php:106
+msgid ""
+"Whether this revision shows site content, so updating it needs Premium "
+"Addons Pro."
+msgstr ""
+
+#: includes/abilities/custom-widgets/get-custom-widget.php:133
 msgid "Provide a custom widget ID."
+msgstr ""
+
+#: includes/abilities/custom-widgets/import-custom-widget.php:43
+msgid "Import Custom Widgets"
+msgstr ""
+
+#: includes/abilities/custom-widgets/import-custom-widget.php:44
+msgid ""
+"Copies custom widgets from another site as unpublished drafts to preview in "
+"the editor."
+msgstr ""
+
+#: includes/abilities/custom-widgets/import-custom-widget.php:53
+msgid ""
+"The transfer_url returned by premium-addons/export-custom-widget on the "
+"source site. Before the first import, tell the user which site the link "
+"comes from (its address) and which widgets it holds, and import only links "
+"from sites the user trusts. A refused import leaves the link usable until "
+"it expires, so you can retry after the user decides."
+msgstr ""
+
+#: includes/abilities/custom-widgets/import-custom-widget.php:58
+msgid ""
+"When a widget with the same slug already exists on this site, save the copy "
+"as a new test revision of that widget. Its published revision and title "
+"stay as they are. Only set this to true after the user confirms replacing "
+"the widgets listed in the conflict error."
+msgstr ""
+
+#: includes/abilities/custom-widgets/import-custom-widget.php:67
+msgid "The imported widgets."
+msgstr ""
+
+#: includes/abilities/custom-widgets/import-custom-widget.php:73
+msgid "Custom widget ID on this site."
+msgstr ""
+
+#: includes/abilities/custom-widgets/import-custom-widget.php:77
+msgid "Widget title on this site."
+msgstr ""
+
+#: includes/abilities/custom-widgets/import-custom-widget.php:85
+msgid "Test revision that holds the imported code."
+msgstr ""
+
+#: includes/abilities/custom-widgets/import-custom-widget.php:90
+msgid ""
+"created for a new widget, updated when an existing widget got a new test "
+"revision."
+msgstr ""
+
+#: includes/abilities/custom-widgets/import-custom-widget.php:94
+msgid "Whether the widget shows site content."
+msgstr ""
+
+#: includes/abilities/custom-widgets/import-custom-widget.php:101
+msgid "Address of the site the widgets were exported from."
+msgstr ""
+
+#: includes/abilities/custom-widgets/import-custom-widget.php:105
+msgid "What to do before visitors see the imported widgets."
+msgstr ""
+
+#: includes/abilities/custom-widgets/import-custom-widget.php:140
+msgid "Provide the transfer_url returned by premium-addons/export-custom-widget."
+msgstr ""
+
+#: includes/abilities/custom-widgets/import-custom-widget.php:168
+msgid "The transfer holds the same custom widget twice. Nothing was imported."
+msgstr ""
+
+#: includes/abilities/custom-widgets/import-custom-widget.php:191
+#. translators: 1: list of conflicting widgets, 2: source site address.
+msgid ""
+"These custom widgets already exist on this site: %1$s. The copies come from "
+"%2$s. Nothing was imported. Ask the user whether to replace them; if they "
+"agree, call again with replace_existing set to true. Replacing adds a new "
+"test revision and keeps the published revision and title."
+msgstr ""
+
+#: includes/abilities/custom-widgets/import-custom-widget.php:212
+msgid ""
+"The transfer link expired or was used while importing. Nothing was "
+"imported. Export the widgets again on the source site."
+msgstr ""
+
+#: includes/abilities/custom-widgets/import-custom-widget.php:248
+msgid ""
+"Ask an administrator or editor to preview each widget's test revision in "
+"Elementor (Premium Addons category). Publish with "
+"premium-addons/publish-custom-widget only after an administrator explicitly "
+"confirms. Until then, visitors see the previous published revision, if any."
+msgstr ""
+
+#: includes/abilities/custom-widgets/import-custom-widget.php:264
+#. translators: 1: error message, 2: number of widgets already imported.
+msgid ""
+"%1$s The transfer link is used up; %2$d widget(s) were already imported "
+"(listed in this error's data). Export the rest again on the source site."
+msgstr ""
+
+#: includes/abilities/custom-widgets/import-custom-widget.php:318
+msgid ""
+"This link holds no custom widgets. A page copy link from "
+"premium-addons/export-elements goes to premium-addons/import-elements; to "
+"copy custom widgets, export them with premium-addons/export-custom-widget "
+"on the source site. A link from an older Premium Addons version is refused "
+"the same way."
+msgstr ""
+
+#: includes/abilities/custom-widgets/import-custom-widget.php:330
+msgid "The transfer holds a malformed custom widget. Nothing was imported."
+msgstr ""
+
+#: includes/abilities/custom-widgets/import-custom-widget.php:341
+#. translators: %s: widget title.
+msgid ""
+"The transferred custom widget \"%s\" has an invalid title or slug. Nothing "
+"was imported."
+msgstr ""
+
+#: includes/abilities/custom-widgets/import-custom-widget.php:350
+#. translators: 1: widget title, 2: validation message.
+msgid "Custom widget \"%1$s\" was refused, so nothing was imported: %2$s"
 msgstr ""
 
 #: includes/abilities/custom-widgets/list-custom-widgets.php:41
@@ -6851,6 +7039,12 @@ msgstr ""
 msgid "Whether an Elementor document currently contains this widget type."
 msgstr ""
 
+#: includes/abilities/custom-widgets/list-custom-widgets.php:105
+msgid ""
+"Whether the latest test revision shows site content, so updating it needs "
+"Premium Addons Pro."
+msgstr ""
+
 #: includes/abilities/custom-widgets/publish-custom-widget.php:41
 msgid "Publish Custom Widget Revision"
 msgstr ""
@@ -6882,6 +7076,46 @@ msgstr ""
 msgid "A widget ID and test revision number are required."
 msgstr ""
 
+#: includes/abilities/custom-widgets/rename-custom-widget.php:41
+msgid "Rename Custom Widget"
+msgstr ""
+
+#: includes/abilities/custom-widgets/rename-custom-widget.php:42
+msgid ""
+"Renames a custom widget on the dashboard and in the Elementor panel right "
+"away, with no new revision or publish step."
+msgstr ""
+
+#: includes/abilities/custom-widgets/rename-custom-widget.php:52
+msgid ""
+"The stable ID returned by premium-addons/create-custom-widget or "
+"premium-addons/list-custom-widgets."
+msgstr ""
+
+#: includes/abilities/custom-widgets/rename-custom-widget.php:58
+msgid ""
+"The new name. Confirm it with the user before calling. Only the name "
+"changes: the slug, widget type, and code stay the same, so pages using the "
+"widget keep working. Use this instead of "
+"premium-addons/update-custom-widget for a name-only change."
+msgstr ""
+
+#: includes/abilities/custom-widgets/rename-custom-widget.php:71
+msgid "The saved new name."
+msgstr ""
+
+#: includes/abilities/custom-widgets/rename-custom-widget.php:75
+msgid "The name before this change."
+msgstr ""
+
+#: includes/abilities/custom-widgets/rename-custom-widget.php:102
+msgid "Provide the ID of the custom widget to rename."
+msgstr ""
+
+#: includes/abilities/custom-widgets/rename-custom-widget.php:106
+msgid "Provide the new widget title as a string."
+msgstr ""
+
 #: includes/abilities/custom-widgets/update-custom-widget.php:41
 msgid "Update Custom Widget (Test Revision)"
 msgstr ""
@@ -6905,12 +7139,10 @@ msgstr ""
 
 #: includes/abilities/custom-widgets/update-custom-widget.php:58
 msgid ""
-"Never turn a widget into a dynamic-data widget, such as one that queries "
-"posts or products, even if Premium Addons Pro is installed. Refuse, and "
-"tell the user dynamic-data widgets are coming soon in Premium Addons Pro. "
-"This is a workflow boundary, not a sandbox: the PHP can still query "
-"WordPress APIs and runs with WordPress privileges. The complete replacement "
-"PHP class, based on the source returned by premium-addons/get-custom-widget."
+"The complete replacement PHP class, based on the source from "
+"premium-addons/get-custom-widget. Site content follows the same rule as "
+"create: only the \"custom-widgets\" design-guide helpers, which need "
+"Premium Addons Pro."
 msgstr ""
 
 #: includes/abilities/custom-widgets/update-custom-widget.php:63
@@ -6992,7 +7224,7 @@ msgid ""
 msgstr ""
 
 #: includes/abilities/dashboard/clear-dynamic-assets.php:111
-#: includes/abilities/helpers.php:297
+#: includes/abilities/helpers.php:336
 #: includes/abilities/page-post-management/change-post-status.php:124
 #. translators: %d: post ID.
 msgid "No page/post found with ID %d."
@@ -7114,7 +7346,7 @@ msgstr ""
 msgid "The decoded response body from the newsletter endpoint."
 msgstr ""
 
-#: includes/abilities/dashboard/subscribe-newsletter.php:100
+#: includes/abilities/dashboard/subscribe-newsletter.php:101
 msgid "A valid email address is required to subscribe to the newsletter."
 msgstr ""
 
@@ -7162,18 +7394,18 @@ msgid ""
 "integrations store (e.g. white-label keys)."
 msgstr ""
 
-#: includes/abilities/design/design-guide.php:93
+#: includes/abilities/design/design-guide.php:94
 msgid "Premium Addons Design Skill"
 msgstr ""
 
-#: includes/abilities/design/design-guide.php:129
+#: includes/abilities/design/design-guide.php:130
 msgid ""
 "Before your first build or restyle call on this page, call "
 "premium-addons/get-design-guide with part: [\"workflow\", \"design-guide\"] "
 "and follow both for the whole build."
 msgstr ""
 
-#: includes/abilities/design/design-guide.php:159
+#: includes/abilities/design/design-guide.php:160
 msgid ""
 "Design check: reuse the exact color, font and size values from "
 "premium-addons/get-global-settings and premium-addons/get-theme-styles — "
@@ -7204,7 +7436,8 @@ msgid ""
 "decision, premium-templates covers picking and inserting ready-made catalog "
 "sections, widget-selection maps an intent to a widget, global-addons covers "
 "effects, page-patterns covers section and page composition, troubleshooting "
-"covers connection and rendering failures."
+"covers connection and rendering failures, custom-widgets covers custom "
+"widgets that show site content."
 msgstr ""
 
 #: includes/abilities/design/get-design-guide.php:62
@@ -8111,19 +8344,33 @@ msgid ""
 "widgets. %2$s"
 msgstr ""
 
+#: includes/abilities/helpers.php:160
+msgid ""
+"Building dynamic data custom widgets (posts, products, categories, "
+"templates, ACF fields) is turned off in Premium Addons → AI Abilities → "
+"Build. Enable it there to allow this."
+msgstr ""
+
 #: includes/abilities/helpers.php:171
+#. translators: %s: upsell sentence with the upgrade URL.
+msgid ""
+"Dynamic data custom widgets (posts, products, categories, templates, ACF "
+"fields) need Premium Addons Pro. %s"
+msgstr ""
+
+#: includes/abilities/helpers.php:210
 #. translators: %s: License tab URL.
 msgid ""
 "Premium Addons Pro is installed but its license is not active. Activate it "
 "to unlock this: %s"
 msgstr ""
 
-#: includes/abilities/helpers.php:185
+#: includes/abilities/helpers.php:224
 #. translators: 1: offer label, 2: upgrade URL.
 msgid "Upgrade to Premium Addons Pro to unlock this, currently %1$s: %2$s"
 msgstr ""
 
-#: includes/abilities/helpers.php:270
+#: includes/abilities/helpers.php:309
 #. translators: 1: widget title, 2: demo URL, 3: upsell sentence with the
 #. upgrade URL.
 msgid ""
@@ -8131,63 +8378,63 @@ msgid ""
 "on this site. Demo: %2$s. %3$s"
 msgstr ""
 
-#: includes/abilities/helpers.php:307
+#: includes/abilities/helpers.php:346
 #. translators: %d: post ID.
 msgid ""
 "The post with ID %d is not built with Elementor. Use "
 "premium-addons/create-page to create an Elementor document first."
 msgstr ""
 
-#: includes/abilities/helpers.php:317
+#: includes/abilities/helpers.php:356
 #. translators: %d: post ID.
 msgid "Elementor could not resolve a document for the post with ID %d."
 msgstr ""
 
-#: includes/abilities/helpers.php:524
+#: includes/abilities/helpers.php:563
 msgid ""
 "The URL must be a public http(s) address. Local, private and internal "
 "addresses are not allowed."
 msgstr ""
 
-#: includes/abilities/helpers.php:578
+#: includes/abilities/helpers.php:618
 msgid ""
 "The transfer could not be fetched from the source site. The link may have "
 "expired, may have already been imported, or the source site may be "
 "unreachable."
 msgstr ""
 
-#: includes/abilities/helpers.php:593
+#: includes/abilities/helpers.php:633
 msgid ""
 "The transfer payload is empty or was produced by an unsupported version of "
 "Premium Addons."
 msgstr ""
 
-#: includes/abilities/helpers.php:873
+#: includes/abilities/helpers.php:913
 #. translators: %s: validation error detail.
 msgid "Elementor rejected the element data: %s"
 msgstr ""
 
-#: includes/abilities/helpers.php:880
+#: includes/abilities/helpers.php:920
 msgid ""
 "Elementor rejected the document save. The current user may not be allowed "
 "to edit this post."
 msgstr ""
 
-#: includes/abilities/helpers.php:931
+#: includes/abilities/helpers.php:971
 msgid "Elementor could not resolve a document for the new template."
 msgstr ""
 
-#: includes/abilities/helpers.php:1130
+#: includes/abilities/helpers.php:1170
 msgid "A CSS color value (hex, rgb, rgba, hsl)."
 msgstr ""
 
-#: includes/abilities/helpers.php:1189
+#: includes/abilities/helpers.php:1229
 msgid ""
 "A group-control toggle; its values live in companion {key}_* controls (e.g. "
 "_font_family, _color, _width)."
 msgstr ""
 
-#: includes/abilities/helpers.php:1194
+#: includes/abilities/helpers.php:1234
 msgid "A list of repeater rows; each row is an object of the repeater fields."
 msgstr ""
 
@@ -8426,48 +8673,48 @@ msgid ""
 "for a public URL or to upload the file in WordPress instead."
 msgstr ""
 
-#: includes/abilities/media/upload-media.php:194
+#: includes/abilities/media/upload-media.php:195
 msgid ""
 "Adding a file to the media library needs the user's explicit approval. Ask "
 "them first, then call this again with consent set to true."
 msgstr ""
 
-#: includes/abilities/media/upload-media.php:203
+#: includes/abilities/media/upload-media.php:204
 msgid ""
 "Consent must be exactly true. Ask the user to approve adding this file to "
 "their media library, then call this again."
 msgstr ""
 
-#: includes/abilities/media/upload-media.php:218
+#: includes/abilities/media/upload-media.php:219
 msgid ""
 "The source URL must be a public http(s) address. Local, private and "
 "internal addresses are not allowed."
 msgstr ""
 
-#: includes/abilities/media/upload-media.php:279
+#: includes/abilities/media/upload-media.php:280
 msgid ""
 "A filename with its extension is required to get an upload link. Pass "
 "source_url instead to add a file from a public URL."
 msgstr ""
 
-#: includes/abilities/media/upload-media.php:287
+#: includes/abilities/media/upload-media.php:288
 msgid ""
 "The filename must end in an image or video extension this site accepts, "
 "such as .jpg, .png, .webp or .mp4. SVG files are not supported."
 msgstr ""
 
-#: includes/abilities/media/upload-media.php:334
+#: includes/abilities/media/upload-media.php:335
 msgid ""
 "This site has used up its upload space. Delete files from the media library "
 "before adding more."
 msgstr ""
 
-#: includes/abilities/media/upload-media.php:497
+#: includes/abilities/media/upload-media.php:498
 #. translators: %s: the maximum file size.
 msgid "The file is larger than the %s limit. Use a smaller or more compressed file."
 msgstr ""
 
-#: includes/abilities/media/upload-media.php:599
+#: includes/abilities/media/upload-media.php:600
 msgid ""
 "The downloaded file is not an image or video type this site accepts. Check "
 "that the URL points directly at an image or video file. SVG files are not "
@@ -9391,43 +9638,43 @@ msgid ""
 "Relay message to the user."
 msgstr ""
 
-#: includes/abilities/templates/insert-premium-template.php:171
-#: includes/abilities/templates/list-premium-templates.php:214
+#: includes/abilities/templates/insert-premium-template.php:172
+#: includes/abilities/templates/list-premium-templates.php:215
 msgid ""
 "Premium Templates is disabled in the Premium Addons dashboard. Enable it "
 "under Global Features to use this ability."
 msgstr ""
 
-#: includes/abilities/templates/insert-premium-template.php:180
+#: includes/abilities/templates/insert-premium-template.php:181
 msgid "A template_id from premium-addons/list-premium-templates is required."
 msgstr ""
 
-#: includes/abilities/templates/insert-premium-template.php:198
+#: includes/abilities/templates/insert-premium-template.php:199
 msgid ""
 "No catalog data is cached for this template yet. Call "
 "premium-addons/list-premium-templates first, then retry."
 msgstr ""
 
-#: includes/abilities/templates/insert-premium-template.php:219
+#: includes/abilities/templates/insert-premium-template.php:220
 #. translators: %d: template id.
 msgid "No template %d exists in the Premium Templates catalog."
 msgstr ""
 
-#: includes/abilities/templates/insert-premium-template.php:231
+#: includes/abilities/templates/insert-premium-template.php:232
 msgid "This template requires Premium Addons Pro."
 msgstr ""
 
-#: includes/abilities/templates/insert-premium-template.php:239
+#: includes/abilities/templates/insert-premium-template.php:240
 msgid "The catalog returned no content for this template. Try again shortly."
 msgstr ""
 
-#: includes/abilities/templates/insert-premium-template.php:325
+#: includes/abilities/templates/insert-premium-template.php:326
 msgid ""
 "This template needs WooCommerce, which is not active on this site. Activate "
 "it and retry."
 msgstr ""
 
-#: includes/abilities/templates/insert-premium-template.php:332
+#: includes/abilities/templates/insert-premium-template.php:333
 msgid ""
 "This template needs Contact Form 7, which is not active on this site. "
 "Activate it and retry."
@@ -9643,8 +9890,8 @@ msgid ""
 "element_count for each."
 msgstr ""
 
-#: includes/abilities/transfer/check-import-compatibility.php:164
-#: includes/abilities/transfer/import-elements.php:181
+#: includes/abilities/transfer/check-import-compatibility.php:165
+#: includes/abilities/transfer/import-elements.php:182
 msgid "A transfer URL from premium-addons/export-elements is required."
 msgstr ""
 
@@ -9810,11 +10057,11 @@ msgid ""
 "warnings, the widget type key otherwise."
 msgstr ""
 
-#: includes/abilities/transfer/import-elements.php:193
+#: includes/abilities/transfer/import-elements.php:194
 msgid "An index is required when position is index."
 msgstr ""
 
-#: includes/abilities/transfer/import-elements.php:202
+#: includes/abilities/transfer/import-elements.php:203
 msgid "The index must be zero or greater."
 msgstr ""
 
@@ -9828,19 +10075,19 @@ msgid ""
 "imported."
 msgstr ""
 
-#: includes/addons-integration.php:582
+#: includes/addons-integration.php:584
 #. translators: %s: Widget title.
 msgid "Premium %s"
 msgstr ""
 
-#: includes/addons-integration.php:584
+#: includes/addons-integration.php:586
 #. translators: %s: Widget title.
 msgid ""
 "Get Premium %s widget and more pro widgets and addons to build better "
 "sites, faster."
 msgstr ""
 
-#: includes/addons-integration.php:585 includes/helpers/papro-promotion.php:169
+#: includes/addons-integration.php:587 includes/helpers/papro-promotion.php:169
 msgid "Get PRO (40% OFF)"
 msgstr ""
 
@@ -9937,26 +10184,202 @@ msgstr ""
 msgid "Note: Attachment Fixed works only on desktop."
 msgstr ""
 
-#: includes/custom-widgets/generated-widget-base.php:88
+#: includes/custom-widgets/generated-widget-base.php:151
 msgid ""
 "This custom widget could not render. Review its test status and error "
 "details before publishing."
 msgstr ""
 
-#: includes/custom-widgets/manager.php:235
+#: includes/custom-widgets/generated-widget-base.php:215
+#: modules/woocommerce/widgets/woo-categories.php:307
+#: modules/woocommerce/widgets/woo-products.php:806
+#: widgets/premium-blog.php:367 widgets/premium-notifications.php:1270
+#: widgets/premium-pinterest-feed.php:301 widgets/premium-post-ticker.php:1181
+#: widgets/premium-search-form.php:175 widgets/premium-tcloud.php:455
+#: widgets/premium-tiktok-feed.php:278
+msgid "Query"
+msgstr ""
+
+#: includes/custom-widgets/generated-widget-base.php:225
+msgid "Terms"
+msgstr ""
+
+#: includes/custom-widgets/generated-widget-base.php:234
+#: widgets/premium-tcloud.php:582
+msgid "Taxonomy"
+msgstr ""
+
+#: includes/custom-widgets/generated-widget-base.php:246
+msgid "Hide Empty Terms"
+msgstr ""
+
+#: includes/custom-widgets/generated-widget-base.php:258
+#: widgets/premium-blog.php:440 widgets/premium-notifications.php:1416
+#: widgets/premium-post-ticker.php:1327
+msgid "Filter By Post Rule"
+msgstr ""
+
+#: includes/custom-widgets/generated-widget-base.php:264
+#: widgets/premium-blog.php:446 widgets/premium-notifications.php:1422
+#: widgets/premium-post-ticker.php:1332
+msgid "Match Post"
+msgstr ""
+
+#: includes/custom-widgets/generated-widget-base.php:265
+#: widgets/premium-blog.php:447 widgets/premium-notifications.php:1423
+#: widgets/premium-post-ticker.php:1333
+msgid "Exclude Post"
+msgstr ""
+
+#: includes/custom-widgets/generated-widget-base.php:274
+#: includes/custom-widgets/generated-widget-base.php:286
+#: widgets/premium-blog.php:458 widgets/premium-blog.php:472
+#: widgets/premium-notifications.php:1432
+#: widgets/premium-notifications.php:1446 widgets/premium-post-ticker.php:1344
+#: widgets/premium-post-ticker.php:1358
+msgid "Posts"
+msgstr ""
+
+#: includes/custom-widgets/generated-widget-base.php:298
+#: includes/pa-display-conditions/conditions/woo-orders.php:34
+msgid "Number of Items"
+msgstr ""
+
+#: includes/custom-widgets/generated-widget-base.php:310
+#: widgets/premium-blog.php:530 widgets/premium-notifications.php:1515
+#: widgets/premium-post-ticker.php:1416 widgets/premium-search-form.php:596
+#: widgets/premium-tcloud.php:631
+msgid "Order By"
+msgstr ""
+
+#: includes/custom-widgets/generated-widget-base.php:314
+#: includes/pa-display-conditions/pa-controls-handler.php:125
+#: modules/woocommerce/widgets/woo-products.php:999
+#: widgets/premium-blog.php:540 widgets/premium-notifications.php:1525
+#: widgets/premium-pinterest-feed.php:753
+#: widgets/premium-pinterest-feed.php:1936 widgets/premium-post-ticker.php:1425
+#: widgets/premium-post-ticker.php:2340 widgets/premium-post-ticker.php:2556
+#: widgets/premium-search-form.php:605 widgets/premium-tiktok-feed.php:603
+#: widgets/premium-tiktok-feed.php:1566 widgets/premium-weather.php:2003
+#: widgets/premium-world-clock.php:1670
+msgid "Date"
+msgstr ""
+
+#: includes/custom-widgets/generated-widget-base.php:315
+#: widgets/premium-blog.php:541 widgets/premium-notifications.php:1526
+#: widgets/premium-post-ticker.php:1426 widgets/premium-search-form.php:606
+msgid "Last Modified"
+msgstr ""
+
+#: includes/custom-widgets/generated-widget-base.php:316
+#: modules/woocommerce/skins/skin-1.php:585
+#: modules/woocommerce/skins/skin-10.php:119
+#: modules/woocommerce/skins/skin-11.php:121
+#: modules/woocommerce/skins/skin-2.php:134
+#: modules/woocommerce/skins/skin-3.php:130
+#: modules/woocommerce/skins/skin-4.php:163
+#: modules/woocommerce/skins/skin-5.php:700
+#: modules/woocommerce/skins/skin-6.php:114
+#: modules/woocommerce/skins/skin-7.php:121
+#: modules/woocommerce/skins/skin-8.php:121
+#: modules/woocommerce/skins/skin-9.php:119
+#: modules/woocommerce/skins/skin-base.php:71
+#: modules/woocommerce/widgets/mini-cart.php:1887
+#: modules/woocommerce/widgets/mini-cart.php:3505
+#: modules/woocommerce/widgets/woo-categories.php:647
+#: modules/woocommerce/widgets/woo-products.php:998
+#: widgets/premium-banner.php:357 widgets/premium-banner.php:1172
+#: widgets/premium-blog.php:538 widgets/premium-blog.php:2208
+#: widgets/premium-carousel.php:434 widgets/premium-contactform.php:262
+#: widgets/premium-contactform.php:508 widgets/premium-counter.php:209
+#: widgets/premium-grid.php:880 widgets/premium-grid.php:1523
+#: widgets/premium-icon-list.php:269 widgets/premium-icon-list.php:2100
+#: widgets/premium-media-wheel.php:798 widgets/premium-media-wheel.php:1527
+#: widgets/premium-mobile-menu.php:574 widgets/premium-modalbox.php:1142
+#: widgets/premium-nav-menu.php:1705 widgets/premium-nav-menu.php:2214
+#: widgets/premium-notifications.php:1523
+#: widgets/premium-notifications.php:2719
+#: widgets/premium-notifications.php:3149 widgets/premium-person.php:532
+#: widgets/premium-person.php:888 widgets/premium-post-ticker.php:1423
+#: widgets/premium-post-ticker.php:2175 widgets/premium-pricing-table.php:575
+#: widgets/premium-pricing-table.php:1769
+#: widgets/premium-pricing-table.php:2130 widgets/premium-progressbar.php:1286
+#: widgets/premium-search-form.php:603 widgets/premium-search-form.php:2113
+#: widgets/premium-title.php:277 widgets/premium-title.php:287
+#: widgets/premium-title.php:1533 widgets/premium-weather.php:558
+#: widgets/premium-weather.php:572 widgets/premium-weather.php:1392
+#: widgets/premium-world-clock.php:709 widgets/premium-world-clock.php:1631
+msgid "Title"
+msgstr ""
+
+#: includes/custom-widgets/generated-widget-base.php:317
+#: modules/woocommerce/widgets/woo-categories.php:360
+#: modules/woocommerce/widgets/woo-products.php:1004
+#: widgets/premium-blog.php:543 widgets/premium-search-form.php:608
+msgid "Menu Order"
+msgstr ""
+
+#: includes/custom-widgets/generated-widget-base.php:318
+#: modules/woocommerce/widgets/woo-products.php:1003
+#: widgets/premium-blog.php:542 widgets/premium-notifications.php:1527
+#: widgets/premium-post-ticker.php:1427 widgets/premium-search-form.php:607
+msgid "Random"
+msgstr ""
+
+#: includes/custom-widgets/generated-widget-base.php:328
+#: modules/woocommerce/widgets/mini-cart.php:2221
+#: modules/woocommerce/widgets/mini-cart.php:2302
+#: modules/woocommerce/widgets/woo-categories.php:368
+#: modules/woocommerce/widgets/woo-products.php:1015
+#: widgets/premium-blog.php:573 widgets/premium-dual-header.php:913
+#: widgets/premium-notifications.php:1538 widgets/premium-post-ticker.php:850
+#: widgets/premium-post-ticker.php:1440 widgets/premium-pricing-table.php:557
+#: widgets/premium-pricing-table.php:621 widgets/premium-pricing-table.php:792
+#: widgets/premium-pricing-table.php:1359
+#: widgets/premium-pricing-table.php:1397
+#: widgets/premium-pricing-table.php:1504 widgets/premium-search-form.php:621
+#: widgets/premium-tcloud.php:651 widgets/premium-title.php:1413
+msgid "Order"
+msgstr ""
+
+#: includes/custom-widgets/generated-widget-base.php:332
+#: modules/woocommerce/widgets/woo-categories.php:372
+#: modules/woocommerce/widgets/woo-products.php:1019
+#: widgets/premium-blog.php:577 widgets/premium-notifications.php:1542
+#: widgets/premium-pinterest-feed.php:478 widgets/premium-post-ticker.php:1444
+#: widgets/premium-search-form.php:625 widgets/premium-tcloud.php:656
+#: widgets/premium-tiktok-feed.php:314
+msgid "Descending"
+msgstr ""
+
+#: includes/custom-widgets/generated-widget-base.php:333
+#: modules/woocommerce/widgets/woo-categories.php:373
+#: modules/woocommerce/widgets/woo-products.php:1020
+#: widgets/premium-blog.php:578 widgets/premium-notifications.php:1543
+#: widgets/premium-pinterest-feed.php:479 widgets/premium-post-ticker.php:1445
+#: widgets/premium-search-form.php:626 widgets/premium-tcloud.php:655
+#: widgets/premium-tiktok-feed.php:315
+msgid "Ascending"
+msgstr ""
+
+#: includes/custom-widgets/generated-widget-base.php:492
+msgid "Activate Advanced Custom Fields to choose a field."
+msgstr ""
+
+#: includes/custom-widgets/manager.php:289
 msgid ""
 "Custom widgets are disabled on multisite in this version. Existing "
 "published widgets keep working."
 msgstr ""
 
-#: includes/custom-widgets/manager.php:240
+#: includes/custom-widgets/manager.php:294
 msgid ""
 "Custom widgets cannot be created, updated, or published because PHP editing "
 "is disabled on this site (DISALLOW_FILE_EDIT or DISALLOW_FILE_MODS) or your "
 "account cannot edit plugins. Existing published widgets keep working."
 msgstr ""
 
-#: includes/custom-widgets/manager.php:244
+#: includes/custom-widgets/manager.php:298
 msgid ""
 "Custom widgets cannot be created, updated, or published because unfiltered "
 "HTML is not allowed for your account on this site (DISALLOW_UNFILTERED_HTML "
@@ -9964,105 +10387,113 @@ msgid ""
 "working."
 msgstr ""
 
-#: includes/custom-widgets/manager.php:280
+#: includes/custom-widgets/manager.php:328
 msgid "A custom widget already uses this slug. Choose a different slug."
 msgstr ""
 
-#: includes/custom-widgets/manager.php:309
+#: includes/custom-widgets/manager.php:357
 msgid ""
 "The protected custom widget storage could not be prepared. No draft was "
 "saved."
 msgstr ""
 
-#: includes/custom-widgets/manager.php:322
+#: includes/custom-widgets/manager.php:370
 msgid "The custom widget record could not be saved. No draft was kept."
 msgstr ""
 
-#: includes/custom-widgets/manager.php:364
+#: includes/custom-widgets/manager.php:437
 #. translators: %d: maximum length in bytes.
 msgid "Widget CSS and JavaScript must each be %d bytes or smaller."
 msgstr ""
 
-#: includes/custom-widgets/manager.php:369
+#: includes/custom-widgets/manager.php:442
 msgid "Provide CSS and JavaScript without script or style tags."
 msgstr ""
 
-#: includes/custom-widgets/manager.php:416
+#: includes/custom-widgets/manager.php:483
 msgid ""
 "The update revision could not be stored. The previous test and published "
 "versions remain unchanged."
 msgstr ""
 
-#: includes/custom-widgets/manager.php:422
+#: includes/custom-widgets/manager.php:489
 msgid ""
 "The update revision record could not be saved. Existing versions remain "
 "unchanged."
 msgstr ""
 
-#: includes/custom-widgets/manager.php:431
+#: includes/custom-widgets/manager.php:498
 msgid ""
 "The new test revision could not be activated. The previous test and "
 "published versions remain unchanged."
 msgstr ""
 
-#: includes/custom-widgets/manager.php:450
+#: includes/custom-widgets/manager.php:517
 msgid "No custom widget was found with that ID."
 msgstr ""
 
-#: includes/custom-widgets/manager.php:474
+#: includes/custom-widgets/manager.php:542
+msgid "A widget title is required."
+msgstr ""
+
+#: includes/custom-widgets/manager.php:567
+msgid "The widget could not be renamed. Try again."
+msgstr ""
+
+#: includes/custom-widgets/manager.php:594
 msgid "The custom widget setting could not be saved."
 msgstr ""
 
-#: includes/custom-widgets/manager.php:494
+#: includes/custom-widgets/manager.php:614
 msgid ""
 "The widget files could not be removed. The widget record was kept; try "
 "deleting it again."
 msgstr ""
 
-#: includes/custom-widgets/manager.php:552
+#: includes/custom-widgets/manager.php:672
 msgid ""
 "That test revision is no longer current. List custom widgets and preview "
 "the latest revision before publishing."
 msgstr ""
 
-#: includes/custom-widgets/manager.php:556
+#: includes/custom-widgets/manager.php:676
 msgid "Preview this test revision successfully in Elementor before publishing it."
 msgstr ""
 
-#: includes/custom-widgets/manager.php:562
+#: includes/custom-widgets/manager.php:682
 msgid "The selected test revision could not be found."
 msgstr ""
 
-#: includes/custom-widgets/manager.php:571
+#: includes/custom-widgets/manager.php:691
 msgid ""
 "The published PHP file could not be prepared. The currently published "
 "revision remains active."
 msgstr ""
 
-#: includes/custom-widgets/manager.php:579
+#: includes/custom-widgets/manager.php:699
 msgid ""
 "The published revision could not be activated. The current published "
 "version remains active."
 msgstr ""
 
-#: includes/custom-widgets/manager.php:706
+#: includes/custom-widgets/manager.php:828
 msgid "Widget PHP must be 200 KB or smaller."
 msgstr ""
 
-#: includes/custom-widgets/manager.php:719
+#: includes/custom-widgets/manager.php:841
 #. translators: 1: PHP parser message, 2: line number in the submitted source.
 msgid ""
 "The widget PHP has a syntax error: %1$s on line %2$d. Correct it and try "
 "again."
 msgstr ""
 
-#: includes/custom-widgets/manager.php:733
+#: includes/custom-widgets/manager.php:855
 msgid ""
 "Provide only one class declaration extending \\Elementor\\Widget_Base. Do "
 "not include top-level PHP statements, use statements, or a namespace."
 msgstr ""
 
-#: includes/custom-widgets/manager.php:749
+#: includes/custom-widgets/manager.php:877
 #. translators: 1: the blocked PHP construct, 2: line number in the submitted
 #. source.
 msgid ""
@@ -10070,32 +10501,33 @@ msgid ""
 "blocks. Remove it and try again."
 msgstr ""
 
-#: includes/custom-widgets/manager.php:782
+#: includes/custom-widgets/manager.php:910
 msgid ""
 "The widget class must define get_name(), get_title(), get_categories(), "
 "register_controls(), and render()."
 msgstr ""
 
-#: includes/custom-widgets/manager.php:788
+#: includes/custom-widgets/manager.php:916
 msgid ""
 "Do not define get_style_depends() or get_script_depends(); the plugin "
 "attaches the revision assets only when the widget is used."
 msgstr ""
 
-#: includes/custom-widgets/manager.php:792
+#: includes/custom-widgets/manager.php:923
+#. translators: 1: reserved method name, 2: the method to define instead.
 msgid ""
-"The method name render_custom_widget is reserved by the custom widget "
-"loader. Define render() instead."
+"The method name %1$s is reserved by the custom widget loader. Define %2$s() "
+"instead."
 msgstr ""
 
-#: includes/custom-widgets/manager.php:799
+#: includes/custom-widgets/manager.php:932
 #. translators: %s: the required Elementor widget name.
 msgid ""
 "The widget class must define get_name() as a method whose only statement is "
 "return 'pa-custom-%s';"
 msgstr ""
 
-#: includes/custom-widgets/manager.php:810
+#: includes/custom-widgets/manager.php:943
 #. translators: 1: line number in the submitted source, 2: the unescaped PHP
 #. expression.
 msgid ""
@@ -10105,61 +10537,69 @@ msgid ""
 "escaped earlier into a variable is still rejected."
 msgstr ""
 
-#: includes/custom-widgets/manager.php:831
+#: includes/custom-widgets/manager.php:964
 msgid "the backtick operator"
 msgstr ""
 
-#: includes/custom-widgets/manager.php:839
+#: includes/custom-widgets/manager.php:972
 msgid "a variable variable"
 msgstr ""
 
-#: includes/custom-widgets/manager.php:843
+#: includes/custom-widgets/manager.php:976
 msgid "an anonymous class (new class)"
 msgstr ""
 
-#: includes/custom-widgets/manager.php:847
+#: includes/custom-widgets/manager.php:980
 msgid "a variable class name (new $class)"
 msgstr ""
 
-#: includes/custom-widgets/manager.php:852
+#: includes/custom-widgets/manager.php:985
 msgid ""
 "a dynamic call (a call through a variable, a variable method or class name, "
 "or a string)"
 msgstr ""
 
-#: includes/custom-widgets/manager.php:856
+#: includes/custom-widgets/manager.php:989
 msgid "a variable class name ($class::method())"
 msgstr ""
 
-#: includes/custom-widgets/manager.php:875
+#: includes/custom-widgets/manager.php:1008
 #. translators: %s: PHP function name.
 msgid ""
 "a callback passed to %s() that is not a closure, an arrow function, [ "
 "$this, 'method' ], or an allowed function name"
 msgstr ""
 
-#: includes/custom-widgets/manager.php:1469
+#: includes/custom-widgets/manager.php:1035
+#. translators: 1: the blocked PHP name, 2: line number in the submitted
+#. source, 3: the helper method to call instead.
+msgid ""
+"The widget uses %1$s on line %2$d. Custom widgets cannot read site content "
+"directly; call %3$s instead."
+msgstr ""
+
+#: includes/custom-widgets/manager.php:1698
 msgid "This custom widget has no revision with that number."
 msgstr ""
 
-#: includes/custom-widgets/manager.php:1690
+#: includes/custom-widgets/manager.php:1920
 msgid "The selected widget revision is missing."
 msgstr ""
 
-#: includes/custom-widgets/manager.php:1699
+#: includes/custom-widgets/manager.php:1929
 msgid "The protected PHP revision file could not be restored."
 msgstr ""
 
-#: includes/custom-widgets/manager.php:1711
+#: includes/custom-widgets/manager.php:1941
 msgid "The generated widget class could not be loaded."
 msgstr ""
 
-#: includes/custom-widgets/manager.php:1717
+#: includes/custom-widgets/manager.php:1947
 msgid "The widget get_name() value does not match its saved slug."
 msgstr ""
 
 #: includes/extras/angie-integration.php:134
-#: includes/premium-template-tags.php:984
+#: includes/premium-template-tags.php:1037
 #: modules/woocommerce/modules/products-module.php:104
 msgid "Widget not found."
 msgstr ""
@@ -10504,7 +10944,7 @@ msgstr ""
 msgid "here."
 msgstr ""
 
-#: includes/helper-functions.php:1520 widgets/premium-blog.php:757
+#: includes/helper-functions.php:1520 widgets/premium-blog.php:680
 #: widgets/premium-button.php:270 widgets/premium-grid.php:1132
 #: widgets/premium-icon-list.php:1553 widgets/premium-image-button.php:267
 #: widgets/premium-notifications.php:1918 widgets/premium-person.php:290
@@ -10619,7 +11059,7 @@ msgstr ""
 msgid "Share your feedback or feature request here..."
 msgstr ""
 
-#: includes/helper-functions.php:1758 includes/premium-template-tags.php:857
+#: includes/helper-functions.php:1758 includes/premium-template-tags.php:910
 msgid ""
 "The current query has no posts. Please make sure you have published items "
 "matching your query."
@@ -10728,6 +11168,42 @@ msgstr ""
 msgid ""
 "Apply outstanding scroll animations to any column/widget with just few "
 "clicks and control every single detail in the animation scene."
+msgstr ""
+
+#: includes/helpers/query-helper.php:322 widgets/premium-notifications.php:1346
+#: widgets/premium-post-ticker.php:1255 widgets/premium-search-form.php:443
+#. translators: %s Taxonomy Label
+#. translators: %s Taxonomy Label
+#. translators: %s Taxnomy Label
+#. translators: %s Taxnomy Label
+msgid "%s Filter Rule"
+msgstr ""
+
+#: includes/helpers/query-helper.php:328 widgets/premium-notifications.php:1352
+#: widgets/premium-post-ticker.php:1261 widgets/premium-search-form.php:449
+#. translators: %s: Taxonomy Label
+#. translators: %s: Taxonomy Label
+#. translators: %s: Taxnomy Label
+#. translators: %s: Taxnomy Label
+msgid "Match %s"
+msgstr ""
+
+#: includes/helpers/query-helper.php:330 widgets/premium-notifications.php:1354
+#: widgets/premium-post-ticker.php:1263 widgets/premium-search-form.php:451
+#. translators: %s: Taxonomy Label
+#. translators: %s: Taxonomy Label
+#. translators: %s: Taxnomy Label
+#. translators: %s: Taxnomy Label
+msgid "Exclude %s"
+msgstr ""
+
+#: includes/helpers/query-helper.php:343 widgets/premium-notifications.php:1367
+#: widgets/premium-post-ticker.php:1276 widgets/premium-search-form.php:466
+#. translators: %s Taxonomy Label
+#. translators: %s Taxonomy Label
+#. translators: %s Taxnomy Label
+#. translators: %s Taxnomy Label
+msgid "%s Filter"
 msgstr ""
 
 #: includes/pa-display-conditions/conditions/acf-boolean.php:54
@@ -10953,10 +11429,6 @@ msgstr ""
 msgid "At or Before"
 msgstr ""
 
-#: includes/pa-display-conditions/conditions/woo-orders.php:34
-msgid "Number of Items"
-msgstr ""
-
 #: includes/pa-display-conditions/conditions/woo-orders.php:37
 msgid ""
 "Enter 0 to check if empty. Any other value will be the minimum number of "
@@ -11003,18 +11475,6 @@ msgstr ""
 
 #: includes/pa-display-conditions/pa-controls-handler.php:122
 msgid "Date & Time"
-msgstr ""
-
-#: includes/pa-display-conditions/pa-controls-handler.php:125
-#: modules/woocommerce/widgets/woo-products.php:999
-#: widgets/premium-blog.php:617 widgets/premium-notifications.php:1525
-#: widgets/premium-pinterest-feed.php:753
-#: widgets/premium-pinterest-feed.php:1936 widgets/premium-post-ticker.php:1425
-#: widgets/premium-post-ticker.php:2340 widgets/premium-post-ticker.php:2556
-#: widgets/premium-search-form.php:605 widgets/premium-tiktok-feed.php:603
-#: widgets/premium-tiktok-feed.php:1566 widgets/premium-weather.php:2003
-#: widgets/premium-world-clock.php:1670
-msgid "Date"
 msgstr ""
 
 #: includes/pa-display-conditions/pa-controls-handler.php:126
@@ -11095,45 +11555,45 @@ msgstr ""
 msgid "Misc (PRO)"
 msgstr ""
 
-#: includes/premium-template-tags.php:497
+#: includes/premium-template-tags.php:543
 msgid "No Comments"
 msgstr ""
 
-#: includes/premium-template-tags.php:498
+#: includes/premium-template-tags.php:544
 msgid "1 Comment"
 msgstr ""
 
-#: includes/premium-template-tags.php:499
+#: includes/premium-template-tags.php:545
 msgid "% Comments"
 msgstr ""
 
-#: includes/premium-template-tags.php:923
-#: includes/premium-template-tags.php:932
+#: includes/premium-template-tags.php:976
+#: includes/premium-template-tags.php:985
 #: modules/woocommerce/widgets/woo-products.php:1056
 #: modules/woocommerce/widgets/woo-products.php:2005
-#: widgets/premium-blog.php:1643 widgets/premium-blog.php:2953
+#: widgets/premium-blog.php:1566 widgets/premium-blog.php:2876
 #: widgets/premium-search-form.php:1318 widgets/premium-search-form.php:2641
 msgid "Pagination"
 msgstr ""
 
-#: includes/premium-template-tags.php:933 widgets/premium-blog.php:1690
+#: includes/premium-template-tags.php:986 widgets/premium-blog.php:1613
 #: widgets/premium-search-form.php:1363
 msgid "Previous"
 msgstr ""
 
-#: includes/premium-template-tags.php:1020
+#: includes/premium-template-tags.php:1073
 msgid "Search widget not found."
 msgstr ""
 
-#: includes/premium-template-tags.php:1027
+#: includes/premium-template-tags.php:1080
 msgid "Invalid post type."
 msgstr ""
 
-#: includes/premium-template-tags.php:1645
+#: includes/premium-template-tags.php:1698
 msgid "Please make sure to choose a loop template for this item."
 msgstr ""
 
-#: includes/premium-template-tags.php:1731
+#: includes/premium-template-tags.php:1784
 msgid "Please choose your custom premium grid template."
 msgstr ""
 
@@ -11312,7 +11772,7 @@ msgstr ""
 #: modules/woocommerce/skins/skin-8.php:105
 #: modules/woocommerce/skins/skin-9.php:103
 #: modules/woocommerce/widgets/woo-categories.php:402
-#: widgets/premium-banner.php:725 widgets/premium-blog.php:854
+#: widgets/premium-banner.php:725 widgets/premium-blog.php:777
 #: widgets/premium-countdown.php:351 widgets/premium-counter.php:335
 #: widgets/premium-grid.php:1045 widgets/premium-icon-list.php:1268
 #: widgets/premium-mobile-menu.php:940 widgets/premium-nav-menu.php:822
@@ -11350,7 +11810,7 @@ msgstr ""
 #: modules/woocommerce/skins/skin-3.php:144
 #: modules/woocommerce/skins/skin-4.php:177
 #: modules/woocommerce/skins/skin-5.php:123
-#: modules/woocommerce/skins/skin-6.php:171 widgets/premium-blog.php:1073
+#: modules/woocommerce/skins/skin-6.php:171 widgets/premium-blog.php:996
 #: widgets/premium-notifications.php:1685 widgets/premium-search-form.php:1204
 msgid "Excerpt Length"
 msgstr ""
@@ -11395,8 +11855,8 @@ msgstr ""
 #: modules/woocommerce/widgets/woo-cta.php:893
 #: modules/woocommerce/widgets/woo-products.php:522
 #: modules/woocommerce/widgets/woo-products.php:1119
-#: widgets/premium-blog.php:947 widgets/premium-blog.php:1290
-#: widgets/premium-blog.php:1547 widgets/premium-blog.php:1714
+#: widgets/premium-blog.php:870 widgets/premium-blog.php:1213
+#: widgets/premium-blog.php:1470 widgets/premium-blog.php:1637
 #: widgets/premium-button.php:1064 widgets/premium-carousel.php:862
 #: widgets/premium-carousel.php:1010 widgets/premium-contactform.php:481
 #: widgets/premium-contactform.php:1423 widgets/premium-countdown.php:642
@@ -11442,10 +11902,10 @@ msgstr ""
 #: modules/woocommerce/widgets/woo-products.php:502
 #: modules/woocommerce/widgets/woo-products.php:530
 #: modules/woocommerce/widgets/woo-products.php:1127
-#: widgets/premium-banner.php:748 widgets/premium-blog.php:955
-#: widgets/premium-blog.php:992 widgets/premium-blog.php:1298
-#: widgets/premium-blog.php:1526 widgets/premium-blog.php:1555
-#: widgets/premium-blog.php:1722 widgets/premium-button.php:1072
+#: widgets/premium-banner.php:748 widgets/premium-blog.php:878
+#: widgets/premium-blog.php:915 widgets/premium-blog.php:1221
+#: widgets/premium-blog.php:1449 widgets/premium-blog.php:1478
+#: widgets/premium-blog.php:1645 widgets/premium-button.php:1072
 #: widgets/premium-carousel.php:509 widgets/premium-carousel.php:555
 #: widgets/premium-carousel.php:870 widgets/premium-carousel.php:955
 #: widgets/premium-carousel.php:1018 widgets/premium-contactform.php:489
@@ -11569,9 +12029,9 @@ msgstr ""
 #: modules/woocommerce/widgets/woo-products.php:2773
 #: widgets/premium-banner.php:1158 widgets/premium-banner.php:1229
 #: widgets/premium-banner.php:1284 widgets/premium-banner.php:1414
-#: widgets/premium-banner.php:1565 widgets/premium-blog.php:1596
-#: widgets/premium-blog.php:2009 widgets/premium-blog.php:2454
-#: widgets/premium-blog.php:2621 widgets/premium-blog.php:3243
+#: widgets/premium-banner.php:1565 widgets/premium-blog.php:1519
+#: widgets/premium-blog.php:1932 widgets/premium-blog.php:2377
+#: widgets/premium-blog.php:2544 widgets/premium-blog.php:3166
 #: widgets/premium-button.php:1409 widgets/premium-button.php:1691
 #: widgets/premium-carousel.php:1137 widgets/premium-carousel.php:1659
 #: widgets/premium-carousel.php:3064 widgets/premium-contactform.php:447
@@ -11743,46 +12203,6 @@ msgstr ""
 msgid "On Image Click"
 msgstr ""
 
-#: modules/woocommerce/skins/skin-1.php:585
-#: modules/woocommerce/skins/skin-10.php:119
-#: modules/woocommerce/skins/skin-11.php:121
-#: modules/woocommerce/skins/skin-2.php:134
-#: modules/woocommerce/skins/skin-3.php:130
-#: modules/woocommerce/skins/skin-4.php:163
-#: modules/woocommerce/skins/skin-5.php:700
-#: modules/woocommerce/skins/skin-6.php:114
-#: modules/woocommerce/skins/skin-7.php:121
-#: modules/woocommerce/skins/skin-8.php:121
-#: modules/woocommerce/skins/skin-9.php:119
-#: modules/woocommerce/skins/skin-base.php:71
-#: modules/woocommerce/widgets/mini-cart.php:1887
-#: modules/woocommerce/widgets/mini-cart.php:3505
-#: modules/woocommerce/widgets/woo-categories.php:647
-#: modules/woocommerce/widgets/woo-products.php:998
-#: widgets/premium-banner.php:357 widgets/premium-banner.php:1172
-#: widgets/premium-blog.php:615 widgets/premium-blog.php:2285
-#: widgets/premium-carousel.php:434 widgets/premium-contactform.php:262
-#: widgets/premium-contactform.php:508 widgets/premium-counter.php:209
-#: widgets/premium-grid.php:880 widgets/premium-grid.php:1523
-#: widgets/premium-icon-list.php:269 widgets/premium-icon-list.php:2100
-#: widgets/premium-media-wheel.php:798 widgets/premium-media-wheel.php:1527
-#: widgets/premium-mobile-menu.php:574 widgets/premium-modalbox.php:1142
-#: widgets/premium-nav-menu.php:1705 widgets/premium-nav-menu.php:2214
-#: widgets/premium-notifications.php:1523
-#: widgets/premium-notifications.php:2719
-#: widgets/premium-notifications.php:3149 widgets/premium-person.php:532
-#: widgets/premium-person.php:888 widgets/premium-post-ticker.php:1423
-#: widgets/premium-post-ticker.php:2175 widgets/premium-pricing-table.php:575
-#: widgets/premium-pricing-table.php:1769
-#: widgets/premium-pricing-table.php:2130 widgets/premium-progressbar.php:1286
-#: widgets/premium-search-form.php:603 widgets/premium-search-form.php:2113
-#: widgets/premium-title.php:277 widgets/premium-title.php:287
-#: widgets/premium-title.php:1533 widgets/premium-weather.php:558
-#: widgets/premium-weather.php:572 widgets/premium-weather.php:1392
-#: widgets/premium-world-clock.php:709 widgets/premium-world-clock.php:1631
-msgid "Title"
-msgstr ""
-
 #: modules/woocommerce/skins/skin-1.php:586
 #: modules/woocommerce/skins/skin-10.php:142
 #: modules/woocommerce/skins/skin-11.php:144
@@ -11904,7 +12324,7 @@ msgstr ""
 #: modules/woocommerce/widgets/woo-products.php:2417
 #: modules/woocommerce/widgets/woo-products.php:2613
 #: modules/woocommerce/widgets/woo-products.php:2810
-#: widgets/premium-banner.php:1137 widgets/premium-blog.php:3389
+#: widgets/premium-banner.php:1137 widgets/premium-blog.php:3312
 #: widgets/premium-button.php:1047 widgets/premium-carousel.php:2009
 #: widgets/premium-carousel.php:2334 widgets/premium-contactform.php:1061
 #: widgets/premium-countdown.php:1418 widgets/premium-counter.php:892
@@ -12026,8 +12446,8 @@ msgstr ""
 #: modules/woocommerce/widgets/woo-categories.php:666
 #: modules/woocommerce/widgets/woo-categories.php:732
 #: modules/woocommerce/widgets/woo-categories.php:798
-#: widgets/premium-blog.php:2318 widgets/premium-blog.php:2382
-#: widgets/premium-blog.php:2836 widgets/premium-icon-list.php:1967
+#: widgets/premium-blog.php:2241 widgets/premium-blog.php:2305
+#: widgets/premium-blog.php:2759 widgets/premium-icon-list.php:1967
 #: widgets/premium-icon-list.php:2143 widgets/premium-icon-list.php:2226
 #: widgets/premium-image-separator.php:825 widgets/premium-mobile-menu.php:1388
 #: widgets/premium-mobile-menu.php:1460 widgets/premium-mobile-menu.php:1561
@@ -12049,7 +12469,7 @@ msgid "Quick View Modal"
 msgstr ""
 
 #: modules/woocommerce/skins/skin-base.php:221
-#: modules/woocommerce/widgets/mini-cart.php:989 widgets/premium-blog.php:2131
+#: modules/woocommerce/widgets/mini-cart.php:989 widgets/premium-blog.php:2054
 #: widgets/premium-button.php:1166 widgets/premium-contactform.php:909
 #: widgets/premium-contactform.php:1452 widgets/premium-counter.php:921
 #: widgets/premium-dual-header.php:570 widgets/premium-grid.php:677
@@ -12078,8 +12498,8 @@ msgstr ""
 #: modules/woocommerce/widgets/mini-cart.php:1041
 #: modules/woocommerce/widgets/mini-cart.php:5201
 #: modules/woocommerce/widgets/woo-categories.php:523
-#: widgets/premium-banner.php:898 widgets/premium-blog.php:2058
-#: widgets/premium-blog.php:3268 widgets/premium-image-button.php:1495
+#: widgets/premium-banner.php:898 widgets/premium-blog.php:1981
+#: widgets/premium-blog.php:3191 widgets/premium-image-button.php:1495
 #: widgets/premium-image-button.php:1512 widgets/premium-image-scroll.php:798
 #: widgets/premium-nav-menu.php:2904 widgets/premium-notifications.php:2639
 #: widgets/premium-notifications.php:2984 widgets/premium-search-form.php:2068
@@ -12137,7 +12557,7 @@ msgstr ""
 #: modules/woocommerce/skins/skin-base.php:591
 #: modules/woocommerce/skins/skin-base.php:625
 #: modules/woocommerce/skins/skin-base.php:1090
-#: modules/woocommerce/skins/skin-base.php:1464 widgets/premium-blog.php:2332
+#: modules/woocommerce/skins/skin-base.php:1464 widgets/premium-blog.php:2255
 #: widgets/premium-contactform.php:756 widgets/premium-notifications.php:1838
 #: widgets/premium-notifications.php:3199 widgets/premium-weather.php:2031
 #: widgets/premium-weather.php:2270 widgets/premium-weather.php:2470
@@ -12198,7 +12618,7 @@ msgstr ""
 
 #: modules/woocommerce/skins/skin-base.php:1160
 #: modules/woocommerce/widgets/woo-products.php:2345
-#: widgets/premium-blog.php:1102 widgets/premium-carousel.php:796
+#: widgets/premium-blog.php:1025 widgets/premium-carousel.php:796
 #: widgets/premium-notifications.php:1714
 #: widgets/premium-pinterest-feed.php:724 widgets/premium-progressbar.php:212
 #: widgets/premium-search-form.php:1231 widgets/premium-tiktok-feed.php:574
@@ -12208,7 +12628,7 @@ msgstr ""
 
 #: modules/woocommerce/skins/skin-base.php:1182
 #: modules/woocommerce/widgets/woo-products.php:2374
-#: widgets/premium-blog.php:3331 widgets/premium-carousel.php:2429
+#: widgets/premium-blog.php:3254 widgets/premium-carousel.php:2429
 #: widgets/premium-pinterest-feed.php:2467 widgets/premium-search-form.php:3001
 #: widgets/premium-tiktok-feed.php:2057
 msgid "Active Color"
@@ -12238,7 +12658,7 @@ msgid "Select Options"
 msgstr ""
 
 #: modules/woocommerce/templates/product-10.php:63
-#: widgets/premium-blog.php:1103 widgets/premium-pinterest-feed.php:2070
+#: widgets/premium-blog.php:1026 widgets/premium-pinterest-feed.php:2070
 #: widgets/premium-search-form.php:1232 widgets/premium-search-form.php:2436
 #: widgets/premium-tiktok-feed.php:1695
 msgid "Read More"
@@ -12459,8 +12879,8 @@ msgstr ""
 #: modules/woocommerce/widgets/mini-cart.php:2194
 #: modules/woocommerce/widgets/woo-products.php:526
 #: modules/woocommerce/widgets/woo-products.php:1123
-#: widgets/premium-blog.php:951 widgets/premium-blog.php:1294
-#: widgets/premium-blog.php:1551 widgets/premium-blog.php:1718
+#: widgets/premium-blog.php:874 widgets/premium-blog.php:1217
+#: widgets/premium-blog.php:1474 widgets/premium-blog.php:1641
 #: widgets/premium-carousel.php:505 widgets/premium-carousel.php:1014
 #: widgets/premium-media-wheel.php:1013 widgets/premium-post-ticker.php:828
 #: widgets/premium-post-ticker.php:1474 widgets/premium-tcloud.php:386
@@ -12479,8 +12899,8 @@ msgstr ""
 #: modules/woocommerce/widgets/mini-cart.php:2202
 #: modules/woocommerce/widgets/woo-products.php:534
 #: modules/woocommerce/widgets/woo-products.php:1131
-#: widgets/premium-blog.php:959 widgets/premium-blog.php:1302
-#: widgets/premium-blog.php:1559 widgets/premium-blog.php:1726
+#: widgets/premium-blog.php:882 widgets/premium-blog.php:1225
+#: widgets/premium-blog.php:1482 widgets/premium-blog.php:1649
 #: widgets/premium-carousel.php:513 widgets/premium-carousel.php:1022
 #: widgets/premium-media-wheel.php:1021 widgets/premium-post-ticker.php:832
 #: widgets/premium-post-ticker.php:1482 widgets/premium-tcloud.php:394
@@ -12674,7 +13094,7 @@ msgstr ""
 
 #: modules/woocommerce/widgets/mini-cart.php:1284
 #: modules/woocommerce/widgets/woo-products.php:585
-#: widgets/premium-blog.php:1613 widgets/premium-person.php:1231
+#: widgets/premium-blog.php:1536 widgets/premium-person.php:1231
 #: widgets/premium-pinterest-feed.php:1183 widgets/premium-tiktok-feed.php:1158
 msgid "Arrows Position"
 msgstr ""
@@ -12690,7 +13110,7 @@ msgstr ""
 msgid "Slides To Show"
 msgstr ""
 
-#: modules/woocommerce/widgets/mini-cart.php:1322 widgets/premium-blog.php:1420
+#: modules/woocommerce/widgets/mini-cart.php:1322 widgets/premium-blog.php:1343
 #: widgets/premium-person.php:1189 widgets/premium-pinterest-feed.php:1107
 #: widgets/premium-search-form.php:1450 widgets/premium-testimonials.php:463
 #: widgets/premium-tiktok-feed.php:1077 widgets/premium-weather.php:1083
@@ -12717,7 +13137,7 @@ msgstr ""
 msgid "Set the speed of the animation in milliseconds (ms)"
 msgstr ""
 
-#: modules/woocommerce/widgets/mini-cart.php:1373 widgets/premium-blog.php:1505
+#: modules/woocommerce/widgets/mini-cart.php:1373 widgets/premium-blog.php:1428
 #: widgets/premium-carousel.php:1679 widgets/premium-pinterest-feed.php:1171
 #: widgets/premium-post-ticker.php:2090 widgets/premium-search-form.php:1527
 #: widgets/premium-tiktok-feed.php:1146
@@ -12744,7 +13164,7 @@ msgstr ""
 msgid "Product Info"
 msgstr ""
 
-#: modules/woocommerce/widgets/mini-cart.php:1499 widgets/premium-blog.php:984
+#: modules/woocommerce/widgets/mini-cart.php:1499 widgets/premium-blog.php:907
 #: widgets/premium-carousel.php:547 widgets/premium-counter.php:1057
 #: widgets/premium-dual-header.php:939 widgets/premium-image-scroll.php:537
 #: widgets/premium-pricing-table.php:1332 widgets/premium-title.php:1439
@@ -12875,21 +13295,6 @@ msgid ""
 "placeholder to add your items' count."
 msgstr ""
 
-#: modules/woocommerce/widgets/mini-cart.php:2221
-#: modules/woocommerce/widgets/mini-cart.php:2302
-#: modules/woocommerce/widgets/woo-categories.php:368
-#: modules/woocommerce/widgets/woo-products.php:1015
-#: widgets/premium-blog.php:650 widgets/premium-dual-header.php:913
-#: widgets/premium-notifications.php:1538 widgets/premium-post-ticker.php:850
-#: widgets/premium-post-ticker.php:1440 widgets/premium-pricing-table.php:557
-#: widgets/premium-pricing-table.php:621 widgets/premium-pricing-table.php:792
-#: widgets/premium-pricing-table.php:1359
-#: widgets/premium-pricing-table.php:1397
-#: widgets/premium-pricing-table.php:1504 widgets/premium-search-form.php:621
-#: widgets/premium-tcloud.php:651 widgets/premium-title.php:1413
-msgid "Order"
-msgstr ""
-
 #: modules/woocommerce/widgets/mini-cart.php:2248
 #: modules/woocommerce/widgets/mini-cart.php:4723
 #: modules/woocommerce/widgets/mini-cart.php:4850
@@ -12951,7 +13356,7 @@ msgid "How to Enable Elementor Woo Mini Cart Custom Template »"
 msgstr ""
 
 #: modules/woocommerce/widgets/mini-cart.php:2487
-#: modules/woocommerce/widgets/mini-cart.php:3342 widgets/premium-blog.php:2521
+#: modules/woocommerce/widgets/mini-cart.php:3342 widgets/premium-blog.php:2444
 #: widgets/premium-carousel.php:2412 widgets/premium-countdown.php:1077
 #: widgets/premium-modalbox.php:1853 widgets/premium-modalbox.php:2366
 #: widgets/premium-notifications.php:3261 widgets/premium-world-clock.php:2614
@@ -13063,7 +13468,7 @@ msgstr ""
 msgid "Quantity Container"
 msgstr ""
 
-#: modules/woocommerce/widgets/mini-cart.php:3945 widgets/premium-blog.php:2404
+#: modules/woocommerce/widgets/mini-cart.php:3945 widgets/premium-blog.php:2327
 #: widgets/premium-icon-list.php:1772 widgets/premium-image-separator.php:880
 #: widgets/premium-nav-menu.php:2821 widgets/premium-nav-menu.php:3168
 #: widgets/premium-person.php:1677
@@ -13107,7 +13512,7 @@ msgid "Text Typography"
 msgstr ""
 
 #: modules/woocommerce/widgets/mini-cart.php:4511
-#: modules/woocommerce/widgets/mini-cart.php:5224 widgets/premium-blog.php:3291
+#: modules/woocommerce/widgets/mini-cart.php:5224 widgets/premium-blog.php:3214
 #: widgets/premium-search-form.php:2962 widgets/premium-search-form.php:3254
 #: widgets/premium-svg-drawer.php:711
 msgid "Fill Color"
@@ -13154,7 +13559,7 @@ msgstr ""
 msgid "Loader"
 msgstr ""
 
-#: modules/woocommerce/widgets/mini-cart.php:5213 widgets/premium-blog.php:3280
+#: modules/woocommerce/widgets/mini-cart.php:5213 widgets/premium-blog.php:3203
 #: widgets/premium-grid.php:2288 widgets/premium-search-form.php:2951
 #: widgets/premium-search-form.php:3243
 msgid "Spinner Color"
@@ -13183,7 +13588,7 @@ msgstr ""
 
 #: modules/woocommerce/widgets/mini-cart.php:5658
 #: modules/woocommerce/widgets/woo-products.php:953
-#: widgets/premium-blog.php:567 widgets/premium-blog.php:596
+#: widgets/premium-blog.php:490 widgets/premium-blog.php:519
 #: widgets/premium-notifications.php:1465
 #: widgets/premium-notifications.php:1490 widgets/premium-post-ticker.php:1376
 #: widgets/premium-post-ticker.php:1405
@@ -13192,7 +13597,7 @@ msgstr ""
 
 #: modules/woocommerce/widgets/mini-cart.php:5658
 #: modules/woocommerce/widgets/woo-products.php:954
-#: widgets/premium-blog.php:568 widgets/premium-blog.php:597
+#: widgets/premium-blog.php:491 widgets/premium-blog.php:520
 #: widgets/premium-notifications.php:1466
 #: widgets/premium-notifications.php:1491 widgets/premium-post-ticker.php:1377
 #: widgets/premium-post-ticker.php:1406
@@ -13285,25 +13690,16 @@ msgstr ""
 
 #: modules/woocommerce/widgets/woo-categories.php:260
 #: modules/woocommerce/widgets/woo-products.php:1546
-#: widgets/premium-blog.php:895 widgets/premium-search-form.php:1143
+#: widgets/premium-blog.php:818 widgets/premium-search-form.php:1143
 #: widgets/premium-videobox.php:1928
 msgid "Rows Spacing"
 msgstr ""
 
 #: modules/woocommerce/widgets/woo-categories.php:280
 #: modules/woocommerce/widgets/woo-products.php:1567
-#: widgets/premium-blog.php:921 widgets/premium-search-form.php:1122
+#: widgets/premium-blog.php:844 widgets/premium-search-form.php:1122
 #: widgets/premium-videobox.php:1955
 msgid "Columns Spacing"
-msgstr ""
-
-#: modules/woocommerce/widgets/woo-categories.php:307
-#: modules/woocommerce/widgets/woo-products.php:806
-#: widgets/premium-blog.php:367 widgets/premium-notifications.php:1270
-#: widgets/premium-pinterest-feed.php:301 widgets/premium-post-ticker.php:1181
-#: widgets/premium-search-form.php:175 widgets/premium-tcloud.php:455
-#: widgets/premium-tiktok-feed.php:278
-msgid "Query"
 msgstr ""
 
 #: modules/woocommerce/widgets/woo-categories.php:314
@@ -13343,7 +13739,7 @@ msgid "Order by"
 msgstr ""
 
 #: modules/woocommerce/widgets/woo-categories.php:356
-#: widgets/premium-blog.php:616 widgets/premium-notifications.php:1524
+#: widgets/premium-blog.php:539 widgets/premium-notifications.php:1524
 #: widgets/premium-person.php:520 widgets/premium-person.php:876
 #: widgets/premium-person.php:1399 widgets/premium-post-ticker.php:1424
 #: widgets/premium-search-form.php:604 widgets/premium-testimonials.php:230
@@ -13359,36 +13755,12 @@ msgstr ""
 msgid "Count"
 msgstr ""
 
-#: modules/woocommerce/widgets/woo-categories.php:360
-#: modules/woocommerce/widgets/woo-products.php:1004
-#: widgets/premium-blog.php:620 widgets/premium-search-form.php:608
-msgid "Menu Order"
-msgstr ""
-
-#: modules/woocommerce/widgets/woo-categories.php:372
-#: modules/woocommerce/widgets/woo-products.php:1019
-#: widgets/premium-blog.php:654 widgets/premium-notifications.php:1542
-#: widgets/premium-pinterest-feed.php:478 widgets/premium-post-ticker.php:1444
-#: widgets/premium-search-form.php:625 widgets/premium-tcloud.php:656
-#: widgets/premium-tiktok-feed.php:314
-msgid "Descending"
-msgstr ""
-
-#: modules/woocommerce/widgets/woo-categories.php:373
-#: modules/woocommerce/widgets/woo-products.php:1020
-#: widgets/premium-blog.php:655 widgets/premium-notifications.php:1543
-#: widgets/premium-pinterest-feed.php:479 widgets/premium-post-ticker.php:1445
-#: widgets/premium-search-form.php:626 widgets/premium-tcloud.php:655
-#: widgets/premium-tiktok-feed.php:315
-msgid "Ascending"
-msgstr ""
-
 #: modules/woocommerce/widgets/woo-categories.php:381
 msgid "Hide Empty Categories"
 msgstr ""
 
 #: modules/woocommerce/widgets/woo-categories.php:391
-#: widgets/premium-blog.php:667 widgets/premium-post-ticker.php:1457
+#: widgets/premium-blog.php:590 widgets/premium-post-ticker.php:1457
 #: widgets/premium-search-form.php:638
 msgid "Empty Query Text"
 msgstr ""
@@ -13423,7 +13795,7 @@ msgid "Show Category Description"
 msgstr ""
 
 #: modules/woocommerce/widgets/woo-categories.php:458
-#: widgets/premium-banner.php:369 widgets/premium-blog.php:861
+#: widgets/premium-banner.php:369 widgets/premium-blog.php:784
 #: widgets/premium-notifications.php:1637 widgets/premium-post-ticker.php:1135
 #: widgets/premium-search-form.php:1174 widgets/premium-videobox.php:292
 msgid "Title HTML Tag"
@@ -13437,7 +13809,7 @@ msgid "Content Alignment"
 msgstr ""
 
 #: modules/woocommerce/widgets/woo-categories.php:502
-#: widgets/premium-blog.php:1342
+#: widgets/premium-blog.php:1265
 msgid "Links in New Tab"
 msgstr ""
 
@@ -13448,7 +13820,7 @@ msgstr ""
 
 #: modules/woocommerce/widgets/woo-categories.php:538
 #: modules/woocommerce/widgets/woo-products.php:1697
-#: widgets/premium-banner.php:281 widgets/premium-blog.php:762
+#: widgets/premium-banner.php:281 widgets/premium-blog.php:685
 #: widgets/premium-grid.php:1137 widgets/premium-notifications.php:1923
 #: widgets/premium-person.php:294 widgets/premium-search-form.php:2050
 #: widgets/premium-videobox.php:1220
@@ -13457,7 +13829,7 @@ msgstr ""
 
 #: modules/woocommerce/widgets/woo-categories.php:539
 #: modules/woocommerce/widgets/woo-products.php:1698
-#: widgets/premium-banner.php:282 widgets/premium-blog.php:763
+#: widgets/premium-banner.php:282 widgets/premium-blog.php:686
 #: widgets/premium-fancytext.php:390 widgets/premium-grid.php:1138
 #: widgets/premium-notifications.php:1924 widgets/premium-person.php:295
 #: widgets/premium-search-form.php:2051 widgets/premium-videobox.php:1221
@@ -13466,7 +13838,7 @@ msgstr ""
 
 #: modules/woocommerce/widgets/woo-categories.php:542
 #: modules/woocommerce/widgets/woo-products.php:1701
-#: widgets/premium-banner.php:286 widgets/premium-blog.php:767
+#: widgets/premium-banner.php:286 widgets/premium-blog.php:690
 #: widgets/premium-grid.php:1142 widgets/premium-notifications.php:1928
 #: widgets/premium-person.php:299 widgets/premium-search-form.php:2055
 #: widgets/premium-videobox.php:1225
@@ -13475,7 +13847,7 @@ msgstr ""
 
 #: modules/woocommerce/widgets/woo-categories.php:543
 #: modules/woocommerce/widgets/woo-products.php:1702
-#: widgets/premium-banner.php:287 widgets/premium-blog.php:768
+#: widgets/premium-banner.php:287 widgets/premium-blog.php:691
 #: widgets/premium-grid.php:1143 widgets/premium-notifications.php:1929
 #: widgets/premium-person.php:300 widgets/premium-search-form.php:2056
 #: widgets/premium-videobox.php:1226
@@ -13491,7 +13863,7 @@ msgid "Content Container"
 msgstr ""
 
 #: modules/woocommerce/widgets/woo-categories.php:852
-#: widgets/premium-blog.php:780
+#: widgets/premium-blog.php:703
 msgid "Width (%)"
 msgstr ""
 
@@ -13637,7 +14009,7 @@ msgstr ""
 
 #: modules/woocommerce/widgets/woo-cta.php:537
 #: modules/woocommerce/widgets/woo-products.php:751
-#: widgets/premium-banner.php:571 widgets/premium-blog.php:1775
+#: widgets/premium-banner.php:571 widgets/premium-blog.php:1698
 #: widgets/premium-button.php:718 widgets/premium-counter.php:558
 #: widgets/premium-icon-list.php:522 widgets/premium-icon-list.php:1233
 #: widgets/premium-image-button.php:706 widgets/premium-image-scroll.php:691
@@ -13794,7 +14166,7 @@ msgid "Plus And Minus Background Color"
 msgstr ""
 
 #: modules/woocommerce/widgets/woo-cta.php:1413
-#: modules/woocommerce/widgets/woo-cta.php:1455 widgets/premium-blog.php:2069
+#: modules/woocommerce/widgets/woo-cta.php:1455 widgets/premium-blog.php:1992
 #: widgets/premium-carousel.php:2898 widgets/premium-carousel.php:2961
 #: widgets/premium-contactform.php:1147 widgets/premium-notifications.php:2995
 #: widgets/premium-pricing-table.php:2912 widgets/premium-progressbar.php:1187
@@ -13914,7 +14286,7 @@ msgid "Carousel Options"
 msgstr ""
 
 #: modules/woocommerce/widgets/woo-products.php:471
-#: widgets/premium-blog.php:1377 widgets/premium-carousel.php:700
+#: widgets/premium-blog.php:1300 widgets/premium-carousel.php:700
 msgid "Overflow Slides"
 msgstr ""
 
@@ -13923,12 +14295,12 @@ msgid "Show Arrows"
 msgstr ""
 
 #: modules/woocommerce/widgets/woo-products.php:498
-#: widgets/premium-blog.php:1522
+#: widgets/premium-blog.php:1445
 msgid "Above Slide"
 msgstr ""
 
 #: modules/woocommerce/widgets/woo-products.php:506
-#: widgets/premium-blog.php:1530 widgets/premium-carousel.php:814
+#: widgets/premium-blog.php:1453 widgets/premium-carousel.php:814
 #: widgets/premium-carousel.php:959
 msgid "Below Slides"
 msgstr ""
@@ -13956,7 +14328,7 @@ msgid "Products to Scroll"
 msgstr ""
 
 #: modules/woocommerce/widgets/woo-products.php:657
-#: widgets/premium-blog.php:1408 widgets/premium-carousel.php:1278
+#: widgets/premium-blog.php:1331 widgets/premium-carousel.php:1278
 #: widgets/premium-carousel.php:2749
 msgid "Autoplay Slides"
 msgstr ""
@@ -13966,7 +14338,7 @@ msgid "Autoplay Interval"
 msgstr ""
 
 #: modules/woocommerce/widgets/woo-products.php:678
-#: widgets/premium-blog.php:1432 widgets/premium-carousel.php:1291
+#: widgets/premium-blog.php:1355 widgets/premium-carousel.php:1291
 #: widgets/premium-carousel.php:2759 widgets/premium-person.php:1216
 #: widgets/premium-pinterest-feed.php:1093 widgets/premium-testimonials.php:526
 #: widgets/premium-tiktok-feed.php:1063
@@ -13985,27 +14357,27 @@ msgid "Infinite Loop"
 msgstr ""
 
 #: modules/woocommerce/widgets/woo-products.php:726
-#: widgets/premium-blog.php:1750
+#: widgets/premium-blog.php:1673
 msgid "Marquee Settings"
 msgstr ""
 
 #: modules/woocommerce/widgets/woo-products.php:753
-#: widgets/premium-blog.php:1777 widgets/premium-media-wheel.php:1141
+#: widgets/premium-blog.php:1700 widgets/premium-media-wheel.php:1141
 msgid "The smaller the value, the faster the animation."
 msgstr ""
 
 #: modules/woocommerce/widgets/woo-products.php:762
-#: widgets/premium-blog.php:1787
+#: widgets/premium-blog.php:1710
 msgid "Make it Draggable"
 msgstr ""
 
 #: modules/woocommerce/widgets/woo-products.php:771
-#: widgets/premium-blog.php:1797
+#: widgets/premium-blog.php:1720
 msgid "Draggable option works on the frontend only."
 msgstr ""
 
 #: modules/woocommerce/widgets/woo-products.php:783
-#: widgets/premium-blog.php:1809 widgets/premium-media-wheel.php:1215
+#: widgets/premium-blog.php:1732 widgets/premium-media-wheel.php:1215
 msgid "Fading Color"
 msgstr ""
 
@@ -14085,12 +14457,6 @@ msgstr ""
 msgid "Popularity"
 msgstr ""
 
-#: modules/woocommerce/widgets/woo-products.php:1003
-#: widgets/premium-blog.php:619 widgets/premium-notifications.php:1527
-#: widgets/premium-post-ticker.php:1427 widgets/premium-search-form.php:607
-msgid "Random"
-msgstr ""
-
 #: modules/woocommerce/widgets/woo-products.php:1031
 msgid "Empty Query Message"
 msgstr ""
@@ -14100,7 +14466,7 @@ msgid "No products were found for this query."
 msgstr ""
 
 #: modules/woocommerce/widgets/woo-products.php:1069
-#: widgets/premium-blog.php:1655 widgets/premium-search-form.php:1329
+#: widgets/premium-blog.php:1578 widgets/premium-search-form.php:1329
 msgid "Enable Pagination"
 msgstr ""
 
@@ -14113,7 +14479,7 @@ msgid "Numbers + Pre/Next Arrow"
 msgstr ""
 
 #: modules/woocommerce/widgets/woo-products.php:1093
-#: widgets/premium-blog.php:1688 widgets/premium-search-form.php:1361
+#: widgets/premium-blog.php:1611 widgets/premium-search-form.php:1361
 msgid "Previous Page String"
 msgstr ""
 
@@ -14122,7 +14488,7 @@ msgid "« Previous"
 msgstr ""
 
 #: modules/woocommerce/widgets/woo-products.php:1106
-#: widgets/premium-blog.php:1701 widgets/premium-search-form.php:1374
+#: widgets/premium-blog.php:1624 widgets/premium-search-form.php:1374
 msgid "Next Page String"
 msgstr ""
 
@@ -14239,7 +14605,7 @@ msgid "Text Hover Color"
 msgstr ""
 
 #: modules/woocommerce/widgets/woo-products.php:2147
-#: widgets/premium-blog.php:1941 widgets/premium-blog.php:3152
+#: widgets/premium-blog.php:1864 widgets/premium-blog.php:3075
 #: widgets/premium-carousel.php:2924 widgets/premium-grid.php:2122
 #: widgets/premium-nav-menu.php:3813 widgets/premium-nav-menu.php:4471
 #: widgets/premium-search-form.php:2829 widgets/premium-vscroll.php:991
@@ -14248,12 +14614,12 @@ msgid "Active"
 msgstr ""
 
 #: modules/woocommerce/widgets/woo-products.php:2254
-#: widgets/premium-blog.php:3374
+#: widgets/premium-blog.php:3297
 msgid "Disabled Color"
 msgstr ""
 
 #: modules/woocommerce/widgets/woo-products.php:2301
-#: widgets/premium-blog.php:3415
+#: widgets/premium-blog.php:3338
 msgid "Disabled Background Color"
 msgstr ""
 
@@ -14414,7 +14780,7 @@ msgstr ""
 msgid "Hover Border Color"
 msgstr ""
 
-#: widgets/premium-banner.php:1006 widgets/premium-blog.php:2095
+#: widgets/premium-banner.php:1006 widgets/premium-blog.php:2018
 #: widgets/premium-carousel.php:1554 widgets/premium-grid.php:1480
 #: widgets/premium-image-separator.php:909 widgets/premium-media-wheel.php:1408
 #: widgets/premium-modalbox.php:1425 widgets/premium-notifications.php:3021
@@ -14426,8 +14792,8 @@ msgid "Hover CSS Filters"
 msgstr ""
 
 #: widgets/premium-banner.php:1037 widgets/premium-banner.php:1378
-#: widgets/premium-blog.php:2892 widgets/premium-blog.php:3034
-#: widgets/premium-blog.php:3123 widgets/premium-blog.php:3212
+#: widgets/premium-blog.php:2815 widgets/premium-blog.php:2957
+#: widgets/premium-blog.php:3046 widgets/premium-blog.php:3135
 #: widgets/premium-button.php:1350 widgets/premium-button.php:1616
 #: widgets/premium-countdown.php:1135 widgets/premium-countdown.php:1500
 #: widgets/premium-counter.php:1111 widgets/premium-grid.php:2012
@@ -14449,8 +14815,8 @@ msgid "Advanced Border Radius"
 msgstr ""
 
 #: widgets/premium-banner.php:1039 widgets/premium-banner.php:1380
-#: widgets/premium-blog.php:2894 widgets/premium-blog.php:3036
-#: widgets/premium-blog.php:3125 widgets/premium-blog.php:3214
+#: widgets/premium-blog.php:2817 widgets/premium-blog.php:2959
+#: widgets/premium-blog.php:3048 widgets/premium-blog.php:3137
 #: widgets/premium-button.php:1352 widgets/premium-button.php:1618
 #: widgets/premium-countdown.php:1137 widgets/premium-countdown.php:1502
 #: widgets/premium-counter.php:1113 widgets/premium-grid.php:2014
@@ -14472,8 +14838,8 @@ msgid "Apply custom radius values. Get the radius value from "
 msgstr ""
 
 #: widgets/premium-banner.php:1039 widgets/premium-banner.php:1380
-#: widgets/premium-blog.php:2894 widgets/premium-blog.php:3036
-#: widgets/premium-blog.php:3125 widgets/premium-blog.php:3214
+#: widgets/premium-blog.php:2817 widgets/premium-blog.php:2959
+#: widgets/premium-blog.php:3048 widgets/premium-blog.php:3137
 #: widgets/premium-button.php:1352 widgets/premium-button.php:1618
 #: widgets/premium-countdown.php:1137 widgets/premium-countdown.php:1502
 #: widgets/premium-counter.php:1113 widgets/premium-grid.php:2014
@@ -14590,433 +14956,368 @@ msgstr ""
 msgid "here"
 msgstr ""
 
-#: widgets/premium-blog.php:443 widgets/premium-notifications.php:1346
-#: widgets/premium-post-ticker.php:1255 widgets/premium-search-form.php:443
-#. translators: %s Taxonomy Label
-#. translators: %s Taxnomy Label
-#. translators: %s Taxnomy Label
-msgid "%s Filter Rule"
-msgstr ""
-
-#: widgets/premium-blog.php:449 widgets/premium-notifications.php:1352
-#: widgets/premium-post-ticker.php:1261 widgets/premium-search-form.php:449
-#. translators: %s: Taxonomy Label
-#. translators: %s: Taxnomy Label
-#. translators: %s: Taxnomy Label
-msgid "Match %s"
-msgstr ""
-
-#: widgets/premium-blog.php:451 widgets/premium-notifications.php:1354
-#: widgets/premium-post-ticker.php:1263 widgets/premium-search-form.php:451
-#. translators: %s: Taxonomy Label
-#. translators: %s: Taxnomy Label
-#. translators: %s: Taxnomy Label
-msgid "Exclude %s"
-msgstr ""
-
-#: widgets/premium-blog.php:464 widgets/premium-notifications.php:1367
-#: widgets/premium-post-ticker.php:1276 widgets/premium-search-form.php:466
-#. translators: %s Taxonomy Label
-#. translators: %s Taxnomy Label
-#. translators: %s Taxnomy Label
-msgid "%s Filter"
-msgstr ""
-
-#: widgets/premium-blog.php:485 widgets/premium-notifications.php:1388
+#: widgets/premium-blog.php:408 widgets/premium-notifications.php:1388
 #: widgets/premium-post-ticker.php:1296 widgets/premium-search-form.php:489
 msgid "Filter By Author Rule"
 msgstr ""
 
-#: widgets/premium-blog.php:491 widgets/premium-notifications.php:1394
+#: widgets/premium-blog.php:414 widgets/premium-notifications.php:1394
 #: widgets/premium-post-ticker.php:1301 widgets/premium-search-form.php:492
 msgid "Match Authors"
 msgstr ""
 
-#: widgets/premium-blog.php:492 widgets/premium-notifications.php:1395
+#: widgets/premium-blog.php:415 widgets/premium-notifications.php:1395
 #: widgets/premium-post-ticker.php:1302 widgets/premium-search-form.php:493
 msgid "Exclude Authors"
 msgstr ""
 
-#: widgets/premium-blog.php:503 widgets/premium-notifications.php:1404
+#: widgets/premium-blog.php:426 widgets/premium-notifications.php:1404
 #: widgets/premium-post-ticker.php:1313 widgets/premium-search-form.php:508
 msgid "Authors"
 msgstr ""
 
-#: widgets/premium-blog.php:517 widgets/premium-notifications.php:1416
-#: widgets/premium-post-ticker.php:1327
-msgid "Filter By Post Rule"
-msgstr ""
-
-#: widgets/premium-blog.php:523 widgets/premium-notifications.php:1422
-#: widgets/premium-post-ticker.php:1332
-msgid "Match Post"
-msgstr ""
-
-#: widgets/premium-blog.php:524 widgets/premium-notifications.php:1423
-#: widgets/premium-post-ticker.php:1333
-msgid "Exclude Post"
-msgstr ""
-
-#: widgets/premium-blog.php:535 widgets/premium-blog.php:549
-#: widgets/premium-notifications.php:1432
-#: widgets/premium-notifications.php:1446 widgets/premium-post-ticker.php:1344
-#: widgets/premium-post-ticker.php:1358
-msgid "Posts"
-msgstr ""
-
-#: widgets/premium-blog.php:565 widgets/premium-notifications.php:1463
+#: widgets/premium-blog.php:488 widgets/premium-notifications.php:1463
 #: widgets/premium-post-ticker.php:1374
 msgid "Ignore Sticky Posts"
 msgstr ""
 
-#: widgets/premium-blog.php:580 widgets/premium-notifications.php:1476
+#: widgets/premium-blog.php:503 widgets/premium-notifications.php:1476
 #: widgets/premium-post-ticker.php:1389
 msgid "This option is used to exclude number of initial posts from being display."
 msgstr ""
 
-#: widgets/premium-blog.php:593 widgets/premium-notifications.php:1487
+#: widgets/premium-blog.php:516 widgets/premium-notifications.php:1487
 #: widgets/premium-post-ticker.php:1402
 msgid "Exclude Current Post"
 msgstr ""
 
-#: widgets/premium-blog.php:595 widgets/premium-notifications.php:1489
+#: widgets/premium-blog.php:518 widgets/premium-notifications.php:1489
 #: widgets/premium-post-ticker.php:1404
 msgid "This option will remove the current post from the query."
 msgstr ""
 
-#: widgets/premium-blog.php:607 widgets/premium-notifications.php:1515
-#: widgets/premium-post-ticker.php:1416 widgets/premium-search-form.php:596
-#: widgets/premium-tcloud.php:631
-msgid "Order By"
-msgstr ""
-
-#: widgets/premium-blog.php:613 widgets/premium-notifications.php:1521
+#: widgets/premium-blog.php:536 widgets/premium-notifications.php:1521
 #: widgets/premium-post-ticker.php:1421 widgets/premium-search-form.php:601
 msgid "ID"
 msgstr ""
 
-#: widgets/premium-blog.php:614 widgets/premium-notifications.php:1522
+#: widgets/premium-blog.php:537 widgets/premium-notifications.php:1522
 #: widgets/premium-post-ticker.php:1422 widgets/premium-post-ticker.php:2600
 #: widgets/premium-search-form.php:602 widgets/premium-testimonials.php:210
 #: widgets/premium-testimonials.php:1076
 msgid "Author"
 msgstr ""
 
-#: widgets/premium-blog.php:618 widgets/premium-notifications.php:1526
-#: widgets/premium-post-ticker.php:1426 widgets/premium-search-form.php:606
-msgid "Last Modified"
-msgstr ""
-
-#: widgets/premium-blog.php:621 widgets/premium-notifications.php:1528
+#: widgets/premium-blog.php:544 widgets/premium-notifications.php:1528
 #: widgets/premium-post-ticker.php:1428 widgets/premium-search-form.php:609
 msgid "Number of Comments"
 msgstr ""
 
-#: widgets/premium-blog.php:622 widgets/premium-blog.php:634
+#: widgets/premium-blog.php:545 widgets/premium-blog.php:557
 msgid "Meta Value"
 msgstr ""
 
-#: widgets/premium-blog.php:678 widgets/premium-notifications.php:1862
+#: widgets/premium-blog.php:601 widgets/premium-notifications.php:1862
 #: widgets/premium-post-ticker.php:2666
 msgid "Featured Image"
 msgstr ""
 
-#: widgets/premium-blog.php:685 widgets/premium-notifications.php:1869
+#: widgets/premium-blog.php:608 widgets/premium-notifications.php:1869
 msgid "Show Featured Image"
 msgstr ""
 
-#: widgets/premium-blog.php:733 widgets/premium-notifications.php:1894
+#: widgets/premium-blog.php:656 widgets/premium-notifications.php:1894
 msgid "Overlay Effect"
 msgstr ""
 
-#: widgets/premium-blog.php:735 widgets/premium-notifications.php:1896
+#: widgets/premium-blog.php:658 widgets/premium-notifications.php:1896
 msgid "Choose an overlay color effect"
 msgstr ""
 
-#: widgets/premium-blog.php:738 widgets/premium-nav-menu.php:940
+#: widgets/premium-blog.php:661 widgets/premium-nav-menu.php:940
 #: widgets/premium-notifications.php:1899
 msgid "Framed"
 msgstr ""
 
-#: widgets/premium-blog.php:739 widgets/premium-notifications.php:1900
+#: widgets/premium-blog.php:662 widgets/premium-notifications.php:1900
 msgid "Diagonal"
 msgstr ""
 
-#: widgets/premium-blog.php:740 widgets/premium-notifications.php:1901
+#: widgets/premium-blog.php:663 widgets/premium-notifications.php:1901
 msgid "Bordered"
 msgstr ""
 
-#: widgets/premium-blog.php:741 widgets/premium-notifications.php:1902
+#: widgets/premium-blog.php:664 widgets/premium-notifications.php:1902
 msgid "Squares"
 msgstr ""
 
-#: widgets/premium-blog.php:759 widgets/premium-grid.php:1134
+#: widgets/premium-blog.php:682 widgets/premium-grid.php:1134
 #: widgets/premium-notifications.php:1920 widgets/premium-search-form.php:2047
 #: widgets/premium-videobox.php:1217
 msgid "Choose a hover effect for the image"
 msgstr ""
 
-#: widgets/premium-blog.php:800 widgets/premium-notifications.php:1964
+#: widgets/premium-blog.php:723 widgets/premium-notifications.php:1964
 msgid "Thumbnail Fit"
 msgstr ""
 
-#: widgets/premium-blog.php:818 widgets/premium-blog.php:2103
+#: widgets/premium-blog.php:741 widgets/premium-blog.php:2026
 #: widgets/premium-notifications.php:1982
 #: widgets/premium-notifications.php:3029
 msgid "Shape Divider"
 msgstr ""
 
-#: widgets/premium-blog.php:823 widgets/premium-notifications.php:1987
+#: widgets/premium-blog.php:746 widgets/premium-notifications.php:1987
 msgid "Book"
 msgstr ""
 
-#: widgets/premium-blog.php:824 widgets/premium-notifications.php:1988
+#: widgets/premium-blog.php:747 widgets/premium-notifications.php:1988
 msgid "Clouds"
 msgstr ""
 
-#: widgets/premium-blog.php:825 widgets/premium-notifications.php:1989
+#: widgets/premium-blog.php:748 widgets/premium-notifications.php:1989
 msgid "Curve"
 msgstr ""
 
-#: widgets/premium-blog.php:826 widgets/premium-notifications.php:1990
+#: widgets/premium-blog.php:749 widgets/premium-notifications.php:1990
 msgid "Curve Asymmetric"
 msgstr ""
 
-#: widgets/premium-blog.php:827 widgets/premium-notifications.php:1991
+#: widgets/premium-blog.php:750 widgets/premium-notifications.php:1991
 msgid "Drop"
 msgstr ""
 
-#: widgets/premium-blog.php:828 widgets/premium-notifications.php:1992
+#: widgets/premium-blog.php:751 widgets/premium-notifications.php:1992
 msgid "Fan"
 msgstr ""
 
-#: widgets/premium-blog.php:829 widgets/premium-notifications.php:1993
+#: widgets/premium-blog.php:752 widgets/premium-notifications.php:1993
 msgid "Mountains"
 msgstr ""
 
-#: widgets/premium-blog.php:830 widgets/premium-notifications.php:1994
+#: widgets/premium-blog.php:753 widgets/premium-notifications.php:1994
 msgid "Pyramids"
 msgstr ""
 
-#: widgets/premium-blog.php:831 widgets/premium-notifications.php:1995
+#: widgets/premium-blog.php:754 widgets/premium-notifications.php:1995
 msgid "Split"
 msgstr ""
 
-#: widgets/premium-blog.php:832 widgets/premium-notifications.php:1996
+#: widgets/premium-blog.php:755 widgets/premium-notifications.php:1996
 #: widgets/premium-pricing-table.php:1535
 msgid "Triangle"
 msgstr ""
 
-#: widgets/premium-blog.php:833 widgets/premium-notifications.php:1997
+#: widgets/premium-blog.php:756 widgets/premium-notifications.php:1997
 msgid "Asymmetric Triangle"
 msgstr ""
 
-#: widgets/premium-blog.php:834 widgets/premium-fancytext.php:644
+#: widgets/premium-blog.php:757 widgets/premium-fancytext.php:644
 #: widgets/premium-notifications.php:1998
 msgid "Tilt"
 msgstr ""
 
-#: widgets/premium-blog.php:835 widgets/premium-notifications.php:1999
+#: widgets/premium-blog.php:758 widgets/premium-notifications.php:1999
 msgid "Tilt Opacity"
 msgstr ""
 
-#: widgets/premium-blog.php:836 widgets/premium-notifications.php:2000
+#: widgets/premium-blog.php:759 widgets/premium-notifications.php:2000
 msgid "Wave"
 msgstr ""
 
-#: widgets/premium-blog.php:837 widgets/premium-notifications.php:2001
+#: widgets/premium-blog.php:760 widgets/premium-notifications.php:2001
 msgid "Waves Brush"
 msgstr ""
 
-#: widgets/premium-blog.php:838 widgets/premium-notifications.php:2002
+#: widgets/premium-blog.php:761 widgets/premium-notifications.php:2002
 msgid "Waves Pattern"
 msgstr ""
 
-#: widgets/premium-blog.php:839 widgets/premium-notifications.php:2003
+#: widgets/premium-blog.php:762 widgets/premium-notifications.php:2003
 msgid "Zigzag"
 msgstr ""
 
-#: widgets/premium-blog.php:862 widgets/premium-notifications.php:1638
+#: widgets/premium-blog.php:785 widgets/premium-notifications.php:1638
 msgid "Select a heading tag for the post title."
 msgstr ""
 
-#: widgets/premium-blog.php:883 widgets/premium-notifications.php:1605
+#: widgets/premium-blog.php:806 widgets/premium-notifications.php:1605
 #: widgets/premium-testimonials.php:637
 msgid "Show Author Image"
 msgstr ""
 
-#: widgets/premium-blog.php:963 widgets/premium-carousel.php:517
+#: widgets/premium-blog.php:886 widgets/premium-carousel.php:517
 #: widgets/premium-dual-header.php:991 widgets/premium-notifications.php:1817
 #: widgets/premium-title.php:1491
 msgid "Justify"
 msgstr ""
 
-#: widgets/premium-blog.php:1014
+#: widgets/premium-blog.php:937
 msgid "Scroll After Pagination/Filter"
 msgstr ""
 
-#: widgets/premium-blog.php:1016
+#: widgets/premium-blog.php:939
 msgid ""
 "Enable this option to scroll to top offset of the widget after click "
 "pagination or filter tabs."
 msgstr ""
 
-#: widgets/premium-blog.php:1040 widgets/premium-notifications.php:1555
+#: widgets/premium-blog.php:963 widgets/premium-notifications.php:1555
 #: widgets/premium-post-ticker.php:1844
 msgid "Post Options"
 msgstr ""
 
-#: widgets/premium-blog.php:1047 widgets/premium-notifications.php:1659
+#: widgets/premium-blog.php:970 widgets/premium-notifications.php:1659
 msgid "Show Post Content"
 msgstr ""
 
-#: widgets/premium-blog.php:1056 widgets/premium-notifications.php:1668
+#: widgets/premium-blog.php:979 widgets/premium-notifications.php:1668
 msgid "Get Content From"
 msgstr ""
 
-#: widgets/premium-blog.php:1059 widgets/premium-notifications.php:1671
+#: widgets/premium-blog.php:982 widgets/premium-notifications.php:1671
 msgid "Post Excerpt"
 msgstr ""
 
-#: widgets/premium-blog.php:1060 widgets/premium-notifications.php:1672
+#: widgets/premium-blog.php:983 widgets/premium-notifications.php:1672
 msgid "Post Full Content"
 msgstr ""
 
-#: widgets/premium-blog.php:1086 widgets/premium-notifications.php:1698
+#: widgets/premium-blog.php:1009 widgets/premium-notifications.php:1698
 #: widgets/premium-search-form.php:1216
 msgid "Apply On Posts With Excerpt Set"
 msgstr ""
 
-#: widgets/premium-blog.php:1087 widgets/premium-notifications.php:1699
+#: widgets/premium-blog.php:1010 widgets/premium-notifications.php:1699
 #: widgets/premium-search-form.php:1217
 msgid ""
 "Enable this option if you want the excerpt length to be also applied on "
 "posts with the Excerpt field set."
 msgstr ""
 
-#: widgets/premium-blog.php:1099 widgets/premium-notifications.php:1711
+#: widgets/premium-blog.php:1022 widgets/premium-notifications.php:1711
 #: widgets/premium-search-form.php:1228
 msgid "Excerpt Type"
 msgstr ""
 
-#: widgets/premium-blog.php:1116 widgets/premium-carousel.php:1508
+#: widgets/premium-blog.php:1039 widgets/premium-carousel.php:1508
 #: widgets/premium-contactform.php:1413 widgets/premium-dual-header.php:574
 #: widgets/premium-nav-menu.php:2106 widgets/premium-notifications.php:1728
 #: widgets/premium-title.php:1099
 msgid "Full Width"
 msgstr ""
 
-#: widgets/premium-blog.php:1129 widgets/premium-notifications.php:1741
+#: widgets/premium-blog.php:1052 widgets/premium-notifications.php:1741
 #: widgets/premium-pinterest-feed.php:739 widgets/premium-search-form.php:1245
 #: widgets/premium-tiktok-feed.php:589
 msgid "Read More Text"
 msgstr ""
 
-#: widgets/premium-blog.php:1131 widgets/premium-notifications.php:1743
+#: widgets/premium-blog.php:1054 widgets/premium-notifications.php:1743
 #: widgets/premium-pinterest-feed.php:741 widgets/premium-search-form.php:1247
 #: widgets/premium-tiktok-feed.php:591
 msgid "Read More »"
 msgstr ""
 
-#: widgets/premium-blog.php:1142 widgets/premium-notifications.php:1754
+#: widgets/premium-blog.php:1065 widgets/premium-notifications.php:1754
 #: widgets/premium-post-ticker.php:1937
 msgid "Author Meta"
 msgstr ""
 
-#: widgets/premium-blog.php:1151 widgets/premium-notifications.php:1763
+#: widgets/premium-blog.php:1074 widgets/premium-notifications.php:1763
 #: widgets/premium-post-ticker.php:1961
 msgid "Date Meta"
 msgstr ""
 
-#: widgets/premium-blog.php:1160 widgets/premium-notifications.php:1772
+#: widgets/premium-blog.php:1083 widgets/premium-notifications.php:1772
 msgid "Categories Meta"
 msgstr ""
 
-#: widgets/premium-blog.php:1162 widgets/premium-notifications.php:1774
+#: widgets/premium-blog.php:1085 widgets/premium-notifications.php:1774
 msgid "Display or hide categories meta"
 msgstr ""
 
-#: widgets/premium-blog.php:1170 widgets/premium-notifications.php:1782
+#: widgets/premium-blog.php:1093 widgets/premium-notifications.php:1782
 msgid "Comments Meta"
 msgstr ""
 
-#: widgets/premium-blog.php:1171 widgets/premium-notifications.php:1783
+#: widgets/premium-blog.php:1094 widgets/premium-notifications.php:1783
 msgid "Display or hide comments meta"
 msgstr ""
 
-#: widgets/premium-blog.php:1180 widgets/premium-notifications.php:1792
+#: widgets/premium-blog.php:1103 widgets/premium-notifications.php:1792
 msgid "Tags Meta"
 msgstr ""
 
-#: widgets/premium-blog.php:1182 widgets/premium-notifications.php:1794
+#: widgets/premium-blog.php:1105 widgets/premium-notifications.php:1794
 msgid "Display or hide post tags"
 msgstr ""
 
-#: widgets/premium-blog.php:1189
+#: widgets/premium-blog.php:1112
 msgid "Meta Position"
 msgstr ""
 
-#: widgets/premium-blog.php:1193
+#: widgets/premium-blog.php:1116
 msgid "Below Title"
 msgstr ""
 
-#: widgets/premium-blog.php:1194
+#: widgets/premium-blog.php:1117
 msgid "Above Title"
 msgstr ""
 
-#: widgets/premium-blog.php:1207 widgets/premium-carousel.php:1328
+#: widgets/premium-blog.php:1130 widgets/premium-carousel.php:1328
 #: widgets/premium-image-scroll.php:627 widgets/premium-media-wheel.php:1075
 msgid "Advanced Settings"
 msgstr ""
 
-#: widgets/premium-blog.php:1214
+#: widgets/premium-blog.php:1137
 msgid "Load More Posts On Scroll"
 msgstr ""
 
-#: widgets/premium-blog.php:1228 widgets/premium-grid.php:489
+#: widgets/premium-blog.php:1151 widgets/premium-grid.php:489
 #: widgets/premium-grid.php:1908
 msgid "Filter Tabs"
 msgstr ""
 
-#: widgets/premium-blog.php:1240 widgets/premium-notifications.php:1562
+#: widgets/premium-blog.php:1163 widgets/premium-notifications.php:1562
 msgid "Change Post Html Tag To Article"
 msgstr ""
 
-#: widgets/premium-blog.php:1248
+#: widgets/premium-blog.php:1171
 msgid "Get Tabs From"
 msgstr ""
 
-#: widgets/premium-blog.php:1262
+#: widgets/premium-blog.php:1185
 msgid ""
 "Please make sure to select the categories/tags you need to show from Query "
 "tab."
 msgstr ""
 
-#: widgets/premium-blog.php:1276
+#: widgets/premium-blog.php:1199
 msgid "First Tab Label"
 msgstr ""
 
-#: widgets/premium-blog.php:1322 widgets/premium-grid.php:639
+#: widgets/premium-blog.php:1245 widgets/premium-grid.php:639
 msgid "URL Flag"
 msgstr ""
 
-#: widgets/premium-blog.php:1324
+#: widgets/premium-blog.php:1247
 msgid ""
 "This is used to activate specific filter tab using links on other pages. "
 "For example: your-domain.com/?cat=2"
 msgstr ""
 
-#: widgets/premium-blog.php:1344
+#: widgets/premium-blog.php:1267
 msgid "Enable links to be opened in a new tab"
 msgstr ""
 
-#: widgets/premium-blog.php:1366 widgets/premium-mobile-menu.php:1222
+#: widgets/premium-blog.php:1289 widgets/premium-mobile-menu.php:1222
 #: widgets/premium-pinterest-feed.php:1060 widgets/premium-search-form.php:1430
 #: widgets/premium-tiktok-feed.php:1030
 msgid "Enable Carousel"
 msgstr ""
 
-#: widgets/premium-blog.php:1433 widgets/premium-carousel.php:1292
+#: widgets/premium-blog.php:1356 widgets/premium-carousel.php:1292
 #: widgets/premium-carousel.php:2760 widgets/premium-person.php:1217
 #: widgets/premium-pinterest-feed.php:1094 widgets/premium-testimonials.php:527
 #: widgets/premium-tiktok-feed.php:1064
@@ -15025,122 +15326,122 @@ msgid ""
 "in milliseconds (ms)"
 msgstr ""
 
-#: widgets/premium-blog.php:1447 widgets/premium-carousel.php:1263
+#: widgets/premium-blog.php:1370 widgets/premium-carousel.php:1263
 #: widgets/premium-carousel.php:2734 widgets/premium-pinterest-feed.php:1118
 #: widgets/premium-search-form.php:1474 widgets/premium-tiktok-feed.php:1093
 msgid "Transition Speed (ms)"
 msgstr ""
 
-#: widgets/premium-blog.php:1448 widgets/premium-pinterest-feed.php:1119
+#: widgets/premium-blog.php:1371 widgets/premium-pinterest-feed.php:1119
 #: widgets/premium-search-form.php:1475 widgets/premium-tiktok-feed.php:1094
 msgid "Set the speed of the carousel animation in milliseconds (ms)"
 msgstr ""
 
-#: widgets/premium-blog.php:1465 widgets/premium-carousel.php:1391
+#: widgets/premium-blog.php:1388 widgets/premium-carousel.php:1391
 #: widgets/premium-carousel.php:2772 widgets/premium-pinterest-feed.php:1136
 #: widgets/premium-search-form.php:1491 widgets/premium-tiktok-feed.php:1111
 msgid "Center Mode"
 msgstr ""
 
-#: widgets/premium-blog.php:1478 widgets/premium-carousel.php:1404
+#: widgets/premium-blog.php:1401 widgets/premium-carousel.php:1404
 #: widgets/premium-carousel.php:2781 widgets/premium-pinterest-feed.php:1147
 #: widgets/premium-search-form.php:1502 widgets/premium-tiktok-feed.php:1122
 msgid "Slides' Spacing"
 msgstr ""
 
-#: widgets/premium-blog.php:1479 widgets/premium-carousel.php:1405
+#: widgets/premium-blog.php:1402 widgets/premium-carousel.php:1405
 #: widgets/premium-carousel.php:2782 widgets/premium-pinterest-feed.php:1148
 #: widgets/premium-search-form.php:1503 widgets/premium-tiktok-feed.php:1123
 msgid "Set a spacing value in pixels (px)"
 msgstr ""
 
-#: widgets/premium-blog.php:1493 widgets/premium-pinterest-feed.php:1160
+#: widgets/premium-blog.php:1416 widgets/premium-pinterest-feed.php:1160
 #: widgets/premium-search-form.php:1516 widgets/premium-tiktok-feed.php:1135
 #: widgets/premium-vscroll.php:397 widgets/premium-vscroll.php:657
 msgid "Navigation Dots"
 msgstr ""
 
-#: widgets/premium-blog.php:1657
+#: widgets/premium-blog.php:1580
 msgid "Pagination is the process of dividing the posts into discrete pages"
 msgstr ""
 
-#: widgets/premium-blog.php:1664 widgets/premium-search-form.php:1337
+#: widgets/premium-blog.php:1587 widgets/premium-search-form.php:1337
 msgid "Page Limit"
 msgstr ""
 
-#: widgets/premium-blog.php:1676 widgets/premium-search-form.php:1349
+#: widgets/premium-blog.php:1599 widgets/premium-search-form.php:1349
 msgid "Enable Pagination Next/Prev Strings"
 msgstr ""
 
-#: widgets/premium-blog.php:1857
+#: widgets/premium-blog.php:1780
 msgid "Filter"
 msgstr ""
 
-#: widgets/premium-blog.php:2044 widgets/premium-notifications.php:2970
+#: widgets/premium-blog.php:1967 widgets/premium-notifications.php:2970
 msgid "Plus Sign Color"
 msgstr ""
 
-#: widgets/premium-blog.php:2177 widgets/premium-notifications.php:3103
+#: widgets/premium-blog.php:2100 widgets/premium-notifications.php:3103
 msgid "Horizontal Postion"
 msgstr ""
 
-#: widgets/premium-blog.php:2199 widgets/premium-notifications.php:3125
+#: widgets/premium-blog.php:2122 widgets/premium-notifications.php:3125
 msgid "Vertical Postion"
 msgstr ""
 
-#: widgets/premium-blog.php:2223 widgets/premium-testimonials.php:936
+#: widgets/premium-blog.php:2146 widgets/premium-testimonials.php:936
 msgid "Author Image"
 msgstr ""
 
-#: widgets/premium-blog.php:2235
+#: widgets/premium-blog.php:2158
 msgid "Author Image Size"
 msgstr ""
 
-#: widgets/premium-blog.php:2246
+#: widgets/premium-blog.php:2169
 msgid "Author Image Position"
 msgstr ""
 
-#: widgets/premium-blog.php:2346 widgets/premium-blog.php:2435
+#: widgets/premium-blog.php:2269 widgets/premium-blog.php:2358
 #: widgets/premium-grid.php:482 widgets/premium-grid.php:557
 msgid "Categories"
 msgstr ""
 
-#: widgets/premium-blog.php:2480 widgets/premium-notifications.php:3217
+#: widgets/premium-blog.php:2403 widgets/premium-notifications.php:3217
 #: widgets/premium-videobox.php:735
 msgid "Metadata"
 msgstr ""
 
-#: widgets/premium-blog.php:2499 widgets/premium-notifications.php:3239
+#: widgets/premium-blog.php:2422 widgets/premium-notifications.php:3239
 msgid "Metadata Color"
 msgstr ""
 
-#: widgets/premium-blog.php:2510 widgets/premium-notifications.php:3250
+#: widgets/premium-blog.php:2433 widgets/premium-notifications.php:3250
 msgid "Links Hover Color"
 msgstr ""
 
-#: widgets/premium-blog.php:2535 widgets/premium-notifications.php:3275
+#: widgets/premium-blog.php:2458 widgets/premium-notifications.php:3275
 #: widgets/premium-search-form.php:2389
 msgid "Content Box"
 msgstr ""
 
-#: widgets/premium-blog.php:2571 widgets/premium-notifications.php:3314
+#: widgets/premium-blog.php:2494 widgets/premium-notifications.php:3314
 msgid "Text Margin"
 msgstr ""
 
-#: widgets/premium-blog.php:2800 widgets/premium-notifications.php:3544
+#: widgets/premium-blog.php:2723 widgets/premium-notifications.php:3544
 msgid "Tags"
 msgstr ""
 
-#: widgets/premium-blog.php:2849 widgets/premium-notifications.php:3594
+#: widgets/premium-blog.php:2772 widgets/premium-notifications.php:3594
 msgid "Box"
 msgstr ""
 
-#: widgets/premium-blog.php:3304 widgets/premium-pinterest-feed.php:2439
+#: widgets/premium-blog.php:3227 widgets/premium-pinterest-feed.php:2439
 #: widgets/premium-search-form.php:2975 widgets/premium-tiktok-feed.php:2031
 msgid "Carousel Dots"
 msgstr ""
 
-#: widgets/premium-blog.php:3347 widgets/premium-pinterest-feed.php:2495
+#: widgets/premium-blog.php:3270 widgets/premium-pinterest-feed.php:2495
 #: widgets/premium-search-form.php:3017 widgets/premium-testimonials.php:1387
 #: widgets/premium-tiktok-feed.php:2073 widgets/premium-weather.php:2800
 msgid "Carousel Arrows"
@@ -20213,10 +20514,6 @@ msgstr ""
 
 #: widgets/premium-tcloud.php:542
 msgid "Development"
-msgstr ""
-
-#: widgets/premium-tcloud.php:582
-msgid "Taxonomy"
 msgstr ""
 
 #: widgets/premium-tcloud.php:592

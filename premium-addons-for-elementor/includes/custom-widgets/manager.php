@@ -7,6 +7,8 @@
 
 namespace PremiumAddons\Includes\CustomWidgets;
 
+use PremiumAddons\Includes\Abilities\Helpers;
+
 if ( ! defined( 'ABSPATH' ) ) {
 	exit();
 }
@@ -25,6 +27,15 @@ class Manager {
 	const META_PREVIEWED_REVISION = '_pa_custom_widget_previewed_revision';
 	const META_FATAL_REVISION     = '_pa_custom_widget_fatal_revision';
 	const MAX_ASSET_LENGTH        = 100000;
+
+	/**
+	 * Generated methods the loader renames so Generated_Widget_Base can wrap them.
+	 */
+	const WRAPPED_METHODS = array(
+		'render'    => 'render_custom_widget',
+		'get_title' => 'get_custom_widget_title',
+		'get_icon'  => 'get_custom_widget_icon',
+	);
 
 	/**
 	 * Lowercase function, method, constant, and class names the validator rejects. Names only, never called.
@@ -136,6 +147,49 @@ class Manager {
 	 * Name families the validator rejects: process, socket, HTTP, reflection, WordPress write APIs, and by-name callback sorts.
 	 */
 	const BLOCKED_NAME_PATTERN = '/^(?:proc_|pcntl_|posix_|curl_|socket_|stream_socket_|ftp_|wp_remote_|wp_safe_remote_|reflection|wp_set_|wp_(?:insert|update|delete|trash)_|array_(?:udiff|uintersect|diff_u|intersect_u))|^(?:add|update|delete)_(?:\w+_)?(?:meta|metadata|option)$/';
+
+	/**
+	 * Lowercase names that read site content directly, mapped to the base-class helper to use instead.
+	 */
+	const DATA_ACCESS_NAMES = array(
+		'wp_query'                        => '$this->get_dynamic_posts()',
+		'query_posts'                     => '$this->get_dynamic_posts()',
+		'get_posts'                       => '$this->get_dynamic_posts()',
+		'get_pages'                       => '$this->get_dynamic_posts()',
+		'wp_get_recent_posts'             => '$this->get_dynamic_posts()',
+		'wp_term_query'                   => '$this->get_dynamic_terms()',
+		'get_terms'                       => '$this->get_dynamic_terms()',
+		'get_categories'                  => '$this->get_dynamic_terms()',
+		'get_tags'                        => '$this->get_dynamic_terms()',
+		'wc_product_query'                => '$this->get_dynamic_products()',
+		'wc_get_products'                 => '$this->get_dynamic_products()',
+		'get_field'                       => '$this->get_acf_value()',
+		'get_field_object'                => '$this->get_acf_value()',
+		'the_field'                       => '$this->get_acf_value()',
+		'have_rows'                       => '$this->get_acf_value()',
+		'get_sub_field'                   => '$this->get_acf_value()',
+		'acf_get_fields'                  => '$this->get_acf_value()',
+		'get_post'                        => '$this->get_dynamic_posts()',
+		'get_post_meta'                   => '$this->get_acf_value()',
+		'wc_get_product'                  => '$this->get_dynamic_products()',
+		'do_shortcode'                    => '$this->print_elementor_template()',
+		'get_builder_content'             => '$this->print_elementor_template()',
+		'get_builder_content_for_display' => '$this->print_elementor_template()',
+	);
+
+	/**
+	 * Lowercase base-class helpers that show site content, which need the dynamic widgets gate.
+	 */
+	const DYNAMIC_HELPERS = array(
+		'add_dynamic_query_section',
+		'get_dynamic_posts',
+		'get_dynamic_terms',
+		'get_dynamic_products',
+		'add_acf_field_control',
+		'get_acf_value',
+		'add_template_control',
+		'print_elementor_template',
+	);
 
 	/**
 	 * Functions that take a callback, mapped to the callback's one-based argument position.
@@ -262,19 +316,13 @@ class Manager {
 
 		$slug       = sanitize_title( $data['slug'] );
 		$title      = sanitize_text_field( $data['title'] );
-		$php_source = self::validate_php( $data['php'], $slug );
+		$php_source = self::validate_source( $data, $slug );
 
 		if ( is_wp_error( $php_source ) ) {
 			return $php_source;
 		}
 
-		$assets_error = self::validate_assets( $data['css'], $data['js'] );
-
-		if ( is_wp_error( $assets_error ) ) {
-			return $assets_error;
-		}
-
-		if ( self::slug_exists( $slug ) ) {
+		if ( self::get_id_by_slug( $slug ) ) {
 			return new \WP_Error(
 				'premium_addons_invalid_slug',
 				__( 'A custom widget already uses this slug. Choose a different slug.', 'premium-addons-for-elementor' ),
@@ -323,6 +371,31 @@ class Manager {
 		}
 
 		return $post_id;
+	}
+
+	/**
+	 * Run the create and update checks on a widget source without saving anything.
+	 *
+	 * @param array  $data PHP, CSS, and JavaScript source.
+	 * @param string $slug Widget slug the PHP must declare.
+	 * @return string|\WP_Error Validated PHP source.
+	 */
+	public static function validate_source( $data, $slug ) {
+		$php_source = self::validate_php( $data['php'], $slug );
+
+		if ( is_wp_error( $php_source ) ) {
+			return $php_source;
+		}
+
+		$dynamic_block = self::get_dynamic_widget_block( $php_source );
+
+		if ( $dynamic_block ) {
+			return $dynamic_block;
+		}
+
+		$assets_error = self::validate_assets( $data['css'], $data['js'] );
+
+		return is_wp_error( $assets_error ) ? $assets_error : $php_source;
 	}
 
 	/**
@@ -394,16 +467,10 @@ class Manager {
 		}
 
 		$slug       = get_post_meta( $post->ID, self::META_SLUG, true );
-		$php_source = self::validate_php( $data['php'], $slug );
+		$php_source = self::validate_source( $data, $slug );
 
 		if ( is_wp_error( $php_source ) ) {
 			return $php_source;
-		}
-
-		$assets_error = self::validate_assets( $data['css'], $data['js'] );
-
-		if ( is_wp_error( $assets_error ) ) {
-			return $assets_error;
 		}
 
 		$revision   = absint( get_post_meta( $post->ID, self::META_TEST_REVISION, true ) ) + 1;
@@ -451,6 +518,59 @@ class Manager {
 		}
 
 		return $post;
+	}
+
+	/**
+	 * Rename a custom widget. Only the record title changes: no revision, slug, file, or preview state.
+	 *
+	 * Skips the authoring and dynamic-widget gates so a label still changes after Pro is removed.
+	 *
+	 * @param int    $post_id Widget record ID.
+	 * @param string $title   New title.
+	 * @return array|\WP_Error New and previous title.
+	 */
+	public static function rename_widget( $post_id, $title ) {
+		$post = self::get_widget_post( $post_id );
+
+		if ( is_wp_error( $post ) ) {
+			return $post;
+		}
+
+		$title = sanitize_text_field( $title );
+
+		if ( '' === $title ) {
+			return new \WP_Error( 'premium_addons_missing_title', __( 'A widget title is required.', 'premium-addons-for-elementor' ), array( 'status' => 400 ) );
+		}
+
+		if ( 80 < strlen( $title ) ) {
+			return new \WP_Error( 'premium_addons_invalid_title', __( 'The widget title must be 80 characters or fewer.', 'premium-addons-for-elementor' ), array( 'status' => 400 ) );
+		}
+
+		$previous_title = get_the_title( $post );
+
+		if ( $title === $post->post_title ) {
+			return array(
+				'title'          => $previous_title,
+				'previous_title' => $previous_title,
+			);
+		}
+
+		$updated = wp_update_post(
+			array(
+				'ID'         => $post->ID,
+				'post_title' => $title,
+			),
+			true
+		);
+
+		if ( is_wp_error( $updated ) ) {
+			return new \WP_Error( 'premium_addons_custom_widget_data_unavailable', __( 'The widget could not be renamed. Try again.', 'premium-addons-for-elementor' ), array( 'status' => 500 ) );
+		}
+
+		return array(
+			'title'          => get_the_title( $post->ID ),
+			'previous_title' => $previous_title,
+		);
 	}
 
 	/**
@@ -638,7 +758,7 @@ class Manager {
 	 */
 	private static function compile_php( $source, $class_name ) {
 		$source = self::rewrite_class_name( $source, $class_name );
-		$source = self::rewrite_render_method( $source );
+		$source = self::rewrite_wrapped_methods( $source );
 
 		return preg_replace_callback(
 			'/\bextends\s+\\\\?Elementor\\\\Widget_Base\b/i',
@@ -650,12 +770,12 @@ class Manager {
 	}
 
 	/**
-	 * Rename the generated render method so the base class can catch its failures.
+	 * Rename the generated render(), get_title() and get_icon() so the base class can wrap them.
 	 *
 	 * @param string $source PHP source.
 	 * @return string
 	 */
-	private static function rewrite_render_method( $source ) {
+	private static function rewrite_wrapped_methods( $source ) {
 		$tokens = token_get_all( "<?php\n" . $source );
 		$output = '';
 
@@ -685,8 +805,10 @@ class Manager {
 
 			$index = $next - 1;
 
-			if ( isset( $tokens[ $next ] ) && is_array( $tokens[ $next ] ) && T_STRING === $tokens[ $next ][0] && 'render' === strtolower( $tokens[ $next ][1] ) ) {
-				$output .= 'render_custom_widget';
+			$method = isset( $tokens[ $next ] ) && is_array( $tokens[ $next ] ) && T_STRING === $tokens[ $next ][0] ? strtolower( $tokens[ $next ][1] ) : '';
+
+			if ( isset( self::WRAPPED_METHODS[ $method ] ) ) {
+				$output .= self::WRAPPED_METHODS[ $method ];
 				$index   = $next;
 			}
 		}
@@ -727,7 +849,7 @@ class Manager {
 		$has_controls                  = false;
 		$has_render                    = false;
 		$has_custom_asset_dependencies = false;
-		$has_internal_render_name      = false;
+		$internal_method_name          = '';
 
 		if ( ! preg_match( '/^\s*class\s+[A-Za-z_][A-Za-z0-9_]*\s+extends\s+\\\\?Elementor\\\\Widget_Base\b/i', $source ) || ! self::ends_after_first_class( $tokens ) ) {
 			return new \WP_Error( 'premium_addons_invalid_php', __( 'Provide only one class declaration extending \\Elementor\\Widget_Base. Do not include top-level PHP statements, use statements, or a namespace.', 'premium-addons-for-elementor' ), array( 'status' => 400 ) );
@@ -738,6 +860,12 @@ class Manager {
 
 			if ( is_array( $token ) && T_CLASS === $token[0] && self::is_named_class_declaration( $tokens, $index ) ) {
 				++$class_count;
+			}
+
+			$data_access = self::get_data_access_error( $tokens, $index );
+
+			if ( $data_access ) {
+				return $data_access;
 			}
 
 			$blocked = self::get_blocked_construct( $tokens, $index );
@@ -770,8 +898,8 @@ class Manager {
 				if ( in_array( $lower, array( 'get_style_depends', 'get_script_depends' ), true ) ) {
 					$has_custom_asset_dependencies = true;
 				}
-				if ( 'render_custom_widget' === $lower ) {
-					$has_internal_render_name = true;
+				if ( in_array( $lower, self::WRAPPED_METHODS, true ) ) {
+					$internal_method_name = $lower;
 				}
 			}
 		}
@@ -788,8 +916,13 @@ class Manager {
 			return new \WP_Error( 'premium_addons_invalid_php', __( 'Do not define get_style_depends() or get_script_depends(); the plugin attaches the revision assets only when the widget is used.', 'premium-addons-for-elementor' ), array( 'status' => 400 ) );
 		}
 
-		if ( $has_internal_render_name ) {
-			return new \WP_Error( 'premium_addons_invalid_php', __( 'The method name render_custom_widget is reserved by the custom widget loader. Define render() instead.', 'premium-addons-for-elementor' ), array( 'status' => 400 ) );
+		if ( '' !== $internal_method_name ) {
+			return new \WP_Error(
+				'premium_addons_invalid_php',
+				/* translators: 1: reserved method name, 2: the method to define instead. */
+				sprintf( __( 'The method name %1$s is reserved by the custom widget loader. Define %2$s() instead.', 'premium-addons-for-elementor' ), $internal_method_name, array_search( $internal_method_name, self::WRAPPED_METHODS, true ) ),
+				array( 'status' => 400 )
+			);
 		}
 
 		if ( ! self::get_name_returns( $tokens, 'pa-custom-' . $slug ) ) {
@@ -876,6 +1009,83 @@ class Manager {
 		}
 
 		return '';
+	}
+
+	/**
+	 * Reject a direct site-content read at a token, naming the helper to use instead.
+	 *
+	 * @param array $tokens PHP tokens.
+	 * @param int   $index  Current token index.
+	 * @return \WP_Error|null
+	 */
+	private static function get_data_access_error( $tokens, $index ) {
+		if ( ! in_array( self::get_token_type( $tokens, $index ), self::get_name_token_types(), true ) ) {
+			return null;
+		}
+
+		$name = strtolower( ltrim( $tokens[ $index ][1], '\\' ) );
+
+		if ( ! isset( self::DATA_ACCESS_NAMES[ $name ] ) || self::is_own_method_name( $tokens, $index ) ) {
+			return null;
+		}
+
+		return new \WP_Error(
+			'premium_addons_invalid_php',
+			/* translators: 1: the blocked PHP name, 2: line number in the submitted source, 3: the helper method to call instead. */
+			sprintf( __( 'The widget uses %1$s on line %2$d. Custom widgets cannot read site content directly; call %3$s instead.', 'premium-addons-for-elementor' ), $tokens[ $index ][1], self::get_token_line( $tokens, $index ), self::DATA_ACCESS_NAMES[ $name ] ),
+			array( 'status' => 400 )
+		);
+	}
+
+	/**
+	 * Whether a name declares a method or calls one on the widget itself, such as the required get_categories().
+	 *
+	 * @param array $tokens PHP tokens.
+	 * @param int   $index  Name token index.
+	 * @return bool
+	 */
+	private static function is_own_method_name( $tokens, $index ) {
+		$previous = self::get_previous_significant( $tokens, $index );
+		$type     = self::get_token_type( $tokens, $previous );
+
+		if ( T_FUNCTION === $type ) {
+			return true;
+		}
+
+		if ( ! in_array( $type, array( T_OBJECT_OPERATOR, T_DOUBLE_COLON ), true ) ) {
+			return false;
+		}
+
+		$owner = strtolower( self::get_token_text( $tokens, self::get_previous_significant( $tokens, $previous ) ) );
+
+		return in_array( $owner, array( '$this', 'self', 'parent', 'static' ), true );
+	}
+
+	/**
+	 * Return the dynamic widgets gate error when validated PHP calls a dynamic helper.
+	 *
+	 * @param string $source Validated PHP source.
+	 * @return \WP_Error|null
+	 */
+	private static function get_dynamic_widget_block( $source ) {
+		return self::uses_dynamic_helpers( $source ) ? Helpers::guard_dynamic_widgets() : null;
+	}
+
+	/**
+	 * Whether widget PHP calls a base-class helper that shows site content.
+	 *
+	 * @param string $source Stored or validated PHP source.
+	 * @return bool
+	 */
+	private static function uses_dynamic_helpers( $source ) {
+		foreach ( token_get_all( "<?php\n" . $source ) as $token ) {
+			// A quoted name covers [ $this, 'get_dynamic_posts' ] callbacks.
+			if ( is_array( $token ) && in_array( strtolower( trim( $token[1], '\'"' ) ), self::DYNAMIC_HELPERS, true ) ) {
+				return true;
+			}
+		}
+
+		return false;
 	}
 
 	/**
@@ -1191,6 +1401,23 @@ class Manager {
 	}
 
 	/**
+	 * Find the previous significant token index.
+	 *
+	 * @param array $tokens PHP tokens.
+	 * @param int   $index  Current token index.
+	 * @return int|null
+	 */
+	private static function get_previous_significant( $tokens, $index ) {
+		for ( $previous = $index - 1; $previous >= 0; $previous-- ) {
+			if ( ! self::is_insignificant( self::get_token_type( $tokens, $previous ) ) ) {
+				return $previous;
+			}
+		}
+
+		return null;
+	}
+
+	/**
 	 * Get a token's type: its token ID, or the character itself for single-character tokens.
 	 *
 	 * @param array    $tokens PHP tokens.
@@ -1424,6 +1651,7 @@ class Manager {
 				$preview_error      = get_post_meta( $post->ID, self::META_PREVIEW_ERROR, true );
 				$test_revision      = absint( get_post_meta( $post->ID, self::META_TEST_REVISION, true ) );
 				$published_revision = absint( get_post_meta( $post->ID, self::META_PUBLISHED_REVISION, true ) );
+				$test_source        = self::get_revision( $post->ID, $test_revision );
 				$item               = array(
 					'id'                 => (int) $post->ID,
 					'title'              => get_the_title( $post ),
@@ -1434,6 +1662,7 @@ class Manager {
 					'published_revision' => $published_revision,
 					'enabled'            => self::is_enabled( $post->ID ),
 					'in_use'             => self::is_widget_in_use( 'pa-custom-' . get_post_meta( $post->ID, self::META_SLUG, true ) ),
+					'dynamic'            => $test_source && self::uses_dynamic_helpers( $test_source['php'] ),
 					'date'               => get_post_time( DATE_ATOM, false, $post ),
 				);
 
@@ -1482,6 +1711,7 @@ class Manager {
 			'php'                => $data['php'],
 			'css'                => $data['css'],
 			'js'                 => $data['js'],
+			'dynamic'            => self::uses_dynamic_helpers( $data['php'] ),
 		);
 	}
 
@@ -1828,12 +2058,12 @@ class Manager {
 	}
 
 	/**
-	 * Check whether a widget slug is already reserved.
+	 * Get the ID of the widget record that reserves a slug.
 	 *
 	 * @param string $slug Widget slug.
-	 * @return bool
+	 * @return int Record ID, or 0 when the slug is free.
 	 */
-	private static function slug_exists( $slug ) {
+	public static function get_id_by_slug( $slug ) {
 		$matches = get_posts(
 			array(
 				'post_type'      => self::POST_TYPE,
@@ -1846,7 +2076,7 @@ class Manager {
 			)
 		);
 
-		return ! empty( $matches );
+		return $matches ? (int) $matches[0] : 0;
 	}
 
 	/**

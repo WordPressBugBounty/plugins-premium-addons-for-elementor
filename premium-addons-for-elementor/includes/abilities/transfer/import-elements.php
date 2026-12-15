@@ -154,6 +154,7 @@ class Import_Elements implements Ability_Handler {
 					'readonly'    => false,
 					'destructive' => false,
 					'idempotent'  => false,
+					'open_world'  => true,
 				),
 			),
 		);

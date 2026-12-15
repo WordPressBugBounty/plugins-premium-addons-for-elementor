@@ -5,7 +5,7 @@ Donate Link: https://premiumaddons.com/?utm_source=wp-repo&utm_medium=link&utm_c
 Requires at least: 6.6
 Tested Up To: 7.2
 Requires PHP: 7.4
-Stable Tag: 4.11.126
+Stable Tag: 4.11.127
 License: GPL v3.0
 License URI: https://opensource.org/licenses/GPL-3.0
 
@@ -343,6 +343,19 @@ Third-party libraries are included in their original form. Their source code is 
 14. Premium Progress Bar Widget
 
 == Changelog ==
+
+= 4.11.127 - 14/12/2026 =
+
+- New: Copy AI-built custom widgets between sites through Premium Addons MCP with the new export and import custom widget abilities.
+- Tweak: Updated the bundled MCP Adapter to 0.7.3.
+- Tweak: Added support for AI clients using the latest MCP protocol.
+- Tweak: AI-built custom widgets can now display dynamic site data (posts, terms, products and ACF fields).
+- Tweak: Added an AI ability to rename custom widgets.
+- Tweak: AI-built custom widgets now show the PA badge in the Elementor widgets panel.
+- Fixed: WP-CLI 3.0 warning about a conflicting --user argument.
+- Fixed: MCP Config tab showing "Not connected" for clients using the latest MCP protocol.
+- Fixed: Conflicts when another plugin also loads the MCP Adapter.
+- Fixed: Improved code security enforcement.
 
 = 4.11.126 - 10/12/2026 =
 

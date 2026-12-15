@@ -126,7 +126,7 @@ class Get_Global_Settings implements Ability_Handler {
 
 		if ( ! $kit || ! $kit->get_main_id() ) {
 			return new \WP_Error(
-				'premium_addons_no_active_kit',
+				'premium_addons_not_initialized_active_kit',
 				__( 'There is no active Elementor kit.', 'premium-addons-for-elementor' )
 			);
 		}

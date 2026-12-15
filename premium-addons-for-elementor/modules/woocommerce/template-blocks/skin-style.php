@@ -230,6 +230,61 @@ abstract class Skin_Style {
 	}
 
 	/**
+	 * Return the orderby value if it is a known ordering key, otherwise the fallback.
+	 *
+	 * Visitor-controlled values (query string, AJAX) must never reach the query or the markup as is.
+	 *
+	 * @access public
+	 *
+	 * @param mixed  $orderby  orderby value to check.
+	 * @param string $fallback value used when $orderby is not allowed.
+	 *
+	 * @return string
+	 */
+	public static function get_valid_orderby( $orderby, $fallback ) {
+
+		$allowed_orderby = array( 'menu_order title', 'title', 'relevance', 'rand', 'date ID', 'modified ID', 'ID', 'price', 'popularity', 'rating', 'date', 'modified', 'menu_order', 'name' );
+
+		return is_string( $orderby ) && in_array( $orderby, $allowed_orderby, true ) ? $orderby : $fallback;
+	}
+
+	/**
+	 * Keeps only product category slugs that exist.
+	 *
+	 * The product_cat query var comes from the public query string untouched,
+	 * so each slug is sanitized and checked against existing terms.
+	 *
+	 * @since 4.11.128
+	 * @access public
+	 *
+	 * @param mixed $product_cat product_cat query var value.
+	 *
+	 * @return string Valid slugs joined with the original separator, or empty string.
+	 */
+	public static function get_valid_product_cats( $product_cat ) {
+
+		if ( ! is_string( $product_cat ) || '' === $product_cat ) {
+			return '';
+		}
+
+		// WP_Query reads "a+b" as AND and "a,b" as OR.
+		$separator = false !== strpos( $product_cat, '+' ) ? '+' : ',';
+
+		$slugs = array();
+
+		foreach ( preg_split( '/[,+]/', $product_cat ) as $slug ) {
+
+			$slug = sanitize_title( $slug );
+
+			if ( '' !== $slug && term_exists( $slug, 'product_cat' ) ) {
+				$slugs[] = $slug;
+			}
+		}
+
+		return implode( $separator, array_unique( $slugs ) );
+	}
+
+	/**
 	 * Get query products based on settings.
 	 *
 	 * Written in PHP and used to generate the final HTML.
@@ -268,7 +323,7 @@ abstract class Skin_Style {
 					}
 
 					if ( isset( $_POST['orderBy'] ) && '' !== $_POST['orderBy'] ) {
-						$orderby = sanitize_text_field( wp_unslash( $_POST['orderBy'] ) );
+						$orderby = self::get_valid_orderby( sanitize_text_field( wp_unslash( $_POST['orderBy'] ) ), 'menu_order title' );
 					}
 				}
 
@@ -290,6 +345,27 @@ abstract class Skin_Style {
 				$current_query_args = $GLOBALS['wp_query']->query_vars;
 
 				$current_query_args['posts_per_page'] = $settings['products_numbers'];
+
+				// orderby/order come from the public query string and WooCommerce passes unknown values through, so keep only known ordering keys.
+				$current_orderby = isset( $current_query_args['orderby'] ) ? $current_query_args['orderby'] : '';
+
+				$current_query_args['orderby'] = self::get_valid_orderby( $current_orderby, 'menu_order title' );
+
+				$current_order = isset( $current_query_args['order'] ) && is_string( $current_query_args['order'] ) ? strtoupper( $current_query_args['order'] ) : '';
+
+				$current_query_args['order'] = in_array( $current_order, array( 'ASC', 'DESC' ), true ) ? $current_order : 'ASC';
+
+				// product_cat also comes from the public query string, so keep only existing category slugs.
+				if ( isset( $current_query_args['product_cat'] ) ) {
+
+					$current_product_cat = self::get_valid_product_cats( $current_query_args['product_cat'] );
+
+					if ( '' === $current_product_cat ) {
+						unset( $current_query_args['product_cat'] );
+					} else {
+						$current_query_args['product_cat'] = $current_product_cat;
+					}
+				}
 
 				self::$query_args = $current_query_args;
 
@@ -844,7 +920,7 @@ abstract class Skin_Style {
 
 		$posts_per_page = isset( $query_args['posts_per_page'] ) ? $query_args['posts_per_page'] : $settings['products_numbers'];
 
-		$orderby = isset( $query_args['orderby'] ) ? $query_args['orderby'] : $settings['orderby'];
+		$orderby = isset( $query_args['orderby'] ) ? self::get_valid_orderby( $query_args['orderby'], $settings['orderby'] ) : $settings['orderby'];
 
 		if ( 'main' === $settings['query_type'] ) {
 
@@ -880,7 +956,7 @@ abstract class Skin_Style {
 
 		?>
 			<div class="premium-woo-load-more">
-				<button class="premium-woo-load-more-btn" data-products="<?php echo esc_attr( $more_products ); ?>" data-order="<?php echo esc_attr( $orderby ); ?>" data-tax="<?php echo esc_attr( $category ); ?>">
+				<button class="premium-woo-load-more-btn" data-products="<?php echo esc_attr( $more_products ); ?>" data-order="<?php echo str_replace( array( '[', ']' ), array( '&#91;', '&#93;' ), esc_attr( $orderby ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped with esc_attr(), brackets encoded so do_shortcode can't match. ?>" data-tax="<?php echo str_replace( array( '[', ']' ), array( '&#91;', '&#93;' ), esc_attr( $category ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped with esc_attr(), brackets encoded so do_shortcode can't match. ?>">
 					<span><?php echo wp_kses_post( $settings['load_more_text'] ); ?></span>
 					<span class="premium-woo-products-num">(<?php echo wp_kses_post( $more_products ); ?>)</span>
 				</button>

@@ -101,6 +101,10 @@ class Get_Custom_Widget implements Ability_Handler {
 						'type'        => 'string',
 						'description' => __( 'Widget JavaScript.', 'premium-addons-for-elementor' ),
 					),
+					'dynamic'            => array(
+						'type'        => 'boolean',
+						'description' => __( 'Whether this revision shows site content, so updating it needs Premium Addons Pro.', 'premium-addons-for-elementor' ),
+					),
 				),
 			),
 			'permission_callback' => function () {

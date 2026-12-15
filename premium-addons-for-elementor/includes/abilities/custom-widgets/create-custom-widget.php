@@ -50,7 +50,7 @@ class Create_Custom_Widget implements Ability_Handler {
 						'type'        => 'string',
 						'minLength'   => 1,
 						'maxLength'   => 80,
-						'description' => __( 'The human-readable name shown in the Elementor widget panel. Before proposing a custom widget, check premium-addons/list-available-elements and use an installed widget when one fits. Only when none fits, explain the proposal and get the user\'s explicit approval before calling this ability. After creation, ask an administrator to preview the draft; publishing is a separate step that needs their explicit approval.', 'premium-addons-for-elementor' ),
+						'description' => __( 'The widget name shown on the AI Widget Builder dashboard and in the Elementor widget panel. Before proposing a custom widget, check premium-addons/list-available-elements and use an installed widget when one fits. Only when none fits, explain the proposal and get the user\'s explicit approval before calling this ability. After creation, ask an administrator to preview the draft; publishing is a separate step that needs their explicit approval.', 'premium-addons-for-elementor' ),
 					),
 					'slug'  => array(
 						'type'        => 'string',
@@ -62,7 +62,7 @@ class Create_Custom_Widget implements Ability_Handler {
 						'type'        => 'string',
 						'minLength'   => 1,
 						'maxLength'   => 200000,
-						'description' => __( 'Never create a dynamic-data widget, such as one that queries posts or products, even if Premium Addons Pro is installed. Refuse, and tell the user dynamic-data widgets are coming soon in Premium Addons Pro. This is a workflow boundary, not a sandbox: the PHP can still query WordPress APIs and runs with WordPress privileges. PHP for one Elementor Widget_Base class.', 'premium-addons-for-elementor' ),
+						'description' => __( 'PHP for one Elementor Widget_Base class. To show site content (posts, products, terms, ACF fields, templates), use only the "custom-widgets" design-guide helpers, which need Premium Addons Pro.', 'premium-addons-for-elementor' ),
 					),
 					'css'   => array(
 						'type'        => 'string',

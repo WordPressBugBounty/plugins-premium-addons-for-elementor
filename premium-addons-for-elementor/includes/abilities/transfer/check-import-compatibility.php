@@ -137,6 +137,7 @@ class Check_Import_Compatibility implements Ability_Handler {
 					'readonly'    => true,
 					'destructive' => false,
 					'idempotent'  => true,
+					'open_world'  => true,
 				),
 			),
 		);

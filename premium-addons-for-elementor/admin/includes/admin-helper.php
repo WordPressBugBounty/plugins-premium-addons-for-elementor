@@ -93,6 +93,14 @@ class Admin_Helper {
 	public static $ai_abilities_settings = null;
 
 	/**
+	 * Pro-only AI Abilities switches stored in pa_ai_abilities beside the disabled set.
+	 *
+	 * @since 4.11.127
+	 * @var array
+	 */
+	private static $ai_ability_options = array( 'third_party_widgets', 'dynamic_widgets' );
+
+	/**
 	 * Elements Names
 	 *
 	 * @var elements_names
@@ -1267,11 +1275,11 @@ class Admin_Helper {
 	/**
 	 * Replace the disabled AI abilities set.
 	 *
-	 * @param array     $disabled    Full ability names to disable.
-	 * @param bool|null $third_party Third-party widgets switch; null preserves the stored value.
+	 * @param array $disabled Full ability names to disable.
+	 * @param array $options  Pro switch values keyed by name; a missing key keeps the stored value.
 	 * @return array
 	 */
-	public static function save_ai_abilities_settings( array $disabled, $third_party = null ) {
+	public static function save_ai_abilities_settings( array $disabled, array $options = array() ) {
 		$abilities_list  = Bootstrap::get_instance()->get_abilities_catalog();
 		$abilities_names = wp_list_pluck( $abilities_list, 'full_name' );
 
@@ -1287,20 +1295,16 @@ class Admin_Helper {
 
 		$clean_disabled = array_values( array_unique( $clean_disabled ) );
 
+		$current  = self::get_ai_abilities_settings();
+		$settings = array( 'disabled_abilities' => $clean_disabled );
+
 		// Preserve the current value on an ability-only save (or a Pro-inactive
-		// save where the locked switch is never posted).
-		if ( null === $third_party ) {
-			$current     = self::get_ai_abilities_settings();
-			$third_party = ! empty( $current['third_party_widgets'] );
+		// save where the locked switches are never posted).
+		foreach ( self::$ai_ability_options as $option ) {
+			$settings[ $option ] = (bool) ( $options[ $option ] ?? $current[ $option ] );
 		}
 
-		update_option(
-			'pa_ai_abilities',
-			array(
-				'disabled_abilities'  => $clean_disabled,
-				'third_party_widgets' => (bool) $third_party,
-			)
-		);
+		update_option( 'pa_ai_abilities', $settings );
 
 		wp_cache_delete( 'pa_ai_abilities', 'premium_addons' );
 		self::$ai_abilities_settings = null;
@@ -1344,9 +1348,16 @@ class Admin_Helper {
 			);
 		}
 
-		$third_party = isset( $_POST['third_party'] ) ? ( '1' === sanitize_text_field( wp_unslash( $_POST['third_party'] ) ) ) : null;
+		$posted_options = isset( $_POST['options'] ) && is_array( $_POST['options'] ) ? map_deep( wp_unslash( $_POST['options'] ), 'sanitize_text_field' ) : array();
 
-		$disabled = self::save_ai_abilities_settings( $disabled, $third_party );
+		$options = array();
+		foreach ( self::$ai_ability_options as $option ) {
+			if ( isset( $posted_options[ $option ] ) ) {
+				$options[ $option ] = '1' === $posted_options[ $option ];
+			}
+		}
+
+		$disabled = self::save_ai_abilities_settings( $disabled, $options );
 
 		wp_send_json_success(
 			array(
@@ -1985,14 +1996,12 @@ class Admin_Helper {
 			? array_values( array_filter( $stored_settings['disabled_abilities'], 'is_string' ) )
 			: array();
 
-		// Default-on: a missing key reads as enabled so existing Pro users are unaffected.
-		$third_party_widgets = ! array_key_exists( 'third_party_widgets', $stored_settings )
-			|| ! empty( $stored_settings['third_party_widgets'] );
+		self::$ai_abilities_settings = array( 'disabled_abilities' => $disabled );
 
-		self::$ai_abilities_settings = array(
-			'disabled_abilities'  => $disabled,
-			'third_party_widgets' => $third_party_widgets,
-		);
+		// Default-on: a missing key reads as enabled so existing Pro users are unaffected.
+		foreach ( self::$ai_ability_options as $option ) {
+			self::$ai_abilities_settings[ $option ] = ! array_key_exists( $option, $stored_settings ) || ! empty( $stored_settings[ $option ] );
+		}
 
 		wp_cache_set( 'pa_ai_abilities', self::$ai_abilities_settings, 'premium_addons' );
 

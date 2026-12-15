@@ -168,15 +168,25 @@ class Bootstrap {
 	 */
 	public function boot_mcp_adapter() {
 
-		require_once PREMIUM_ADDONS_PATH . 'includes/abilities/vendor/autoload_packages.php';
+		// Use the adapter another plugin already loaded (Elementor, the MCP Adapter plugin).
+		// Loading our autoloader next to it makes Jetpack flip between copies per request.
+		if ( ! class_exists( \WP\MCP\Core\McpAdapter::class ) ) {
+			require_once PREMIUM_ADDONS_PATH . 'includes/abilities/vendor/autoload_packages.php';
+		}
 
 		if ( ! class_exists( \WP\MCP\Core\McpAdapter::class ) ) {
 			return;
 		}
 
-		\WP\MCP\Core\McpAdapter::instance();
-
 		add_action( 'mcp_adapter_init', array( $this, 'register_server' ), 20 );
+
+		// Booting through Plugin defines WP_MCP_VERSION, so 0.7+ skips its bundled-dependency deprecation.
+		if ( ! defined( 'WP_MCP_VERSION' ) && class_exists( \WP\MCP\Plugin::class ) ) {
+			\WP\MCP\Plugin::instance();
+			return;
+		}
+
+		\WP\MCP\Core\McpAdapter::instance();
 	}
 
 	/**
@@ -222,7 +232,7 @@ class Bootstrap {
 			),
 			'pa-custom-widgets'       => array(
 				'label'       => __( 'Custom Widgets', 'premium-addons-for-elementor' ),
-				'description' => __( 'Abilities that create, update, and publish AI-generated Elementor widgets.', 'premium-addons-for-elementor' ),
+				'description' => __( 'Abilities that create, update, publish, and move AI-generated Elementor widgets between sites.', 'premium-addons-for-elementor' ),
 			),
 		);
 	}
@@ -403,7 +413,10 @@ class Bootstrap {
 			CustomWidgets\List_Custom_Widgets::class,
 			CustomWidgets\Get_Custom_Widget::class,
 			CustomWidgets\Update_Custom_Widget::class,
+			CustomWidgets\Rename_Custom_Widget::class,
 			CustomWidgets\Publish_Custom_Widget::class,
+			CustomWidgets\Export_Custom_Widget::class,
+			CustomWidgets\Import_Custom_Widget::class,
 		);
 	}
 

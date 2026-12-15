@@ -223,7 +223,7 @@ class Add_Container implements Ability_Handler {
 		// inactive on sites installed before Elementor 3.16).
 		if ( ! \Elementor\Plugin::$instance->elements_manager->get_element_types( 'container' ) ) {
 			return new \WP_Error(
-				'premium_addons_container_not_supported',
+				'premium_addons_not_initialized_container',
 				__( 'The Elementor container element is not registered on this site. Activate the Flexbox Container feature in Elementor settings, or use section-based layouts.', 'premium-addons-for-elementor' )
 			);
 		}

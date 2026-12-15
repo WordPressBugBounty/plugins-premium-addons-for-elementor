@@ -53,7 +53,7 @@ class Get_Design_Guide implements Ability_Handler {
 							'type' => 'string',
 							'enum' => array_keys( Design_Guide::PARTS ),
 						),
-						'description' => __( 'Which parts to return, in the order you want them. Omit for the build workflow alone. Ask for several at once — design-guide rules every design decision, premium-templates covers picking and inserting ready-made catalog sections, widget-selection maps an intent to a widget, global-addons covers effects, page-patterns covers section and page composition, troubleshooting covers connection and rendering failures.', 'premium-addons-for-elementor' ),
+						'description' => __( 'Which parts to return, in the order you want them. Omit for the build workflow alone. Ask for several at once — design-guide rules every design decision, premium-templates covers picking and inserting ready-made catalog sections, widget-selection maps an intent to a widget, global-addons covers effects, page-patterns covers section and page composition, troubleshooting covers connection and rendering failures, custom-widgets covers custom widgets that show site content.', 'premium-addons-for-elementor' ),
 					),
 				),
 			),
@@ -118,7 +118,7 @@ class Get_Design_Guide implements Ability_Handler {
 
 			if ( false === $body ) {
 				return new \WP_Error(
-					'premium_addons_design_guide_unreadable',
+					'premium_addons_design_guide_data_unavailable',
 					sprintf(
 						/* translators: %s: the requested part. */
 						__( 'The %s part of the design guide could not be read.', 'premium-addons-for-elementor' ),

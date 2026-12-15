@@ -40,7 +40,8 @@
 */
 
 .elementor-element-wrapper:not(.elementor-element--promotion) [class^="pa-"]::after,
-.elementor-element-wrapper:not(.elementor-element--promotion) [class*="  pa-"]::after {
+.elementor-element-wrapper:not(.elementor-element--promotion) [class*="  pa-"]::after,
+.elementor-element-wrapper:not(.elementor-element--promotion) .premium-custom-widget-icon::after {
 	content: "PA";
 	font-family: "Montserrat", Sans-serif;
 	font-weight: 700;

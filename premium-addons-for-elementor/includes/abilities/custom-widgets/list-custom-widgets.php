@@ -100,6 +100,10 @@ class List_Custom_Widgets implements Ability_Handler {
 									'type'        => 'boolean',
 									'description' => __( 'Whether an Elementor document currently contains this widget type.', 'premium-addons-for-elementor' ),
 								),
+								'dynamic'            => array(
+									'type'        => 'boolean',
+									'description' => __( 'Whether the latest test revision shows site content, so updating it needs Premium Addons Pro.', 'premium-addons-for-elementor' ),
+								),
 							),
 						),
 					),

@@ -79,6 +79,7 @@ class Subscribe_Newsletter implements Ability_Handler {
 					'readonly'    => false,
 					'destructive' => false,
 					'idempotent'  => false,
+					'open_world'  => true,
 				),
 			),
 		);

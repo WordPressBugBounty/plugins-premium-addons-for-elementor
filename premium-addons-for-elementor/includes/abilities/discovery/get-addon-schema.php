@@ -171,7 +171,7 @@ class Get_Addon_Schema implements Ability_Handler {
 
 		if ( $is_atomic ) {
 			return new \WP_Error(
-				'premium_addons_atomic_host_unsupported',
+				'premium_addons_invalid_element_type',
 				/* translators: %s: element or widget type name. */
 				sprintf( __( 'The type %s is an Elementor v4 atomic type; the Premium Addons global addons are not available on atomic hosts.', 'premium-addons-for-elementor' ), $name )
 			);

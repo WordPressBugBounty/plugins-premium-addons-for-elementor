@@ -260,7 +260,7 @@ class Add_Flexbox implements Ability_Handler {
 		// silently drops unknown element types, so bail out loudly instead.
 		if ( ! \Elementor\Plugin::$instance->elements_manager->get_element_types( 'e-flexbox' ) ) {
 			return new \WP_Error(
-				'premium_addons_atomic_not_supported',
+				'premium_addons_not_initialized_atomic',
 				__( 'Atomic (v4) elements are not available on this site — the e-flexbox element is not registered. Use premium-addons/add-container instead.', 'premium-addons-for-elementor' )
 			);
 		}

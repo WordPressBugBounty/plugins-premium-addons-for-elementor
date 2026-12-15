@@ -3529,7 +3529,13 @@ class Premium_Carousel extends Widget_Base {
 	 * @return string
 	 */
 	private function get_image_caption_text( $attachment, $field ) {
-		if ( ! $attachment ) {
+		// Only read metadata from an attachment the current visitor is allowed to see.
+		if (
+			! $attachment instanceof \WP_Post
+			|| 'attachment' !== $attachment->post_type
+			|| ! ( is_post_publicly_viewable( $attachment ) || current_user_can( 'read_post', $attachment->ID ) )
+			|| post_password_required( $attachment )
+		) {
 			return '';
 		}
 

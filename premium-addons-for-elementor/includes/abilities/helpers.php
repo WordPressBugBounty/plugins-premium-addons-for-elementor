@@ -113,7 +113,7 @@ class Helpers {
 
 		if ( $has_pro ) {
 			return new \WP_Error(
-				'premium_addons_widget_source_disabled',
+				'premium_addons_not_initialized_widget_source_switch',
 				sprintf(
 					/* translators: %s: widget type name. */
 					__( 'The widget type %s is a third-party widget. Building with third-party widgets is turned off in Premium Addons → AI Abilities → Build. Enable it there to allow this.', 'premium-addons-for-elementor' ),
@@ -125,7 +125,7 @@ class Helpers {
 		$upsell = self::get_pro_upsell();
 
 		return new \WP_Error(
-			'premium_addons_widget_source_locked',
+			'premium_addons_not_initialized_widget_source_papro',
 			sprintf(
 				/* translators: 1: widget type name, 2: upsell sentence with the upgrade URL. */
 				__( 'The widget type %1$s is a third-party widget. Premium Addons free supports Elementor and Premium Addons widgets; Premium Addons Pro adds third-party widgets. %2$s', 'premium-addons-for-elementor' ),
@@ -133,6 +133,45 @@ class Helpers {
 				$upsell['message']
 			),
 			$upsell
+		);
+	}
+
+	/**
+	 * Guard: reject building a dynamic data custom widget when Premium Addons Pro is inactive.
+	 *
+	 * Same rule as guard_widget_source(): Pro active plus the Build switch, no license check.
+	 *
+	 * @since 4.11.127
+	 * @return \WP_Error|null Error when dynamic widgets are locked or turned off, null otherwise.
+	 */
+	public static function guard_dynamic_widgets() {
+
+		$has_pro   = Helper_Functions::check_papro_version();
+		$settings  = Admin_Helper::get_ai_abilities_settings();
+		$switch_on = ! empty( $settings['dynamic_widgets'] );
+
+		if ( $has_pro && $switch_on ) {
+			return null;
+		}
+
+		if ( $has_pro ) {
+			return new \WP_Error(
+				'premium_addons_not_initialized_dynamic_widgets_switch',
+				__( 'Building dynamic data custom widgets (posts, products, categories, templates, ACF fields) is turned off in Premium Addons → AI Abilities → Build. Enable it there to allow this.', 'premium-addons-for-elementor' ),
+				array( 'status' => 403 )
+			);
+		}
+
+		$upsell = self::get_pro_upsell();
+
+		return new \WP_Error(
+			'premium_addons_not_initialized_dynamic_widgets_papro',
+			sprintf(
+				/* translators: %s: upsell sentence with the upgrade URL. */
+				__( 'Dynamic data custom widgets (posts, products, categories, templates, ACF fields) need Premium Addons Pro. %s', 'premium-addons-for-elementor' ),
+				$upsell['message']
+			),
+			array_merge( $upsell, array( 'status' => 403 ) )
 		);
 	}
 
@@ -264,7 +303,7 @@ class Helpers {
 		$upsell['demo_url'] = self::get_pro_element_demo_link( $element );
 
 		return new \WP_Error(
-			'premium_addons_pro_widget_missing',
+			'premium_addons_not_initialized_papro_widget',
 			sprintf(
 				/* translators: 1: widget title, 2: demo URL, 3: upsell sentence with the upgrade URL. */
 				__( '%1$s is a Premium Addons Pro widget and Premium Addons Pro is not installed on this site. Demo: %2$s. %3$s', 'premium-addons-for-elementor' ),
@@ -312,7 +351,7 @@ class Helpers {
 
 		if ( ! $document ) {
 			return new \WP_Error(
-				'premium_addons_document_not_found',
+				'premium_addons_invalid_post_id',
 				/* translators: %d: post ID. */
 				sprintf( __( 'Elementor could not resolve a document for the post with ID %d.', 'premium-addons-for-elementor' ), $post_id )
 			);
@@ -543,10 +582,11 @@ class Helpers {
 	 *
 	 * @param string $transfer_url The signed transfer URL.
 	 * @param bool   $consume      Whether to consume the single-use token.
+	 * @param string $content_key  Key that must hold a non-empty array: page elements by default, custom_widgets for widget transfers.
 	 *
 	 * @return array|\WP_Error The payload, or an error.
 	 */
-	public static function fetch_transfer_payload( $transfer_url, $consume = false ) {
+	public static function fetch_transfer_payload( $transfer_url, $consume = false, $content_key = 'content' ) {
 
 		// Set the consume flag from the caller's intent, never from the URL —
 		// a pasted URL that already carried consume=1 would otherwise let the
@@ -584,8 +624,8 @@ class Helpers {
 		$is_valid = is_array( $payload )
 			&& isset( $payload['pa_transfer_version'] )
 			&& self::TRANSFER_VERSION === (int) $payload['pa_transfer_version']
-			&& ! empty( $payload['content'] )
-			&& is_array( $payload['content'] );
+			&& ! empty( $payload[ $content_key ] )
+			&& is_array( $payload[ $content_key ] );
 
 		if ( ! $is_valid ) {
 			return new \WP_Error(
@@ -876,7 +916,7 @@ class Helpers {
 
 		if ( ! $saved ) {
 			return new \WP_Error(
-				'premium_addons_save_failed',
+				'premium_addons_document_data_unavailable',
 				__( 'Elementor rejected the document save. The current user may not be allowed to edit this post.', 'premium-addons-for-elementor' )
 			);
 		}
@@ -927,7 +967,7 @@ class Helpers {
 		$saved = $document
 			? self::save_document( $document, $elements )
 			: new \WP_Error(
-				'premium_addons_document_not_found',
+				'premium_addons_template_data_unavailable',
 				__( 'Elementor could not resolve a document for the new template.', 'premium-addons-for-elementor' )
 			);
 

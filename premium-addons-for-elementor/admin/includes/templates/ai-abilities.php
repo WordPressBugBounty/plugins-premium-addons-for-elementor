@@ -310,15 +310,15 @@ if ( $abilities_ready ) {
 
 											<?php if ( 'pa-build' === $cat_slug ) : ?>
 												<?php
-												$tp_value  = ! empty( $abilities_settings['third_party_widgets'] );
-												$tp_locked = ! Helper_Functions::check_papro_version();
-												$tp_status = $tp_locked ? 'disabled' : checked( 1, $tp_value, false );
-												$tp_slider = ( $tp_locked ? 'pro-' : '' ) . 'slider round pa-control';
+												$pro_locked = ! Helper_Functions::check_papro_version();
+												$pro_slider = ( $pro_locked ? 'pro-' : '' ) . 'slider round pa-control';
+												$tp_status  = $pro_locked ? 'disabled' : checked( 1, ! empty( $abilities_settings['third_party_widgets'] ), false );
+												$dyn_status = $pro_locked ? 'disabled' : checked( 1, ! empty( $abilities_settings['dynamic_widgets'] ), false );
 												?>
 												<li class="pa-mcp-ability pa-mcp-ability-option">
 													<label class="switch pa-ai-option-switch">
 														<input type="checkbox" data-ai-option="third_party_widgets" pa-element="feature" name="premium-third-party-widgets" title="<?php esc_attr_e( 'Use Elementor 3rd Party Plugins Widgets', 'premium-addons-for-elementor' ); ?>" aria-label="<?php esc_attr_e( 'Use Elementor 3rd Party Plugins Widgets', 'premium-addons-for-elementor' ); ?>" <?php echo esc_attr( $tp_status ); ?>>
-														<span class="<?php echo esc_attr( $tp_slider ); ?>"></span>
+														<span class="<?php echo esc_attr( $pro_slider ); ?>"></span>
 													</label>
 
 													<div class="pa-mcp-ability-content">
@@ -327,6 +327,20 @@ if ( $abilities_ready ) {
 															<span class="pa-mcp-ability-badge"><?php esc_html_e( 'Pro', 'premium-addons-for-elementor' ); ?></span>
 														</div>
 														<p class="pa-mcp-ability-desc"><?php esc_html_e( 'Allow AI assistants to insert and edit widgets from Elementor third-party plugins.', 'premium-addons-for-elementor' ); ?></p>
+													</div>
+												</li>
+												<li class="pa-mcp-ability pa-mcp-ability-option">
+													<label class="switch pa-ai-option-switch">
+														<input type="checkbox" data-ai-option="dynamic_widgets" pa-element="feature" name="premium-dynamic-widgets" title="<?php esc_attr_e( 'Build dynamic data widgets', 'premium-addons-for-elementor' ); ?>" aria-label="<?php esc_attr_e( 'Build dynamic data widgets', 'premium-addons-for-elementor' ); ?>" <?php echo esc_attr( $dyn_status ); ?>>
+														<span class="<?php echo esc_attr( $pro_slider ); ?>"></span>
+													</label>
+
+													<div class="pa-mcp-ability-content">
+														<div class="pa-mcp-ability-head">
+															<span class="pa-mcp-ability-name"><?php esc_html_e( 'Build dynamic data widgets', 'premium-addons-for-elementor' ); ?></span>
+															<span class="pa-mcp-ability-badge"><?php esc_html_e( 'Pro', 'premium-addons-for-elementor' ); ?></span>
+														</div>
+														<p class="pa-mcp-ability-desc"><?php esc_html_e( 'Allow AI assistants to build custom widgets that show posts, products, categories and ACF fields.', 'premium-addons-for-elementor' ); ?></p>
 													</div>
 												</li>
 											<?php endif; ?>

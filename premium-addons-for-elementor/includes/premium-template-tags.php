@@ -301,7 +301,7 @@ class Premium_Template_Tags {
 
 			if ( $rendering_depth > 0 ) {
 				// Already inside a get_builder_content() call — fall back to standard content.
-				the_content();
+				$this->print_post_content( $post_id );
 				return '';
 			}
 
@@ -314,7 +314,7 @@ class Premium_Template_Tags {
 			} else {
 				// Normal Post Content [ not built with elementor ].
 				// Print post full content.
-				the_content();
+				$this->print_post_content( $post_id );
 			}
 		} else {
 			$excerpt = trim( get_the_excerpt() );
@@ -339,6 +339,52 @@ class Premium_Template_Tags {
 		}
 
 		return $excerpt;
+	}
+
+	/**
+	 * Print a post's full content, with shortcodes disabled for untrusted authors.
+	 *
+	 * @since 4.11.128
+	 * @access private
+	 *
+	 * @param int $post_id post ID.
+	 */
+	private function print_post_content( $post_id ) {
+
+		if ( ! $this->is_untrusted_author( $post_id ) ) {
+			the_content();
+			return;
+		}
+
+		echo apply_filters( 'the_content', $this->encode_shortcode_brackets( get_the_content() ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- core the_content output, same as the_content().
+	}
+
+	/**
+	 * Whether the post's author can't edit_posts (bbPress Participants, Subscribers, Customers).
+	 *
+	 * @since 4.11.128
+	 * @access private
+	 *
+	 * @param int $post_id post ID.
+	 *
+	 * @return bool
+	 */
+	private function is_untrusted_author( $post_id ) {
+		return ! user_can( (int) get_post_field( 'post_author', $post_id ), 'edit_posts' );
+	}
+
+	/**
+	 * Encode square brackets so no do_shortcode pass, here or in the later the_content filter, matches them.
+	 *
+	 * @since 4.11.128
+	 * @access private
+	 *
+	 * @param string $text text.
+	 *
+	 * @return string
+	 */
+	private function encode_shortcode_brackets( $text ) {
+		return str_replace( array( '[', ']' ), array( '&#91;', '&#93;' ), $text );
 	}
 
 	/**
@@ -459,7 +505,7 @@ class Premium_Template_Tags {
 		?>
 		<<?php echo wp_kses_post( $title_tag ); ?> <?php $this->print_render_attribute_string( $key . '_title' ); ?>>
 			<a href="<?php the_permalink(); ?>" target="<?php echo esc_attr( $link_target ); ?>">
-				<?php echo wp_kses_post( get_the_title() ); ?>
+				<?php echo str_replace( array( '[', ']' ), array( '&#91;', '&#93;' ), wp_kses_post( get_the_title() ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped with wp_kses_post(), brackets encoded so do_shortcode can't run shortcodes from the title. ?>
 			</a>
 		</<?php echo wp_kses_post( $title_tag ); ?>>
 		<?php
@@ -563,7 +609,14 @@ class Premium_Template_Tags {
 		if ( 'excerpt' === $options['source'] ) :
 			echo '<p class="' . esc_attr( $options['class'] ) . '">';
 		endif;
-			echo wp_kses_post( $this->render_post_content( $options['source'], $options['length'], $options['excerpt_type'], $options['excerpt_text'], $options['excerpt_all'] ) );
+			$post_content = wp_kses_post( $this->render_post_content( $options['source'], $options['length'], $options['excerpt_type'], $options['excerpt_text'], $options['excerpt_all'] ) );
+
+			// After wp_kses_post: it decodes &#91; / &#93; back to brackets.
+		if ( $this->is_untrusted_author( get_the_ID() ) ) {
+			$post_content = $this->encode_shortcode_brackets( $post_content );
+		}
+
+			echo $post_content; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped with wp_kses_post above.
 		if ( 'excerpt' === $options['source'] ) :
 			echo '</p>';
 		endif;

@@ -177,7 +177,7 @@ class Insert_Widget implements Ability_Handler {
 
 		if ( $is_atomic ) {
 			return new \WP_Error(
-				'premium_addons_atomic_widget_unsupported',
+				'premium_addons_invalid_widget_type',
 				/* translators: %s: widget type name. */
 				sprintf( __( 'The widget type %s is an Elementor v4 atomic widget, which premium-addons/insert-widget does not support yet.', 'premium-addons-for-elementor' ), $widget_type )
 			);

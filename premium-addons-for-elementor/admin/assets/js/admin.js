@@ -169,12 +169,14 @@
 					disabled: JSON.stringify(disabledIds),
 				};
 
-				var $option = $section.find(
-					'.pa-ai-option-switch input[data-ai-option="third_party_widgets"]',
-				);
-				if ($option.length && !$option.prop("disabled")) {
-					data.third_party = $option.prop("checked") ? "1" : "0";
-				}
+				$section
+					.find(".pa-ai-option-switch input[data-ai-option]:enabled")
+					.each(function () {
+						data["options[" + $(this).attr("data-ai-option") + "]"] = this
+							.checked
+							? "1"
+							: "0";
+					});
 
 				$.ajax({
 					url: settings.ajaxurl,
