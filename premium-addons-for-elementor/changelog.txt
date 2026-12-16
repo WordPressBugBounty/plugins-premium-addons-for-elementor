@@ -1,5 +1,9 @@
 == Changelog ==
 
+= 4.11.128 - 15/12/2026 =
+
+- Fixed: Improved code security enforcement.
+
 = 4.11.127 - 14/12/2026 =
 
 - New: Copy AI-built custom widgets between sites through Premium Addons MCP with the new export and import custom widget abilities.

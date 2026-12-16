@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Premium Addons for Elementor 4.11.127\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/pa-develop\n"
-"POT-Creation-Date: 2026-12-14 15:12:56+00:00\n"
+"POT-Creation-Date: 2026-12-15 14:33:28+00:00\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -24,11 +24,11 @@ msgstr ""
 "X-Textdomain-Support: yes\n"
 "X-Generator: grunt-wp-i18n 1.0.4\n"
 
-#: addons/display-conditions.php:175 admin/includes/elements.php:1423
+#: addons/display-conditions.php:199 admin/includes/elements.php:1423
 msgid "Display Conditions"
 msgstr ""
 
-#: addons/display-conditions.php:184
+#: addons/display-conditions.php:208
 msgid ""
 "Please note that you need to <b>deactivate</b> the <a "
 "href=\"https://elementor.com/help/element-caching-help/\" style=\"color: "
@@ -36,15 +36,15 @@ msgid ""
 "to avoid any conflicts"
 msgstr ""
 
-#: addons/display-conditions.php:197
+#: addons/display-conditions.php:221
 msgid "ACF (PRO)"
 msgstr ""
 
-#: addons/display-conditions.php:199
+#: addons/display-conditions.php:223
 msgid "Choice"
 msgstr ""
 
-#: addons/display-conditions.php:200 addons/tooltips.php:235
+#: addons/display-conditions.php:224 addons/tooltips.php:235
 #: modules/woocommerce/widgets/mini-cart.php:1163
 #: modules/woocommerce/widgets/mini-cart.php:1568
 #: modules/woocommerce/widgets/mini-cart.php:1588
@@ -78,84 +78,84 @@ msgstr ""
 msgid "Text"
 msgstr ""
 
-#: addons/display-conditions.php:201
+#: addons/display-conditions.php:225
 msgid "True/False"
 msgstr ""
 
-#: addons/display-conditions.php:206
+#: addons/display-conditions.php:230
 msgid "WooCommerce (PRO)"
 msgstr ""
 
-#: addons/display-conditions.php:208
+#: addons/display-conditions.php:232
 msgid "Current Category Page"
 msgstr ""
 
-#: addons/display-conditions.php:209
+#: addons/display-conditions.php:233
 msgid "Current Product Category"
 msgstr ""
 
-#: addons/display-conditions.php:210
+#: addons/display-conditions.php:234
 msgid "Current Product Price"
 msgstr ""
 
-#: addons/display-conditions.php:211
+#: addons/display-conditions.php:235
 msgid "Current Product Stock"
 msgstr ""
 
-#: addons/display-conditions.php:212
+#: addons/display-conditions.php:236
 msgid "Purchased/In Cart Orders"
 msgstr ""
 
-#: addons/display-conditions.php:213
+#: addons/display-conditions.php:237
 msgid "Purchased/In Cart Categories"
 msgstr ""
 
-#: addons/display-conditions.php:214
+#: addons/display-conditions.php:238
 msgid "Last Purchase In Cart"
 msgstr ""
 
-#: addons/display-conditions.php:215
+#: addons/display-conditions.php:239
 msgid "Amount In Cart"
 msgstr ""
 
-#: addons/display-conditions.php:216
+#: addons/display-conditions.php:240
 msgid "Products In Cart"
 msgstr ""
 
-#: addons/display-conditions.php:217
+#: addons/display-conditions.php:241
 msgid "Purchased Products"
 msgstr ""
 
-#: addons/display-conditions.php:226
+#: addons/display-conditions.php:250
 msgid "Enable Display Conditions"
 msgstr ""
 
-#: addons/display-conditions.php:237 widgets/premium-mobile-menu.php:595
+#: addons/display-conditions.php:261 widgets/premium-mobile-menu.php:595
 #: widgets/premium-search-form.php:867
 msgid "Action"
 msgstr ""
 
-#: addons/display-conditions.php:242
+#: addons/display-conditions.php:266
 msgid "Show Element"
 msgstr ""
 
-#: addons/display-conditions.php:243
+#: addons/display-conditions.php:267
 msgid "Hide Element"
 msgstr ""
 
-#: addons/display-conditions.php:254
+#: addons/display-conditions.php:278
 msgid "Display When"
 msgstr ""
 
-#: addons/display-conditions.php:259
+#: addons/display-conditions.php:283
 msgid "Any Condition is Met"
 msgstr ""
 
-#: addons/display-conditions.php:260
+#: addons/display-conditions.php:284
 msgid "All Conditions Are Met"
 msgstr ""
 
-#: addons/display-conditions.php:273
+#: addons/display-conditions.php:297
 #: modules/woocommerce/widgets/mini-cart.php:898
 #: modules/woocommerce/widgets/mini-cart.php:1562
 #: modules/woocommerce/widgets/woo-products.php:1077
@@ -167,7 +167,7 @@ msgstr ""
 msgid "Type"
 msgstr ""
 
-#: addons/display-conditions.php:309 addons/shape-divider.php:290
+#: addons/display-conditions.php:333 addons/shape-divider.php:290
 #: addons/shape-divider.php:658 addons/tooltips.php:351
 #: widgets/premium-contactform.php:241 widgets/premium-countdown.php:449
 #: widgets/premium-mobile-menu.php:694 widgets/premium-notifications.php:1594
@@ -180,7 +180,7 @@ msgstr ""
 msgid "This option is available in Premium Addons Pro. "
 msgstr ""
 
-#: addons/display-conditions.php:309 addons/floating-effects.php:180
+#: addons/display-conditions.php:333 addons/floating-effects.php:180
 #: addons/shape-divider.php:290 addons/shape-divider.php:658
 #: addons/tooltips.php:351 modules/woocommerce/widgets/woo-products.php:266
 #: widgets/premium-contactform.php:241 widgets/premium-countdown.php:449
@@ -196,19 +196,19 @@ msgstr ""
 msgid "Upgrade now!"
 msgstr ""
 
-#: addons/display-conditions.php:326
+#: addons/display-conditions.php:350
 msgid "Is"
 msgstr ""
 
-#: addons/display-conditions.php:327
+#: addons/display-conditions.php:351
 msgid "Is Not"
 msgstr ""
 
-#: addons/display-conditions.php:338
+#: addons/display-conditions.php:362
 msgid "Compare"
 msgstr ""
 
-#: addons/display-conditions.php:343 addons/shape-divider.php:214
+#: addons/display-conditions.php:367 addons/shape-divider.php:214
 #: admin/includes/templates/integrations.php:57
 #: modules/woocommerce/widgets/mini-cart.php:1457
 #: modules/woocommerce/widgets/mini-cart.php:2225
@@ -228,33 +228,33 @@ msgstr ""
 msgid "Default"
 msgstr ""
 
-#: addons/display-conditions.php:344
+#: addons/display-conditions.php:368
 #: modules/woocommerce/widgets/woo-cta.php:810 widgets/premium-button.php:913
 #: widgets/premium-icon-list.php:1386 widgets/premium-image-button.php:930
 #: widgets/premium-modalbox.php:610 widgets/premium-title.php:690
 msgid "After"
 msgstr ""
 
-#: addons/display-conditions.php:345
+#: addons/display-conditions.php:369
 #: modules/woocommerce/widgets/woo-cta.php:806 widgets/premium-button.php:909
 #: widgets/premium-icon-list.php:1384 widgets/premium-image-button.php:926
 #: widgets/premium-modalbox.php:609 widgets/premium-title.php:689
 msgid "Before"
 msgstr ""
 
-#: addons/display-conditions.php:364
+#: addons/display-conditions.php:388
 msgid "Local Time"
 msgstr ""
 
-#: addons/display-conditions.php:365
+#: addons/display-conditions.php:389
 msgid "Server Timezone"
 msgstr ""
 
-#: addons/display-conditions.php:378
+#: addons/display-conditions.php:402
 msgid "Conditions"
 msgstr ""
 
-#: addons/display-conditions.php:430
+#: addons/display-conditions.php:454
 #: modules/woocommerce/widgets/mini-cart.php:2383
 #: modules/woocommerce/widgets/woo-products.php:1503
 #: widgets/premium-banner.php:842 widgets/premium-blog.php:1745
@@ -278,7 +278,7 @@ msgstr ""
 msgid "Help & Docs"
 msgstr ""
 
-#: addons/display-conditions.php:440
+#: addons/display-conditions.php:464
 #: modules/woocommerce/widgets/mini-cart.php:2394
 #: modules/woocommerce/widgets/woo-products.php:1508
 #: widgets/premium-banner.php:852 widgets/premium-blog.php:1750
@@ -300,25 +300,25 @@ msgstr ""
 msgid "Getting started »"
 msgstr ""
 
-#: addons/display-conditions.php:441 addons/tooltips.php:385
+#: addons/display-conditions.php:465 addons/tooltips.php:385
 #: widgets/premium-fancytext.php:712 widgets/premium-icon-list.php:1723
 #: widgets/premium-lottie.php:543 widgets/premium-mobile-menu.php:1241
 msgid "Check the video tutorial »"
 msgstr ""
 
-#: addons/display-conditions.php:442
+#: addons/display-conditions.php:466
 msgid "Fix editor not loading with Display Conditions enabled »"
 msgstr ""
 
-#: addons/display-conditions.php:443
+#: addons/display-conditions.php:467
 msgid "Show/Hide Element Based on Browser »"
 msgstr ""
 
-#: addons/display-conditions.php:444
+#: addons/display-conditions.php:468
 msgid "Show/Hide Element Based on Time Range »"
 msgstr ""
 
-#: addons/display-conditions.php:445
+#: addons/display-conditions.php:469
 msgid "Show/Hide Element Based on Location »"
 msgstr ""
 
@@ -2613,7 +2613,7 @@ msgstr ""
 msgid "Arrow Color"
 msgstr ""
 
-#: addons/tooltips.php:716 admin/includes/admin-helper.php:622
+#: addons/tooltips.php:716 admin/includes/admin-helper.php:629
 msgid "Settings"
 msgstr ""
 
@@ -2920,133 +2920,133 @@ msgstr ""
 msgid "Learn More"
 msgstr ""
 
-#: admin/includes/admin-helper.php:365
+#: admin/includes/admin-helper.php:372
 msgid "Your submission was successful."
 msgstr ""
 
-#: admin/includes/admin-helper.php:366
+#: admin/includes/admin-helper.php:373
 msgid "Your submission failed because of an error"
 msgstr ""
 
-#: admin/includes/admin-helper.php:367
+#: admin/includes/admin-helper.php:374
 msgid "Saving AI ability settings…"
 msgstr ""
 
-#: admin/includes/admin-helper.php:368
+#: admin/includes/admin-helper.php:375
 msgid "AI ability settings could not be saved."
 msgstr ""
 
-#: admin/includes/admin-helper.php:369
+#: admin/includes/admin-helper.php:376
 msgid "Enabling OAuth…"
 msgstr ""
 
-#: admin/includes/admin-helper.php:370
+#: admin/includes/admin-helper.php:377
 #: admin/includes/custom-widget-dashboard.php:104
 msgid "The request failed. Please try again."
 msgstr ""
 
-#: admin/includes/admin-helper.php:371
+#: admin/includes/admin-helper.php:378
 msgid "Checking…"
 msgstr ""
 
-#: admin/includes/admin-helper.php:372
+#: admin/includes/admin-helper.php:379
 msgid "Revoke this connection? The client stops working right away."
 msgstr ""
 
-#: admin/includes/admin-helper.php:373
+#: admin/includes/admin-helper.php:380
 msgid "Revoking…"
 msgstr ""
 
-#: admin/includes/admin-helper.php:374
+#: admin/includes/admin-helper.php:381
 msgid "The connection could not be revoked. Please try again."
 msgstr ""
 
-#: admin/includes/admin-helper.php:375
+#: admin/includes/admin-helper.php:382
 #: admin/includes/templates/modules-settings.php:63
 msgid "Scan & Disable Unused Widgets"
 msgstr ""
 
-#: admin/includes/admin-helper.php:376
+#: admin/includes/admin-helper.php:383
 msgid "Scanning your site…"
 msgstr ""
 
-#: admin/includes/admin-helper.php:377
+#: admin/includes/admin-helper.php:384
 msgid "Scan Failed"
 msgstr ""
 
-#: admin/includes/admin-helper.php:378
+#: admin/includes/admin-helper.php:385
 msgid "The scan could not be completed. Please try again."
 msgstr ""
 
-#: admin/includes/admin-helper.php:380
+#: admin/includes/admin-helper.php:387
 #. translators: %d: number of widgets that were disabled
 msgid "%d Widgets Disabled!"
 msgstr ""
 
-#: admin/includes/admin-helper.php:381
+#: admin/includes/admin-helper.php:388
 msgid "Your Elementor editor should load faster now."
 msgstr ""
 
-#: admin/includes/admin-helper.php:382
+#: admin/includes/admin-helper.php:389
 msgid "Nothing to Disable"
 msgstr ""
 
-#: admin/includes/admin-helper.php:383
+#: admin/includes/admin-helper.php:390
 msgid "Every unused widget was already switched off."
 msgstr ""
 
-#: admin/includes/admin-helper.php:384
+#: admin/includes/admin-helper.php:391
 msgid "All of your Premium Addons widgets are in use."
 msgstr ""
 
-#: admin/includes/admin-helper.php:390 admin/includes/admin-helper.php:2059
+#: admin/includes/admin-helper.php:397 admin/includes/admin-helper.php:2066
 #: admin/includes/templates/version-control.php:22
 msgid "Rollback to Previous Version"
 msgstr ""
 
-#: admin/includes/admin-helper.php:392 admin/includes/admin-helper.php:407
+#: admin/includes/admin-helper.php:399 admin/includes/admin-helper.php:414
 #. translators: %s: PA stable version
 msgid "Are you sure you want to reinstall version %s?"
 msgstr ""
 
-#: admin/includes/admin-helper.php:393
+#: admin/includes/admin-helper.php:400
 msgid "Continue"
 msgstr ""
 
-#: admin/includes/admin-helper.php:394
+#: admin/includes/admin-helper.php:401
 #: admin/includes/custom-widget-dashboard.php:101
 msgid "Cancel"
 msgstr ""
 
-#: admin/includes/admin-helper.php:634
+#: admin/includes/admin-helper.php:641
 msgid "Save 40%"
 msgstr ""
 
-#: admin/includes/admin-helper.php:678
+#: admin/includes/admin-helper.php:685
 msgid "View Premium Addons for Elementor Documentation"
 msgstr ""
 
-#: admin/includes/admin-helper.php:678
+#: admin/includes/admin-helper.php:685
 msgid "Docs & FAQs"
 msgstr ""
 
-#: admin/includes/admin-helper.php:680
+#: admin/includes/admin-helper.php:687
 msgid "View Premium Addons Video Tutorials"
 msgstr ""
 
-#: admin/includes/admin-helper.php:680
+#: admin/includes/admin-helper.php:687
 msgid "Video Tutorials"
 msgstr ""
 
-#: admin/includes/admin-helper.php:682
+#: admin/includes/admin-helper.php:689
 msgid "Rate plugin"
 msgstr ""
 
-#: admin/includes/admin-helper.php:682
+#: admin/includes/admin-helper.php:689
 msgid "Rate the plugin ★★★★★"
 msgstr ""
 
-#: admin/includes/admin-helper.php:707
+#: admin/includes/admin-helper.php:714
 #: modules/woocommerce/widgets/woo-categories.php:157
 #: modules/woocommerce/widgets/woo-cta.php:188
 #: modules/woocommerce/widgets/woo-products.php:253
@@ -3057,144 +3057,144 @@ msgstr ""
 msgid "General"
 msgstr ""
 
-#: admin/includes/admin-helper.php:714
+#: admin/includes/admin-helper.php:721
 msgid "Widgets & Add-ons"
 msgstr ""
 
-#: admin/includes/admin-helper.php:721 widgets/premium-pricing-table.php:1211
+#: admin/includes/admin-helper.php:728 widgets/premium-pricing-table.php:1211
 #: widgets/premium-pricing-table.php:1787
 #: widgets/premium-pricing-table.php:2638
 msgid "Features"
 msgstr ""
 
-#: admin/includes/admin-helper.php:728 widgets/premium-videobox.php:3750
+#: admin/includes/admin-helper.php:735 widgets/premium-videobox.php:3750
 msgid "Integrations"
 msgstr ""
 
-#: admin/includes/admin-helper.php:735
+#: admin/includes/admin-helper.php:742
 msgid "Version Control"
 msgstr ""
 
-#: admin/includes/admin-helper.php:742
+#: admin/includes/admin-helper.php:749
 msgid "White Labeling"
 msgstr ""
 
-#: admin/includes/admin-helper.php:749
+#: admin/includes/admin-helper.php:756
 msgid "System Info"
 msgstr ""
 
-#: admin/includes/admin-helper.php:767
+#: admin/includes/admin-helper.php:774
 #: admin/includes/setup-wizard/content-views/ai.php:151
 msgid "MCP Config & AI Abilities"
 msgstr ""
 
-#: admin/includes/admin-helper.php:780
+#: admin/includes/admin-helper.php:787
 msgid "License"
 msgstr ""
 
-#: admin/includes/admin-helper.php:834
+#: admin/includes/admin-helper.php:841
 msgid "PA Setup Wizard"
 msgstr ""
 
-#: admin/includes/admin-helper.php:835
+#: admin/includes/admin-helper.php:842
 msgid "Run Setup Wizard"
 msgstr ""
 
-#: admin/includes/admin-helper.php:1022
+#: admin/includes/admin-helper.php:1029
 msgid "Black Friday SALE 2026"
 msgstr ""
 
-#: admin/includes/admin-helper.php:1023
+#: admin/includes/admin-helper.php:1030
 msgid ""
 "Supercharge your Elementor with PRO Widgets & Addons that you won't find "
 "anywhere else."
 msgstr ""
 
-#: admin/includes/admin-helper.php:1023
+#: admin/includes/admin-helper.php:1030
 msgid "save up to 40%!"
 msgstr ""
 
-#: admin/includes/admin-helper.php:1024
+#: admin/includes/admin-helper.php:1031
 msgid "Get Pro"
 msgstr ""
 
-#: admin/includes/admin-helper.php:1034
+#: admin/includes/admin-helper.php:1041
 msgid "Upgrade to Lifetime!"
 msgstr ""
 
-#: admin/includes/admin-helper.php:1035
+#: admin/includes/admin-helper.php:1042
 msgid ""
 "Pay only the difference and enjoy an <span class=\"papro-sale-notice\"> "
 "EXTRA 40% OFF</span> when you upgrade your Premium Addons Pro license to "
 "Lifetime — no renewals, no hassle, just lifetime access forever."
 msgstr ""
 
-#: admin/includes/admin-helper.php:1036
+#: admin/includes/admin-helper.php:1043
 #: admin/includes/setup-wizard/content-views/upgrade.php:111
 msgid "Upgrade Now"
 msgstr ""
 
-#: admin/includes/admin-helper.php:1057 admin/includes/admin-helper.php:1581
-#: admin/includes/admin-helper.php:1620 admin/includes/admin-helper.php:2078
-#: admin/includes/admin-helper.php:2103 admin/includes/admin-helper.php:2316
-#: admin/includes/admin-helper.php:2341 includes/assets-manager.php:778
+#: admin/includes/admin-helper.php:1064 admin/includes/admin-helper.php:1588
+#: admin/includes/admin-helper.php:1627 admin/includes/admin-helper.php:2085
+#: admin/includes/admin-helper.php:2110 admin/includes/admin-helper.php:2323
+#: admin/includes/admin-helper.php:2348 includes/assets-manager.php:778
 msgid "You are not allowed to do this action"
 msgstr ""
 
-#: admin/includes/admin-helper.php:1327 admin/includes/admin-helper.php:1384
-#: admin/includes/admin-helper.php:1408 admin/includes/admin-helper.php:1483
-#: admin/includes/admin-helper.php:1558
+#: admin/includes/admin-helper.php:1334 admin/includes/admin-helper.php:1391
+#: admin/includes/admin-helper.php:1415 admin/includes/admin-helper.php:1490
+#: admin/includes/admin-helper.php:1565
 msgid "You are not allowed to do this action."
 msgstr ""
 
-#: admin/includes/admin-helper.php:1335
+#: admin/includes/admin-helper.php:1342
 msgid "No AI ability settings were provided."
 msgstr ""
 
-#: admin/includes/admin-helper.php:1346
+#: admin/includes/admin-helper.php:1353
 msgid "The AI ability settings could not be saved."
 msgstr ""
 
-#: admin/includes/admin-helper.php:1364
+#: admin/includes/admin-helper.php:1371
 msgid "AI ability settings saved."
 msgstr ""
 
-#: admin/includes/admin-helper.php:1420
+#: admin/includes/admin-helper.php:1427
 msgid "Invalid connection."
 msgstr ""
 
-#: admin/includes/admin-helper.php:1438
+#: admin/includes/admin-helper.php:1445
 msgid "That connection no longer exists. Reload the page."
 msgstr ""
 
-#: admin/includes/admin-helper.php:1451
+#: admin/includes/admin-helper.php:1458
 msgid "The connection could not be revoked. Try again."
 msgstr ""
 
-#: admin/includes/admin-helper.php:1502
+#: admin/includes/admin-helper.php:1509
 #. translators: %s: error message from the REST authentication filter.
 msgid ""
 "A password-protection or firewall plugin on this site blocks "
 "unauthenticated REST API requests, which OAuth needs: %s"
 msgstr ""
 
-#: admin/includes/admin-helper.php:1512
+#: admin/includes/admin-helper.php:1519
 msgid ""
 "OAuth tables could not be created. Confirm that your database user can "
 "create tables, then try again."
 msgstr ""
 
-#: admin/includes/admin-helper.php:1537
+#: admin/includes/admin-helper.php:1544
 msgid ""
 "OAuth connection enabled. Connect your AI client with the configuration "
 "below."
 msgstr ""
 
-#: admin/includes/admin-helper.php:2038
+#: admin/includes/admin-helper.php:2045
 msgid "Sorry, you are not allowed to roll back plugins on this site."
 msgstr ""
 
-#: admin/includes/admin-helper.php:2324
+#: admin/includes/admin-helper.php:2331
 msgid "Elementor usage data is not available on this site."
 msgstr ""
 
@@ -4858,7 +4858,7 @@ msgid "pro"
 msgstr ""
 
 #: admin/includes/setup-wizard/content-views/widgets.php:156
-#: admin/includes/templates/ai-abilities.php:142
+#: admin/includes/templates/ai-abilities.php:144
 #: admin/includes/templates/modules-settings.php:139
 msgid "Live Demo"
 msgstr ""
@@ -4948,122 +4948,123 @@ msgstr ""
 msgid "Clear Site Cursor Settings"
 msgstr ""
 
-#: admin/includes/templates/ai-abilities.php:71
+#: admin/includes/templates/ai-abilities.php:73
 #: admin/includes/templates/mcp/mcp-routes.php:40
 msgid "Premium Addons MCP"
 msgstr ""
 
-#: admin/includes/templates/ai-abilities.php:76
+#: admin/includes/templates/ai-abilities.php:78
 msgid "Not connected"
 msgstr ""
 
-#: admin/includes/templates/ai-abilities.php:80
+#: admin/includes/templates/ai-abilities.php:82
 #. translators: %s: MCP server name.
 msgid "Connected via %s"
 msgstr ""
 
-#: admin/includes/templates/ai-abilities.php:84
+#: admin/includes/templates/ai-abilities.php:86
 #. translators: 1: first MCP server name, 2: second MCP server name.
 msgid "Connected via %1$s and %2$s"
 msgstr ""
 
-#: admin/includes/templates/ai-abilities.php:87
+#: admin/includes/templates/ai-abilities.php:89
 #: admin/includes/templates/mcp/mcp-routes.php:41
 #: admin/includes/templates/mcp/mcp-routes.php:50
 msgid "Connected"
 msgstr ""
 
-#: admin/includes/templates/ai-abilities.php:98
+#: admin/includes/templates/ai-abilities.php:100
 msgid "Or connect directly with Premium Addons MCP"
 msgstr ""
 
-#: admin/includes/templates/ai-abilities.php:99
+#: admin/includes/templates/ai-abilities.php:101
 msgid "Premium Addons MCP setup"
 msgstr ""
 
-#: admin/includes/templates/ai-abilities.php:117
-#: admin/includes/templates/ai-abilities.php:121
+#: admin/includes/templates/ai-abilities.php:119
+#: admin/includes/templates/ai-abilities.php:123
 msgid "Enable MCP & AI Abilities"
 msgstr ""
 
-#: admin/includes/templates/ai-abilities.php:130
+#: admin/includes/templates/ai-abilities.php:132
 msgid "Requires WordPress v7.0+"
 msgstr ""
 
-#: admin/includes/templates/ai-abilities.php:136
+#: admin/includes/templates/ai-abilities.php:138
 msgid ""
 "Turning this off blocks every AI client right away. Nothing is deleted, so "
 "turning it back on restores their access."
 msgstr ""
 
-#: admin/includes/templates/ai-abilities.php:146
+#: admin/includes/templates/ai-abilities.php:148
 #: admin/includes/templates/modules-settings.php:145
 msgid "Docs"
 msgstr ""
 
-#: admin/includes/templates/ai-abilities.php:182
+#: admin/includes/templates/ai-abilities.php:184
 msgid "Manage AI Abilities"
 msgstr ""
 
-#: admin/includes/templates/ai-abilities.php:189
+#: admin/includes/templates/ai-abilities.php:191
 msgid ""
 "Choose which Premium Addons abilities AI clients can use. Switching an "
 "ability off removes it from every MCP server on this site."
 msgstr ""
 
-#: admin/includes/templates/ai-abilities.php:196
+#: admin/includes/templates/ai-abilities.php:198
 msgid ""
 "These switches also apply to Angie inside the Elementor editor. To let an "
 "AI client outside the editor use them, connect one in the setup above."
 msgstr ""
 
-#: admin/includes/templates/ai-abilities.php:197
+#: admin/includes/templates/ai-abilities.php:199
 msgid "Connect an AI client in the setup above so these abilities can be called."
 msgstr ""
 
-#: admin/includes/templates/ai-abilities.php:233
+#: admin/includes/templates/ai-abilities.php:242
 #. translators: %s: ability category label.
 msgid "Enable all %s abilities"
 msgstr ""
 
-#: admin/includes/templates/ai-abilities.php:260
+#: admin/includes/templates/ai-abilities.php:269
 #. translators: 1: number of enabled abilities, 2: total number of abilities.
 msgid "%1$s/%2$s on"
 msgstr ""
 
-#: admin/includes/templates/ai-abilities.php:270
+#: admin/includes/templates/ai-abilities.php:279
 #. translators: 1: number of enabled abilities, 2: total number of abilities.
 msgid "%1$s of %2$s ability enabled"
 msgid_plural "%1$s of %2$s abilities enabled"
 msgstr[0] ""
 msgstr[1] ""
 
-#: admin/includes/templates/ai-abilities.php:302
-msgid "Read-only"
-msgstr ""
-
-#: admin/includes/templates/ai-abilities.php:320
-#: admin/includes/templates/ai-abilities.php:326
-msgid "Use Elementor 3rd Party Plugins Widgets"
-msgstr ""
-
-#: admin/includes/templates/ai-abilities.php:327
-#: admin/includes/templates/ai-abilities.php:341
+#: admin/includes/templates/ai-abilities.php:322
+#: admin/includes/templates/ai-abilities.php:349
+#: admin/includes/templates/ai-abilities.php:363
 msgid "Pro"
 msgstr ""
 
-#: admin/includes/templates/ai-abilities.php:329
+#: admin/includes/templates/ai-abilities.php:325
+msgid "Read-only"
+msgstr ""
+
+#: admin/includes/templates/ai-abilities.php:342
+#: admin/includes/templates/ai-abilities.php:348
+msgid "Use Elementor 3rd Party Plugins Widgets"
+msgstr ""
+
+#: admin/includes/templates/ai-abilities.php:351
 msgid ""
 "Allow AI assistants to insert and edit widgets from Elementor third-party "
 "plugins."
 msgstr ""
 
-#: admin/includes/templates/ai-abilities.php:334
-#: admin/includes/templates/ai-abilities.php:340
+#: admin/includes/templates/ai-abilities.php:356
+#: admin/includes/templates/ai-abilities.php:362
 msgid "Build dynamic data widgets"
 msgstr ""
 
-#: admin/includes/templates/ai-abilities.php:343
+#: admin/includes/templates/ai-abilities.php:365
 msgid ""
 "Allow AI assistants to build custom widgets that show posts, products, "
 "categories and ACF fields."
@@ -5407,7 +5408,7 @@ msgstr ""
 msgid "This will exclude the dynamic generated CSS/JS files from being minified."
 msgstr ""
 
-#: admin/includes/templates/license.php:14 includes/abilities/helpers.php:217
+#: admin/includes/templates/license.php:14 includes/abilities/helpers.php:244
 msgid "40% OFF"
 msgstr ""
 
@@ -6753,7 +6754,9 @@ msgid "Export Custom Widgets for Copy"
 msgstr ""
 
 #: includes/abilities/custom-widgets/export-custom-widget.php:52
-msgid "Packages custom widgets so they can be copied to another site."
+msgid ""
+"Packages custom widgets so they can be copied to another site. Needs "
+"Premium Addons Pro."
 msgstr ""
 
 #: includes/abilities/custom-widgets/export-custom-widget.php:66
@@ -6800,16 +6803,16 @@ msgid ""
 "Pro on the destination."
 msgstr ""
 
-#: includes/abilities/custom-widgets/export-custom-widget.php:135
+#: includes/abilities/custom-widgets/export-custom-widget.php:141
 msgid "Provide at least one custom widget ID."
 msgstr ""
 
-#: includes/abilities/custom-widgets/export-custom-widget.php:148
+#: includes/abilities/custom-widgets/export-custom-widget.php:154
 #. translators: %d: custom widget ID.
 msgid "No custom widget with ID %d exists. Nothing was exported."
 msgstr ""
 
-#: includes/abilities/custom-widgets/export-custom-widget.php:189
+#: includes/abilities/custom-widgets/export-custom-widget.php:195
 msgid "The selected custom widgets could not be packaged for transfer."
 msgstr ""
 
@@ -6884,7 +6887,7 @@ msgstr ""
 #: includes/abilities/custom-widgets/import-custom-widget.php:44
 msgid ""
 "Copies custom widgets from another site as unpublished drafts to preview in "
-"the editor."
+"the editor. Needs Premium Addons Pro."
 msgstr ""
 
 #: includes/abilities/custom-widgets/import-custom-widget.php:53
@@ -6938,15 +6941,15 @@ msgstr ""
 msgid "What to do before visitors see the imported widgets."
 msgstr ""
 
-#: includes/abilities/custom-widgets/import-custom-widget.php:140
+#: includes/abilities/custom-widgets/import-custom-widget.php:146
 msgid "Provide the transfer_url returned by premium-addons/export-custom-widget."
 msgstr ""
 
-#: includes/abilities/custom-widgets/import-custom-widget.php:168
+#: includes/abilities/custom-widgets/import-custom-widget.php:174
 msgid "The transfer holds the same custom widget twice. Nothing was imported."
 msgstr ""
 
-#: includes/abilities/custom-widgets/import-custom-widget.php:191
+#: includes/abilities/custom-widgets/import-custom-widget.php:197
 #. translators: 1: list of conflicting widgets, 2: source site address.
 msgid ""
 "These custom widgets already exist on this site: %1$s. The copies come from "
@@ -6955,13 +6958,13 @@ msgid ""
 "test revision and keeps the published revision and title."
 msgstr ""
 
-#: includes/abilities/custom-widgets/import-custom-widget.php:212
+#: includes/abilities/custom-widgets/import-custom-widget.php:218
 msgid ""
 "The transfer link expired or was used while importing. Nothing was "
 "imported. Export the widgets again on the source site."
 msgstr ""
 
-#: includes/abilities/custom-widgets/import-custom-widget.php:248
+#: includes/abilities/custom-widgets/import-custom-widget.php:254
 msgid ""
 "Ask an administrator or editor to preview each widget's test revision in "
 "Elementor (Premium Addons category). Publish with "
@@ -6969,14 +6972,14 @@ msgid ""
 "confirms. Until then, visitors see the previous published revision, if any."
 msgstr ""
 
-#: includes/abilities/custom-widgets/import-custom-widget.php:264
+#: includes/abilities/custom-widgets/import-custom-widget.php:270
 #. translators: 1: error message, 2: number of widgets already imported.
 msgid ""
 "%1$s The transfer link is used up; %2$d widget(s) were already imported "
 "(listed in this error's data). Export the rest again on the source site."
 msgstr ""
 
-#: includes/abilities/custom-widgets/import-custom-widget.php:318
+#: includes/abilities/custom-widgets/import-custom-widget.php:324
 msgid ""
 "This link holds no custom widgets. A page copy link from "
 "premium-addons/export-elements goes to premium-addons/import-elements; to "
@@ -6985,18 +6988,18 @@ msgid ""
 "the same way."
 msgstr ""
 
-#: includes/abilities/custom-widgets/import-custom-widget.php:330
+#: includes/abilities/custom-widgets/import-custom-widget.php:336
 msgid "The transfer holds a malformed custom widget. Nothing was imported."
 msgstr ""
 
-#: includes/abilities/custom-widgets/import-custom-widget.php:341
+#: includes/abilities/custom-widgets/import-custom-widget.php:347
 #. translators: %s: widget title.
 msgid ""
 "The transferred custom widget \"%s\" has an invalid title or slug. Nothing "
 "was imported."
 msgstr ""
 
-#: includes/abilities/custom-widgets/import-custom-widget.php:350
+#: includes/abilities/custom-widgets/import-custom-widget.php:356
 #. translators: 1: widget title, 2: validation message.
 msgid "Custom widget \"%1$s\" was refused, so nothing was imported: %2$s"
 msgstr ""
@@ -7224,7 +7227,7 @@ msgid ""
 msgstr ""
 
 #: includes/abilities/dashboard/clear-dynamic-assets.php:111
-#: includes/abilities/helpers.php:336
+#: includes/abilities/helpers.php:363
 #: includes/abilities/page-post-management/change-post-status.php:124
 #. translators: %d: post ID.
 msgid "No page/post found with ID %d."
@@ -8358,19 +8361,26 @@ msgid ""
 "fields) need Premium Addons Pro. %s"
 msgstr ""
 
-#: includes/abilities/helpers.php:210
+#: includes/abilities/helpers.php:198
+#. translators: %s: upsell sentence with the upgrade URL.
+msgid ""
+"Exporting and importing custom widgets between sites needs Premium Addons "
+"Pro. %s"
+msgstr ""
+
+#: includes/abilities/helpers.php:237
 #. translators: %s: License tab URL.
 msgid ""
 "Premium Addons Pro is installed but its license is not active. Activate it "
 "to unlock this: %s"
 msgstr ""
 
-#: includes/abilities/helpers.php:224
+#: includes/abilities/helpers.php:251
 #. translators: 1: offer label, 2: upgrade URL.
 msgid "Upgrade to Premium Addons Pro to unlock this, currently %1$s: %2$s"
 msgstr ""
 
-#: includes/abilities/helpers.php:309
+#: includes/abilities/helpers.php:336
 #. translators: 1: widget title, 2: demo URL, 3: upsell sentence with the
 #. upgrade URL.
 msgid ""
@@ -8378,63 +8388,63 @@ msgid ""
 "on this site. Demo: %2$s. %3$s"
 msgstr ""
 
-#: includes/abilities/helpers.php:346
+#: includes/abilities/helpers.php:373
 #. translators: %d: post ID.
 msgid ""
 "The post with ID %d is not built with Elementor. Use "
 "premium-addons/create-page to create an Elementor document first."
 msgstr ""
 
-#: includes/abilities/helpers.php:356
+#: includes/abilities/helpers.php:383
 #. translators: %d: post ID.
 msgid "Elementor could not resolve a document for the post with ID %d."
 msgstr ""
 
-#: includes/abilities/helpers.php:563
+#: includes/abilities/helpers.php:590
 msgid ""
 "The URL must be a public http(s) address. Local, private and internal "
 "addresses are not allowed."
 msgstr ""
 
-#: includes/abilities/helpers.php:618
+#: includes/abilities/helpers.php:645
 msgid ""
 "The transfer could not be fetched from the source site. The link may have "
 "expired, may have already been imported, or the source site may be "
 "unreachable."
 msgstr ""
 
-#: includes/abilities/helpers.php:633
+#: includes/abilities/helpers.php:660
 msgid ""
 "The transfer payload is empty or was produced by an unsupported version of "
 "Premium Addons."
 msgstr ""
 
-#: includes/abilities/helpers.php:913
+#: includes/abilities/helpers.php:940
 #. translators: %s: validation error detail.
 msgid "Elementor rejected the element data: %s"
 msgstr ""
 
-#: includes/abilities/helpers.php:920
+#: includes/abilities/helpers.php:947
 msgid ""
 "Elementor rejected the document save. The current user may not be allowed "
 "to edit this post."
 msgstr ""
 
-#: includes/abilities/helpers.php:971
+#: includes/abilities/helpers.php:998
 msgid "Elementor could not resolve a document for the new template."
 msgstr ""
 
-#: includes/abilities/helpers.php:1170
+#: includes/abilities/helpers.php:1197
 msgid "A CSS color value (hex, rgb, rgba, hsl)."
 msgstr ""
 
-#: includes/abilities/helpers.php:1229
+#: includes/abilities/helpers.php:1256
 msgid ""
 "A group-control toggle; its values live in companion {key}_* controls (e.g. "
 "_font_family, _color, _width)."
 msgstr ""
 
-#: includes/abilities/helpers.php:1234
+#: includes/abilities/helpers.php:1261
 msgid "A list of repeater rows; each row is an object of the repeater fields."
 msgstr ""
 

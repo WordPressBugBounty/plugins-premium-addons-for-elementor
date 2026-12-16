@@ -35,6 +35,8 @@ if ( $abilities_ready ) {
 
 	$abilities_settings = Admin_Helper::get_ai_abilities_settings();
 	$disabled_abilities = array_fill_keys( $abilities_settings['disabled_abilities'], true );
+	$pro_abilities      = array_fill_keys( Admin_Helper::PRO_ABILITIES, true );
+	$pro_locked         = ! Helper_Functions::check_papro_version();
 	$abilities_by_cat   = array();
 
 	foreach ( $abilities_list as $ability ) {
@@ -208,16 +210,23 @@ if ( $abilities_ready ) {
 
 								$category_abilities = $abilities_by_cat[ $cat_slug ];
 								$enabled_count      = 0;
+								$total_count        = 0;
 
 								foreach ( $category_abilities as $ability ) {
+									// Locked rows have no toggle, so they stay out of the "X/Y on" count like in the JS.
+									if ( $pro_locked && isset( $pro_abilities[ $ability['full_name'] ] ) ) {
+										continue;
+									}
+
+									++$total_count;
+
 									if ( ! isset( $disabled_abilities[ $ability['full_name'] ] ) ) {
 										++$enabled_count;
 									}
 								}
 
-								$all_enabled  = count( $category_abilities ) === $enabled_count;
+								$all_enabled  = $total_count === $enabled_count;
 								$some_enabled = 0 < $enabled_count && ! $all_enabled;
-								$total_count  = count( $category_abilities );
 
 								if ( $all_enabled ) {
 									$count_state = 'is-all';
@@ -287,17 +296,31 @@ if ( $abilities_ready ) {
 
 											<?php foreach ( $category_abilities as $ability ) : ?>
 
-												<?php $enabled = ! isset( $disabled_abilities[ $ability['full_name'] ] ); ?>
+												<?php
+												$enabled    = ! isset( $disabled_abilities[ $ability['full_name'] ] );
+												$is_pro     = isset( $pro_abilities[ $ability['full_name'] ] );
+												$row_locked = $is_pro && $pro_locked;
+												?>
 
-												<li class="pa-mcp-ability">
-													<label class="switch pa-ai-ability-switch">
-														<input type="checkbox" data-ability="<?php echo esc_attr( $ability['full_name'] ); ?>" data-cat="<?php echo esc_attr( $cat_slug ); ?>" aria-label="<?php echo esc_attr( $ability['label'] ); ?>" <?php checked( $enabled ); ?>>
-														<span class="slider round pa-control"></span>
-													</label>
+												<li class="pa-mcp-ability<?php echo $row_locked ? ' pa-mcp-ability-option' : ''; ?>">
+													<?php if ( $row_locked ) : ?>
+														<label class="switch pa-ai-option-switch">
+															<input type="checkbox" pa-element="feature" name="<?php echo esc_attr( 'premium-' . $ability['name'] ); ?>" title="<?php echo esc_attr( $ability['label'] ); ?>" aria-label="<?php echo esc_attr( $ability['label'] ); ?>" disabled>
+															<span class="pro-slider round pa-control"></span>
+														</label>
+													<?php else : ?>
+														<label class="switch pa-ai-ability-switch">
+															<input type="checkbox" data-ability="<?php echo esc_attr( $ability['full_name'] ); ?>" data-cat="<?php echo esc_attr( $cat_slug ); ?>" aria-label="<?php echo esc_attr( $ability['label'] ); ?>" <?php checked( $enabled ); ?>>
+															<span class="slider round pa-control"></span>
+														</label>
+													<?php endif; ?>
 
 													<div class="pa-mcp-ability-content">
 														<div class="pa-mcp-ability-head">
 															<span class="pa-mcp-ability-name"><?php echo esc_html( $ability['label'] ); ?></span>
+															<?php if ( $is_pro ) : ?>
+																<span class="pa-mcp-ability-badge"><?php esc_html_e( 'Pro', 'premium-addons-for-elementor' ); ?></span>
+															<?php endif; ?>
 															<?php if ( $ability['readonly'] ) : ?>
 																<span class="pa-mcp-ability-badge"><?php esc_html_e( 'Read-only', 'premium-addons-for-elementor' ); ?></span>
 															<?php endif; ?>
@@ -310,7 +333,6 @@ if ( $abilities_ready ) {
 
 											<?php if ( 'pa-build' === $cat_slug ) : ?>
 												<?php
-												$pro_locked = ! Helper_Functions::check_papro_version();
 												$pro_slider = ( $pro_locked ? 'pro-' : '' ) . 'slider round pa-control';
 												$tp_status  = $pro_locked ? 'disabled' : checked( 1, ! empty( $abilities_settings['third_party_widgets'] ), false );
 												$dyn_status = $pro_locked ? 'disabled' : checked( 1, ! empty( $abilities_settings['dynamic_widgets'] ), false );

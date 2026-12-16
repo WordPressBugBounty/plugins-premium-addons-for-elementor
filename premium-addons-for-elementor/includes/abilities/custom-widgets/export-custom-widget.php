@@ -49,7 +49,7 @@ class Export_Custom_Widget implements Ability_Handler {
 	public function get_registration_args() {
 		return array(
 			'label'               => __( 'Export Custom Widgets for Copy', 'premium-addons-for-elementor' ),
-			'description'         => __( 'Packages custom widgets so they can be copied to another site.', 'premium-addons-for-elementor' ),
+			'description'         => __( 'Packages custom widgets so they can be copied to another site. Needs Premium Addons Pro.', 'premium-addons-for-elementor' ),
 			'category'            => 'pa-custom-widgets',
 			'input_schema'        => array(
 				'type'                 => 'object',
@@ -129,6 +129,12 @@ class Export_Custom_Widget implements Ability_Handler {
 	 * @return array|\WP_Error
 	 */
 	public function execute( $input = null ) {
+		$pro_block = Helpers::guard_widget_transfer();
+
+		if ( $pro_block ) {
+			return $pro_block;
+		}
+
 		$widget_ids = ! empty( $input['widget_ids'] ) && is_array( $input['widget_ids'] ) ? array_unique( array_map( 'absint', $input['widget_ids'] ) ) : array();
 
 		if ( empty( $widget_ids ) ) {

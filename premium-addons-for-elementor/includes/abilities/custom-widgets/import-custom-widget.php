@@ -41,7 +41,7 @@ class Import_Custom_Widget implements Ability_Handler {
 	public function get_registration_args() {
 		return array(
 			'label'               => __( 'Import Custom Widgets', 'premium-addons-for-elementor' ),
-			'description'         => __( 'Copies custom widgets from another site as unpublished drafts to preview in the editor.', 'premium-addons-for-elementor' ),
+			'description'         => __( 'Copies custom widgets from another site as unpublished drafts to preview in the editor. Needs Premium Addons Pro.', 'premium-addons-for-elementor' ),
 			'category'            => 'pa-custom-widgets',
 			'input_schema'        => array(
 				'type'                 => 'object',
@@ -130,6 +130,12 @@ class Import_Custom_Widget implements Ability_Handler {
 	 * @return array|\WP_Error
 	 */
 	public function execute( $input = null ) {
+		$pro_block = Helpers::guard_widget_transfer();
+
+		if ( $pro_block ) {
+			return $pro_block;
+		}
+
 		$authoring_block = Manager::get_authoring_block();
 
 		if ( $authoring_block ) {

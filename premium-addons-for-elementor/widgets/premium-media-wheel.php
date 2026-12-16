@@ -2688,10 +2688,16 @@ class Premium_Media_Wheel extends Widget_Base {
 
 				$image_id = apply_filters( 'wpml_object_id', $item['media_wheel_img']['id'], 'attachment', true );
 
-				$image_by_id = get_post( $image_id );
+				$image_by_id = $image_id ? get_post( $image_id ) : null;
 
-				if ( $image_by_id && ! empty( $image_by_id->post_title ) ) {
-					$alt = apply_filters( 'pa_media_alt', get_post( $image_id )->post_title );
+				// Only read the title from an attachment the current visitor is allowed to see.
+				$can_read_image = $image_by_id
+					&& 'attachment' === $image_by_id->post_type
+					&& ( is_post_publicly_viewable( $image_by_id ) || current_user_can( 'read_post', $image_by_id->ID ) )
+					&& ! post_password_required( $image_by_id );
+
+				if ( $can_read_image && ! empty( $image_by_id->post_title ) ) {
+					$alt = apply_filters( 'pa_media_alt', $image_by_id->post_title );
 				}
 			}
 

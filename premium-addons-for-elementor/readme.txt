@@ -5,7 +5,7 @@ Donate Link: https://premiumaddons.com/?utm_source=wp-repo&utm_medium=link&utm_c
 Requires at least: 6.6
 Tested Up To: 7.2
 Requires PHP: 7.4
-Stable Tag: 4.11.127
+Stable Tag: 4.11.128
 License: GPL v3.0
 License URI: https://opensource.org/licenses/GPL-3.0
 
@@ -343,6 +343,10 @@ Third-party libraries are included in their original form. Their source code is 
 14. Premium Progress Bar Widget
 
 == Changelog ==
+
+= 4.11.128 - 15/12/2026 =
+
+- Fixed: Improved code security enforcement.
 
 = 4.11.127 - 14/12/2026 =
 

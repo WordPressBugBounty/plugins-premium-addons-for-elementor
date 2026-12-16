@@ -31,6 +31,7 @@ Tool calls succeed but writes fail → the connected WordPress user lacks capabi
 - `premium_addons_not_initialized_widget_source_papro` — third-party widget on a free site; the error includes an upgrade link — relay it, per the PRO boundary rules.
 - `premium_addons_not_initialized_widget_source_switch` — PRO is active but third-party building is off: Premium Addons → AI Abilities → Build → third-party toggle.
 - `premium_addons_not_initialized_dynamic_widgets_papro` — a custom widget that shows site content, on a site without Pro; the error includes an upgrade link — relay it and offer a static alternative. See `part: ["custom-widgets"]`.
+- `premium_addons_not_initialized_widget_transfer_papro` — exporting or importing custom widgets on a site without Pro (either end of the copy); the error includes an upgrade link — relay it, per the PRO boundary rules.
 - `premium_addons_not_initialized_dynamic_widgets_switch` — PRO is active but dynamic custom widgets are off: Premium Addons → AI Abilities → Build → Build dynamic data widgets.
 
 ## Premium Templates (catalog)

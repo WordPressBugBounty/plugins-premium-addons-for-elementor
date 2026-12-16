@@ -44,11 +44,11 @@ class Display_Conditions {
 	private static $instance = null;
 
 	/**
-	 * IDs of condition-gated elements, and their descendants, for the document save in progress.
+	 * Whether the raw page data is being read from inside the post_content filter.
 	 *
-	 * @var array
+	 * @var bool
 	 */
-	private $gated_elements = array();
+	private $reading_plain_text_data = false;
 
 	/**
 	 * Constructor
@@ -65,9 +65,7 @@ class Display_Conditions {
 
 		// Elementor renders every widget into post_content on save, outside the
 		// should_render filters, so gated content would reach excerpts, feeds and search.
-		add_action( 'elementor/document/before_save', array( $this, 'collect_gated_elements' ), 10, 2 );
-		add_filter( 'elementor/widget/render_content', array( $this, 'strip_gated_plain_content' ), 10, 2 );
-		add_action( 'elementor/document/after_save', array( $this, 'reset_gated_elements' ) );
+		add_filter( 'get_post_metadata', array( $this, 'filter_plain_text_data' ), 10, 4 );
 
 		if ( function_exists( 'wp_add_cookie_info' ) ) {
 			add_action( 'init', array( Return_Visitor::class, 'register_cookie_info' ) );
@@ -75,75 +73,101 @@ class Display_Conditions {
 	}
 
 	/**
-	 * Collects condition-gated element IDs before Elementor writes the post_content copy.
+	 * Hands Elementor's post_content and Markdown builders the page data without gated elements.
 	 *
-	 * @since 4.11.118
+	 * Elementor builds the plain-text post_content from the _elementor_data meta
+	 * and calls each widget's render_plain_content(), which some widgets override
+	 * to print their settings directly. Its Markdown output (?format=markdown and
+	 * llms-full.txt) walks the same data with render_markdown(). Neither runs the
+	 * should_render filters. Removing gated elements, and everything inside them,
+	 * from that data keeps their content out of both, for every widget. Only
+	 * Elementor's save_plain_text() switches dynamic tags to the "remove" parsing
+	 * mode, and the Markdown module sets its own render mode, so the data is
+	 * filtered only while one of them runs.
+	 *
+	 * @since 4.11.128
 	 * @access public
 	 *
-	 * @param object $document Elementor document.
-	 * @param array  $data     Document data being saved.
+	 * @param mixed  $value     Short-circuit value, null to read the meta normally.
+	 * @param int    $object_id Post ID.
+	 * @param string $meta_key  Meta key.
+	 * @param bool   $single    Whether a single value was requested.
+	 *
+	 * @return mixed
 	 */
-	public function collect_gated_elements( $document, $data ) {
+	public function filter_plain_text_data( $value, $object_id, $meta_key, $single ) {
 
-		if ( ! empty( $data['elements'] ) ) {
-			$this->walk_gated_elements( $data['elements'] );
+		if ( '_elementor_data' !== $meta_key || null !== $value || $this->reading_plain_text_data ) {
+			return $value;
 		}
+
+		if ( ! class_exists( '\Elementor\Plugin' ) || ! isset( \Elementor\Plugin::$instance->dynamic_tags ) ) {
+			return $value;
+		}
+
+		$is_plain_text = \Elementor\Core\DynamicTags\Manager::MODE_REMOVE === \Elementor\Plugin::$instance->dynamic_tags->get_parsing_mode();
+
+		// Markdown pages and llms-full.txt are cached and served to every visitor.
+		$is_markdown = class_exists( '\Elementor\Modules\MarkdownRender\Module' ) && \Elementor\Modules\MarkdownRender\Module::is_rendering_markdown();
+
+		if ( ! $is_plain_text && ! $is_markdown ) {
+			return $value;
+		}
+
+		$this->reading_plain_text_data = true;
+
+		$data = get_post_meta( $object_id, '_elementor_data', true );
+
+		$this->reading_plain_text_data = false;
+
+		if ( is_string( $data ) && '' !== $data ) {
+			$data = json_decode( $data, true );
+		}
+
+		if ( empty( $data ) || ! is_array( $data ) ) {
+			return $value;
+		}
+
+		$filtered = $this->remove_gated_elements( $data );
+
+		if ( $filtered === $data ) {
+			return $value;
+		}
+
+		$filtered = wp_json_encode( $filtered );
+
+		// get_metadata() returns the first item when a single value is requested.
+		return array( $filtered );
 	}
 
 	/**
-	 * Walks the elements tree, marking gated elements and everything inside them.
+	 * Removes elements with Display Conditions enabled, and everything inside them.
 	 *
-	 * @since 4.11.118
+	 * @since 4.11.128
 	 * @access private
 	 *
 	 * @param array $elements Elements data.
-	 * @param bool  $gated    Whether an ancestor has Display Conditions enabled.
+	 *
+	 * @return array
 	 */
-	private function walk_gated_elements( $elements, $gated = false ) {
+	private function remove_gated_elements( $elements ) {
+
+		$kept = array();
 
 		foreach ( $elements as $element ) {
 
-			$is_gated = $gated || 'yes' === ( $element['settings']['pa_display_conditions_switcher'] ?? '' );
-
-			if ( $is_gated ) {
-				$this->gated_elements[ $element['id'] ] = true;
+			if ( ! is_array( $element ) || 'yes' === ( $element['settings']['pa_display_conditions_switcher'] ?? '' ) ) {
+				continue;
 			}
 
-			if ( ! empty( $element['elements'] ) ) {
-				$this->walk_gated_elements( $element['elements'], $is_gated );
+			if ( ! empty( $element['elements'] ) && is_array( $element['elements'] ) ) {
+				$element['elements'] = $this->remove_gated_elements( $element['elements'] );
 			}
-		}
-	}
 
-	/**
-	 * Leaves gated widgets out of the post_content copy while a document save is in progress.
-	 *
-	 * @since 4.11.118
-	 * @access public
-	 *
-	 * @param string $content Widget markup.
-	 * @param object $widget  Elementor widget.
-	 *
-	 * @return string
-	 */
-	public function strip_gated_plain_content( $content, $widget ) {
-
-		if ( isset( $this->gated_elements[ $widget->get_id() ] ) ) {
-			return '';
+			$kept[] = $element;
 		}
 
-		return $content;
-	}
-
-	/**
-	 * Clears the gated element IDs once the document save is done.
-	 *
-	 * @since 4.11.118
-	 * @access public
-	 */
-	public function reset_gated_elements() {
-
-		$this->gated_elements = array();
+		return $kept;
 	}
 
 	/**

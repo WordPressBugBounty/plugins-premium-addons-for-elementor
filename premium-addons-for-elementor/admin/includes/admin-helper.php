@@ -37,6 +37,13 @@ class Admin_Helper {
 	const OPT_IN_KEYS = array( 'pa_mc_temp', 'premium-ai-abilities' );
 
 	/**
+	 * Abilities that work only with Premium Addons Pro active. Locked in the AI Abilities tab without it.
+	 *
+	 * @since 4.11.128
+	 */
+	const PRO_ABILITIES = array( 'premium-addons/export-custom-widget', 'premium-addons/import-custom-widget' );
+
+	/**
 	 * Admin settings tabs
 	 *
 	 * @var tabs

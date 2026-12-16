@@ -2860,9 +2860,15 @@ class Premium_Grid extends Widget_Base {
 
 				$image_id = apply_filters( 'wpml_object_id', $image['premium_gallery_img']['id'], 'attachment', true );
 
-				$image_by_id = get_post( $image_id );
+				$image_by_id = $image_id ? get_post( $image_id ) : null;
 
-				$alt = $image_by_id ? $this->get_lightbox_title( $image_by_id ) : '';
+				// Only read the lightbox title from an attachment the current visitor is allowed to see.
+				$can_read_image = $image_by_id
+					&& 'attachment' === $image_by_id->post_type
+					&& ( is_post_publicly_viewable( $image_by_id ) || current_user_can( 'read_post', $image_by_id->ID ) )
+					&& ! post_password_required( $image_by_id );
+
+				$alt = $can_read_image ? $this->get_lightbox_title( $image_by_id ) : '';
 
 				$this->add_render_attribute(
 					$key,

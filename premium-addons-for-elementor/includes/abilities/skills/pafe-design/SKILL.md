@@ -96,7 +96,8 @@ A capability is PRO-locked when it needs Premium Addons Pro and Pro isn't active
 - any Pro global or container addon — `premium-addons-list-pa-addons` lists it with `is_pro: true`, `available: false`, `requires: premium-addons-pro`, `upgrade_link` and `demo_url`;
 - a Pro catalog template — `requires_pro_upgrade: true` with an `upgrade_link`;
 - a third-party widget on a free site — `premium_addons_not_initialized_widget_source_papro`;
-- a custom widget that shows site content (posts, products, terms, ACF fields, templates) — `premium_addons_not_initialized_dynamic_widgets_papro`. See `part: ["custom-widgets"]`.
+- a custom widget that shows site content (posts, products, terms, ACF fields, templates) — `premium_addons_not_initialized_dynamic_widgets_papro`. See `part: ["custom-widgets"]`;
+- copying custom widgets between sites (`premium-addons-export-custom-widget`, `premium-addons-import-custom-widget`) — `premium_addons_not_initialized_widget_transfer_papro`, returned by the site that lacks Pro.
 
 When the user's request, or the best-fit widget, effect or template, is PRO-locked:
 

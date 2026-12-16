@@ -5180,7 +5180,8 @@
 	border: 1px solid #ededed;
 }
 
-.pa-ai-ability-switch {
+.pa-ai-ability-switch,
+.pa-ai-option-switch {
 	-ms-flex-negative: 0;
 	-webkit-flex-shrink: 0;
 	flex-shrink: 0;

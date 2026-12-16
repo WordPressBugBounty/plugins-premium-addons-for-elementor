@@ -176,6 +176,33 @@ class Helpers {
 	}
 
 	/**
+	 * Guard: reject exporting or importing custom widgets when Premium Addons Pro is inactive.
+	 *
+	 * Pro active is enough: no switch and no license check.
+	 *
+	 * @since 4.11.128
+	 * @return \WP_Error|null Error when Pro is inactive, null otherwise.
+	 */
+	public static function guard_widget_transfer() {
+
+		if ( Helper_Functions::check_papro_version() ) {
+			return null;
+		}
+
+		$upsell = self::get_pro_upsell();
+
+		return new \WP_Error(
+			'premium_addons_not_initialized_widget_transfer_papro',
+			sprintf(
+				/* translators: %s: upsell sentence with the upgrade URL. */
+				__( 'Exporting and importing custom widgets between sites needs Premium Addons Pro. %s', 'premium-addons-for-elementor' ),
+				$upsell['message']
+			),
+			array_merge( $upsell, array( 'status' => 403 ) )
+		);
+	}
+
+	/**
 	 * Premium Addons Pro purchase URL tagged for the AI abilities surface.
 	 *
 	 * @return string
