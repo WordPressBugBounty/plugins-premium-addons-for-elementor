@@ -51,6 +51,13 @@ class Display_Conditions {
 	private $reading_plain_text_data = false;
 
 	/**
+	 * Whether the raw page data is being read from inside the element cache filter.
+	 *
+	 * @var bool
+	 */
+	private $reading_cache_data = false;
+
+	/**
 	 * Constructor
 	 */
 	public function __construct() {
@@ -67,23 +74,20 @@ class Display_Conditions {
 		// should_render filters, so gated content would reach excerpts, feeds and search.
 		add_filter( 'get_post_metadata', array( $this, 'filter_plain_text_data' ), 10, 4 );
 
+		// Elementor's element cache stores one render of the page for every visitor,
+		// so gated elements must be rendered on each request instead.
+		add_filter( 'elementor/element/is_dynamic_content', array( $this, 'exclude_from_element_cache' ), 10, 2 );
+		add_filter( 'get_post_metadata', array( $this, 'filter_forced_cache_data' ), 10, 4 );
+
 		if ( function_exists( 'wp_add_cookie_info' ) ) {
 			add_action( 'init', array( Return_Visitor::class, 'register_cookie_info' ) );
 		}
 	}
 
 	/**
-	 * Hands Elementor's post_content and Markdown builders the page data without gated elements.
+	 * Removes gated elements from the page data while Elementor builds post_content or Markdown.
 	 *
-	 * Elementor builds the plain-text post_content from the _elementor_data meta
-	 * and calls each widget's render_plain_content(), which some widgets override
-	 * to print their settings directly. Its Markdown output (?format=markdown and
-	 * llms-full.txt) walks the same data with render_markdown(). Neither runs the
-	 * should_render filters. Removing gated elements, and everything inside them,
-	 * from that data keeps their content out of both, for every widget. Only
-	 * Elementor's save_plain_text() switches dynamic tags to the "remove" parsing
-	 * mode, and the Markdown module sets its own render mode, so the data is
-	 * filtered only while one of them runs.
+	 * Neither runs the should_render filters, so gated content would leak into both.
 	 *
 	 * @since 4.11.128
 	 * @access public
@@ -138,6 +142,110 @@ class Display_Conditions {
 
 		// get_metadata() returns the first item when a single value is requested.
 		return array( $filtered );
+	}
+
+	/**
+	 * Keeps gated elements out of Elementor's element cache.
+	 *
+	 * Dynamic elements are rendered on each request, so conditions are checked per visitor.
+	 *
+	 * @since 4.11.129
+	 * @access public
+	 *
+	 * @param bool  $is_dynamic_content Whether the element output is dynamic.
+	 * @param array $raw_data           Element raw data.
+	 *
+	 * @return bool
+	 */
+	public function exclude_from_element_cache( $is_dynamic_content, $raw_data ) {
+
+		if ( 'yes' === ( $raw_data['settings']['pa_display_conditions_switcher'] ?? '' ) ) {
+			return true;
+		}
+
+		return $is_dynamic_content;
+	}
+
+	/**
+	 * Drops the "Active" cache setting from gated widgets on the frontend.
+	 *
+	 * Elementor reads it before the is_dynamic_content filter, so they would still be cached.
+	 *
+	 * @since 4.11.129
+	 * @access public
+	 *
+	 * @param mixed  $value     Short-circuit value, null to read the meta normally.
+	 * @param int    $object_id Post ID.
+	 * @param string $meta_key  Meta key.
+	 * @param bool   $single    Whether a single value was requested.
+	 *
+	 * @return mixed
+	 */
+	public function filter_forced_cache_data( $value, $object_id, $meta_key, $single ) {
+
+		if ( '_elementor_data' !== $meta_key || null !== $value || $this->reading_cache_data || is_admin() ) {
+			return $value;
+		}
+
+		if ( 'disable' === get_option( 'elementor_element_cache_ttl', '' ) ) {
+			return $value;
+		}
+
+		$this->reading_cache_data = true;
+
+		$data = get_post_meta( $object_id, '_elementor_data', true );
+
+		$this->reading_cache_data = false;
+
+		// Cheap check before decoding: both settings must be in the raw JSON.
+		if ( ! is_string( $data ) || false === strpos( $data, '"_element_cache":"no"' ) || false === strpos( $data, '"pa_display_conditions_switcher":"yes"' ) ) {
+			return $value;
+		}
+
+		$data = json_decode( $data, true );
+
+		if ( empty( $data ) || ! is_array( $data ) ) {
+			return $value;
+		}
+
+		$filtered = $this->remove_forced_cache( $data );
+
+		if ( $filtered === $data ) {
+			return $value;
+		}
+
+		// get_metadata() returns the first item when a single value is requested.
+		return array( wp_json_encode( $filtered ) );
+	}
+
+	/**
+	 * Removes the "Active" cache setting from elements with Display Conditions.
+	 *
+	 * @since 4.11.129
+	 * @access private
+	 *
+	 * @param array $elements Elements data.
+	 *
+	 * @return array
+	 */
+	private function remove_forced_cache( $elements ) {
+
+		foreach ( $elements as $index => $element ) {
+
+			if ( ! is_array( $element ) ) {
+				continue;
+			}
+
+			if ( 'yes' === ( $element['settings']['pa_display_conditions_switcher'] ?? '' ) && 'no' === ( $element['settings']['_element_cache'] ?? '' ) ) {
+				unset( $elements[ $index ]['settings']['_element_cache'] );
+			}
+
+			if ( ! empty( $element['elements'] ) && is_array( $element['elements'] ) ) {
+				$elements[ $index ]['elements'] = $this->remove_forced_cache( $element['elements'] );
+			}
+		}
+
+		return $elements;
 	}
 
 	/**
@@ -198,18 +306,6 @@ class Display_Conditions {
 			array(
 				'label' => sprintf( '<i class="pa-extension-icon pa-dash-icon"></i> %s', __( 'Display Conditions', 'premium-addons-for-elementor' ) ),
 				'tab'   => Controls_Manager::TAB_ADVANCED,
-			)
-		);
-
-		$element->add_control(
-			'pa_dc_cache_notice',
-			array(
-				'type'            => Controls_Manager::RAW_HTML,
-				'raw'             => __( 'Please note that you need to <b>deactivate</b> the <a href="https://elementor.com/help/element-caching-help/" style="color: var(--e-a-color-warning);" target="_blank">Element Caching</a> feature to avoid any conflicts', 'premium-addons-for-elementor' ),
-				'content_classes' => 'elementor-panel-alert elementor-panel-alert-warning',
-				'condition'       => array(
-					'pa_display_conditions_switcher' => 'yes',
-				),
 			)
 		);
 

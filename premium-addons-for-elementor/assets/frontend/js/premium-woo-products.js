@@ -117,20 +117,70 @@
 			$elem.find(".premium-woo-product__link").css("opacity", 1);
 		};
 
-		self.handleProductsCarousel = function () {
-			var carousel = $elem.data("woo_carousel");
+		self.getCarouselSettings = function (raw) {
+			var toInt = function (value, fallback) {
+					var parsed = parseInt(value, 10);
+					return parsed > 0 ? parsed : fallback;
+				},
+				toBool = function (value) {
+					return true === value;
+				};
 
-			if (!carousel) return;
-
-			var $products = $elem.find("ul.products");
-
-			carousel["customPaging"] = function () {
-				return '<i class="fas fa-circle"></i>';
+			var settings = {
+				slidesToShow: toInt(raw.slidesToShow, 4),
+				slidesToScroll: toInt(raw.slidesToScroll, 1),
+				autoplaySpeed: toInt(raw.autoplaySpeed, 5000),
+				autoplay: toBool(raw.autoplay),
+				infinite: toBool(raw.infinite),
+				pauseOnHover: toBool(raw.pauseOnHover),
+				speed: toInt(raw.speed, 500),
+				arrows: toBool(raw.arrows),
+				dots: toBool(raw.dots),
+				rtl: toBool(raw.rtl),
+				prevArrow:
+					'<a type="button" data-role="none" class="carousel-arrow carousel-prev" aria-label="Previous" role="button" style=""><i class="fas fa-angle-left" aria-hidden="true"></i></a>',
+				nextArrow:
+					'<a type="button" data-role="none" class="carousel-arrow carousel-next" aria-label="Next" role="button" style=""><i class="fas fa-angle-right" aria-hidden="true"></i></a>',
+				customPaging: function () {
+					return '<i class="fas fa-circle"></i>';
+				},
 			};
 
-			if (carousel.arrowCustomPos) {
-				carousel.appendArrows = $elem.find(".premium-carousel-arrows-wrapper");
+			if (Array.isArray(raw.responsive)) {
+				settings.responsive = [];
+
+				raw.responsive.forEach(function (item) {
+					var breakpoint = item ? toInt(item.breakpoint, 0) : 0,
+						itemSettings = item && item.settings ? item.settings : null;
+
+					if (!breakpoint || !itemSettings) return;
+
+					var slidesToShow = toInt(itemSettings.slidesToShow, 1);
+
+					settings.responsive.push({
+						breakpoint: breakpoint,
+						settings: {
+							slidesToShow: slidesToShow,
+							slidesToScroll: toInt(itemSettings.slidesToScroll, slidesToShow),
+						},
+					});
+				});
 			}
+
+			if (toBool(raw.arrowCustomPos)) {
+				settings.appendArrows = $elem.find(".premium-carousel-arrows-wrapper");
+			}
+
+			return settings;
+		};
+
+		self.handleProductsCarousel = function () {
+			var raw = $elem.data("woo_carousel");
+
+			if (!raw || "object" !== typeof raw) return;
+
+			var carousel = self.getCarouselSettings(raw),
+				$products = $elem.find("ul.products");
 
 			$products.on("init", function (event) {
 				setTimeout(function () {

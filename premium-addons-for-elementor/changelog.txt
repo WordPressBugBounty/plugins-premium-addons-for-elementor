@@ -1,5 +1,9 @@
 == Changelog ==
 
+= 4.11.129 - 16/12/2026 =
+
+- Fixed: Improved code security enforcement.
+
 = 4.11.128 - 15/12/2026 =
 
 - Fixed: Improved code security enforcement.
