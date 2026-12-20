@@ -18,6 +18,7 @@
 [class^="pa-"],
 [class*=" pa-"] {
 	/* use !important to prevent issues with browser extensions that change fonts */
+	/* stylelint-disable-next-line font-family-no-missing-generic-family-keyword */
 	font-family: "pa-elements" !important;
 	speak: none;
 	font-style: normal;
@@ -40,8 +41,7 @@
 */
 
 .elementor-element-wrapper:not(.elementor-element--promotion) [class^="pa-"]::after,
-.elementor-element-wrapper:not(.elementor-element--promotion) [class*="  pa-"]::after,
-.elementor-element-wrapper:not(.elementor-element--promotion) .premium-custom-widget-icon::after {
+.elementor-element-wrapper:not(.elementor-element--promotion) [class*="  pa-"]::after {
 	content: "PA";
 	font-family: "Montserrat", Sans-serif;
 	font-weight: 700;
@@ -291,6 +291,7 @@ html:not([dir="rtl"]) .pa-tiktok-feed:before {
 #elementor-panel__editor__help__link[href^="https://premiumaddons.com/"]::before,
 #elementor-panel__editor__help__link[href*="PLLpZVOYpMtTArB4hrlpSnDJB36D2sdoTv"]::before {
 	content: "\e900";
+	/* stylelint-disable-next-line font-family-no-missing-generic-family-keyword */
 	font-family: "pa-elements" !important;
 	font-size: 20px;
 	font-style: normal;
@@ -602,10 +603,6 @@ html:not([dir="rtl"]) .premium-promotion-pro-btn {
 	overflow: unset !important;
 }
 
-.premium-live-editor-iframe-modal {
-	display: none;
-}
-
 .premium-live-editor-iframe-modal .elementor-templates-modal__header__close {
 	margin-left: 15px;
 }
@@ -796,12 +793,16 @@ html:not([dir="rtl"]) .premium-promotion-pro-btn {
 #pa-paste-area-dialog .dialog-header {
 	-webkit-padding-before: 60px;
 	padding-block-start: 60px;
-	font-size: 30px;
+	font-size: 23px;
+	text-align: center;
+	margin-bottom: 15px;
 }
 #pa-paste-area-dialog .dialog-message {
 	padding: 0 15px 15px;
-	font-size: 15px;
+	font-size: 14px;
 	position: relative;
+	line-height: 1.3;
+	margin-bottom: 10px;
 }
 #pa-paste-area-dialog #pa-paste-area-dialog__input {
 	background: transparent;
@@ -821,6 +822,7 @@ html:not([dir="rtl"]) .premium-promotion-pro-btn {
 }
 #pa-paste-area-dialog .dialog-widget-content {
 	width: 400px;
+	padding: 25px;
 }
 #pa-paste-area-dialog .dialog-widget-content .eicon-loading {
 	display: none;
@@ -830,22 +832,9 @@ html:not([dir="rtl"]) .premium-promotion-pro-btn {
 	-webkit-margin-before: 15px;
 	margin-block-start: 15px;
 }
-#pa-paste-area-dialog .dialog-widget-content {
-	padding: 25px;
-}
 #pa-paste-area-dialog .dialog-close-button {
 	margin-top: 0;
 	z-index: 11;
-}
-#pa-paste-area-dialog .dialog-header {
-	font-size: 23px;
-	text-align: center;
-	margin-bottom: 15px;
-}
-#pa-paste-area-dialog .dialog-message {
-	font-size: 14px;
-	line-height: 1.3;
-	margin-bottom: 10px;
 }
 #pa-paste-area-dialog input#pa-paste-input {
 	background: transparent;
@@ -872,6 +861,7 @@ html:not([dir="rtl"]) .premium-promotion-pro-btn {
 
 #elementor-panel-state-loading {
 	flex-direction: column;
+	background-color: hsla(0, 0%, 100%, 0.8) !important;
 }
 
 .premium-editor-panel-loader {
@@ -889,10 +879,6 @@ html:not([dir="rtl"]) .premium-promotion-pro-btn {
 
 [dir="rtl"] #elementor-try-safe-mode .premium-editor-link {
 	text-align: left !important;
-}
-
-#elementor-panel-state-loading {
-	background-color: hsla(0, 0%, 100%, 0.8) !important;
 }
 
 #elementor-panel-state-loading .eicon-loading {

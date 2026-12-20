@@ -51,9 +51,9 @@ class Get_Design_Guide implements Ability_Handler {
 						'uniqueItems' => true,
 						'items'       => array(
 							'type' => 'string',
-							'enum' => array_keys( Design_Guide::PARTS ),
+							'enum' => array_keys( Design_Guide::get_parts() ),
 						),
-						'description' => __( 'Which parts to return, in the order you want them. Omit for the build workflow alone. Ask for several at once — design-guide rules every design decision, premium-templates covers picking and inserting ready-made catalog sections, widget-selection maps an intent to a widget, global-addons covers effects, page-patterns covers section and page composition, troubleshooting covers connection and rendering failures, custom-widgets covers custom widgets that show site content.', 'premium-addons-for-elementor' ),
+						'description' => __( 'Which parts to return, in the order you want them. Omit for the build workflow alone. Ask for several at once — design-guide rules every design decision, premium-templates covers picking and inserting ready-made catalog sections, widget-selection maps an intent to a widget, global-addons covers effects, page-patterns covers section and page composition, troubleshooting covers connection and rendering failures.', 'premium-addons-for-elementor' ),
 					),
 				),
 			),
@@ -96,7 +96,7 @@ class Get_Design_Guide implements Ability_Handler {
 	 */
 	public function execute( $input = null ) {
 
-		$available = array_keys( Design_Guide::PARTS );
+		$available = array_keys( Design_Guide::get_parts() );
 		$requested = ! empty( $input['part'] ) && is_array( $input['part'] ) ? $input['part'] : array( Design_Guide::DEFAULT_PART );
 		$parts     = array();
 

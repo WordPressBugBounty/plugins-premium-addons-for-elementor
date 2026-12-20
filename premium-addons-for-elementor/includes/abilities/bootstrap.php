@@ -192,12 +192,12 @@ class Bootstrap {
 	/**
 	 * Get category definitions.
 	 *
-	 * Rendered without prefix in the dashboard.
+	 * Rendered without prefix in the dashboard. Premium Addons Pro adds its own through the pa_abilities_categories filter.
 	 *
 	 * @return array
 	 */
 	public static function get_categories() {
-		return array(
+		$categories = array(
 			'pa-discovery'            => array(
 				'label'       => __( 'Discovery', 'premium-addons-for-elementor' ),
 				'description' => __( 'Abilities that read site and content state without changing anything.', 'premium-addons-for-elementor' ),
@@ -230,11 +230,16 @@ class Bootstrap {
 				'label'       => __( 'Premium Templates', 'premium-addons-for-elementor' ),
 				'description' => __( 'Abilities that browse the Premium Templates catalog and insert its ready-made sections into pages.', 'premium-addons-for-elementor' ),
 			),
-			'pa-custom-widgets'       => array(
-				'label'       => __( 'Custom Widgets', 'premium-addons-for-elementor' ),
-				'description' => __( 'Abilities that create, update, publish, and move AI-generated Elementor widgets between sites.', 'premium-addons-for-elementor' ),
-			),
 		);
+
+		/**
+		 * Filters the ability categories.
+		 *
+		 * @since 4.11.130
+		 *
+		 * @param array $categories Category definitions keyed by slug, each with label and description.
+		 */
+		return apply_filters( 'pa_abilities_categories', $categories );
 	}
 
 	/**
@@ -335,7 +340,9 @@ class Bootstrap {
 	 * @return array
 	 */
 	public function get_abilities_catalog() {
-		$hash               = md5( implode( ',', $this->ability_classes() ) . '|' . PREMIUM_ADDONS_VERSION );
+		// Pro registers abilities through pa_abilities_register_handlers, so activating, deactivating or updating it rebuilds the catalog.
+		$pro_version        = defined( 'PREMIUM_PRO_ADDONS_VERSION' ) ? PREMIUM_PRO_ADDONS_VERSION : '';
+		$hash               = md5( implode( ',', $this->ability_classes() ) . '|' . PREMIUM_ADDONS_VERSION . '|' . $pro_version );
 		$catalog            = get_transient( 'pa_ai_abilities_catalog' );
 		$is_current_catalog = is_array( $catalog )
 			&& isset( $catalog['hash'], $catalog['items'] )
@@ -409,14 +416,6 @@ class Bootstrap {
 			Menus\List_Menus::class,
 			Menus\Save_Menu::class,
 			Menus\Configure_Menu_Item::class,
-			CustomWidgets\Create_Custom_Widget::class,
-			CustomWidgets\List_Custom_Widgets::class,
-			CustomWidgets\Get_Custom_Widget::class,
-			CustomWidgets\Update_Custom_Widget::class,
-			CustomWidgets\Rename_Custom_Widget::class,
-			CustomWidgets\Publish_Custom_Widget::class,
-			CustomWidgets\Export_Custom_Widget::class,
-			CustomWidgets\Import_Custom_Widget::class,
 		);
 	}
 

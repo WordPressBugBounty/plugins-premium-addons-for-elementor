@@ -47,7 +47,6 @@ class Design_Guide {
 		'global-addons'     => 'includes/abilities/skills/pafe-design/references/global-addons.md',
 		'page-patterns'     => 'includes/abilities/skills/pafe-design/references/page-patterns.md',
 		'troubleshooting'   => 'includes/abilities/skills/pafe-design/references/troubleshooting.md',
-		'custom-widgets'    => 'includes/abilities/skills/pafe-design/references/custom-widgets.md',
 	);
 
 	/**
@@ -66,6 +65,23 @@ class Design_Guide {
 	 * @var array<string, array|bool>
 	 */
 	private static $guides = array();
+
+	/**
+	 * Get every part with the absolute path of its file.
+	 *
+	 * @since 4.11.130
+	 *
+	 * @return array<string, string> Part name => absolute file path.
+	 */
+	public static function get_parts() {
+		$parts = array();
+
+		foreach ( self::PARTS as $part => $file ) {
+			$parts[ $part ] = PREMIUM_ADDONS_PATH . $file;
+		}
+
+		return apply_filters( 'pa_design_guide_parts', $parts );
+	}
 
 	/**
 	 * Get the design guide as an MCP prompt.
@@ -174,11 +190,13 @@ class Design_Guide {
 
 		self::$guides[ $part ] = false;
 
-		if ( ! isset( self::PARTS[ $part ] ) ) {
+		$parts = self::get_parts();
+
+		if ( ! isset( $parts[ $part ] ) ) {
 			return self::$guides[ $part ];
 		}
 
-		$path = PREMIUM_ADDONS_PATH . self::PARTS[ $part ];
+		$path = $parts[ $part ];
 
 		if ( ! is_readable( $path ) ) {
 			return self::$guides[ $part ];

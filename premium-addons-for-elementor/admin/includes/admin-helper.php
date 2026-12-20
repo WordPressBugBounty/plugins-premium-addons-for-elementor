@@ -8,6 +8,7 @@ namespace PremiumAddons\Admin\Includes;
 use PremiumAddons\Includes\Abilities\Bootstrap;
 use PremiumAddons\Includes\Abilities\Connection_Log;
 use PremiumAddons\Includes\Abilities\OAuth;
+use PremiumAddons\Includes\Abilities\Registry\Ability_Registry;
 use PremiumAddons\Includes\Helper_Functions;
 use PremiumAddons\Includes\Assets_Manager;
 use Elementor\Modules\Usage\Module;
@@ -41,7 +42,16 @@ class Admin_Helper {
 	 *
 	 * @since 4.11.128
 	 */
-	const PRO_ABILITIES = array( 'premium-addons/export-custom-widget', 'premium-addons/import-custom-widget' );
+	const PRO_ABILITIES = array(
+		'premium-addons/create-custom-widget',
+		'premium-addons/list-custom-widgets',
+		'premium-addons/get-custom-widget',
+		'premium-addons/update-custom-widget',
+		'premium-addons/rename-custom-widget',
+		'premium-addons/publish-custom-widget',
+		'premium-addons/export-custom-widget',
+		'premium-addons/import-custom-widget',
+	);
 
 	/**
 	 * Admin settings tabs
@@ -105,7 +115,111 @@ class Admin_Helper {
 	 * @since 4.11.127
 	 * @var array
 	 */
-	private static $ai_ability_options = array( 'third_party_widgets', 'dynamic_widgets' );
+	private static $ai_ability_options = array( 'third_party_widgets' );
+
+	/**
+	 * Get the Pro abilities shown as locked rows when Premium Addons Pro is inactive.
+	 *
+	 * Pro registers these abilities, so without it the catalog has no rows for them.
+	 *
+	 * @since 4.11.130
+	 *
+	 * @return array Catalog-shaped rows, as Ability_Registry::get_abilities_meta() returns them.
+	 */
+	public static function get_locked_pro_abilities() {
+		$abilities = array(
+			'create-custom-widget'  => array( __( 'Create Custom Widget Draft', 'premium-addons-for-elementor' ), __( 'Creates a custom Elementor widget as an unpublished draft to preview in the editor.', 'premium-addons-for-elementor' ), false ),
+			'list-custom-widgets'   => array( __( 'List Custom Widget Drafts', 'premium-addons-for-elementor' ), __( 'Lists custom widgets and their status.', 'premium-addons-for-elementor' ), true ),
+			'get-custom-widget'     => array( __( 'Get Custom Widget Code', 'premium-addons-for-elementor' ), __( 'Gets the code of a custom widget so it can be updated.', 'premium-addons-for-elementor' ), true ),
+			'update-custom-widget'  => array( __( 'Update Custom Widget (Test Revision)', 'premium-addons-for-elementor' ), __( 'Saves a new test revision of a custom widget; the published version stays live until you publish the new one.', 'premium-addons-for-elementor' ), false ),
+			'rename-custom-widget'  => array( __( 'Rename Custom Widget', 'premium-addons-for-elementor' ), __( 'Renames a custom widget on the dashboard and in the Elementor panel right away, with no new revision or publish step.', 'premium-addons-for-elementor' ), false ),
+			'publish-custom-widget' => array( __( 'Publish Custom Widget Revision', 'premium-addons-for-elementor' ), __( 'Publishes a previewed custom widget revision so visitors see it.', 'premium-addons-for-elementor' ), false ),
+			'export-custom-widget'  => array( __( 'Export Custom Widgets for Copy', 'premium-addons-for-elementor' ), __( 'Packages custom widgets so they can be copied to another site.', 'premium-addons-for-elementor' ), false ),
+			'import-custom-widget'  => array( __( 'Import Custom Widgets', 'premium-addons-for-elementor' ), __( 'Copies custom widgets from another site as unpublished drafts to preview in the editor.', 'premium-addons-for-elementor' ), false ),
+		);
+
+		$rows = array();
+
+		foreach ( $abilities as $name => $ability ) {
+			$rows[] = array(
+				'name'        => $name,
+				'full_name'   => Ability_Registry::PREFIX . $name,
+				'label'       => $ability[0],
+				'description' => $ability[1],
+				'category'    => 'pa-custom-widgets',
+				'readonly'    => $ability[2],
+			);
+		}
+
+		return $rows;
+	}
+
+	/**
+	 * Count the saved custom widgets, which need Premium Addons Pro to run.
+	 *
+	 * @since 4.11.130
+	 *
+	 * @return int
+	 */
+	public static function get_custom_widgets_count() {
+		$count = get_transient( 'pa_custom_widgets_count' );
+
+		if ( false === $count ) {
+			// The post type is registered only by Pro, so count with a query rather than wp_count_posts().
+			$query = new \WP_Query(
+				array(
+					'post_type'      => 'pa_custom_widget',
+					'post_status'    => 'any',
+					'posts_per_page' => 1,
+					'fields'         => 'ids',
+				)
+			);
+
+			$count = $query->found_posts;
+
+			set_transient( 'pa_custom_widgets_count', $count, HOUR_IN_SECONDS );
+		}
+
+		return (int) $count;
+	}
+
+	/**
+	 * Whether an active Premium Addons Pro runs custom widgets. Pro versions older than 2.9.71 don't.
+	 *
+	 * @since 4.11.130
+	 *
+	 * @return bool
+	 */
+	public static function pro_runs_custom_widgets() {
+		return class_exists( 'PremiumAddonsPro\Admin\Includes\Custom_Widget_Dashboard' );
+	}
+
+	/**
+	 * Get the category of the locked Pro ability rows.
+	 *
+	 * @since 4.11.130
+	 *
+	 * @return array Category slug => label and description, as Bootstrap::get_categories() returns them.
+	 */
+	public static function get_locked_pro_ability_categories() {
+		return array(
+			'pa-custom-widgets' => array(
+				'label'       => __( 'Custom Widgets', 'premium-addons-for-elementor' ),
+				'description' => __( 'Abilities that create, update, publish, and move AI-generated Elementor widgets between sites.', 'premium-addons-for-elementor' ),
+			),
+		);
+	}
+
+	/**
+	 * Get the Pro-only AI Abilities switch keys.
+	 *
+	 * @since 4.11.130
+	 *
+	 * @return string[]
+	 */
+	private static function get_ai_ability_options() {
+		return apply_filters( 'pa_ai_ability_options', self::$ai_ability_options );
+	}
 
 	/**
 	 * Elements Names
@@ -765,17 +879,30 @@ class Admin_Helper {
 		// after System Info / License.
 		$position = array_search( 'addons', array_keys( self::$tabs ), true ) + 1;
 
+		$ai_tabs = array(
+			'ai-abilities' => array(
+				'id'       => 'ai-abilities',
+				'slug'     => $slug . '#tab=ai-abilities',
+				'title'    => __( 'MCP Config & AI Abilities', 'premium-addons-for-elementor' ),
+				'href'     => '#tab=ai-abilities',
+				'template' => PREMIUM_ADDONS_PATH . 'admin/includes/templates/ai-abilities',
+			),
+		);
+
+		// Up-to-date Pro registers its own AI Widget Builder tab; without it (or with an older Pro) free shows the promotion.
+		if ( ! self::pro_runs_custom_widgets() ) {
+			$ai_tabs['custom-widgets'] = array(
+				'id'       => 'custom-widgets',
+				'slug'     => $slug . '#tab=custom-widgets',
+				'title'    => __( 'AI Widget Builder', 'premium-addons-for-elementor' ),
+				'href'     => '#tab=custom-widgets',
+				'template' => PREMIUM_ADDONS_PATH . 'admin/includes/templates/custom-widgets-promo',
+			);
+		}
+
 		self::$tabs = array_merge(
 			array_slice( self::$tabs, 0, $position, true ),
-			array(
-				'ai-abilities' => array(
-					'id'       => 'ai-abilities',
-					'slug'     => $slug . '#tab=ai-abilities',
-					'title'    => __( 'MCP Config & AI Abilities', 'premium-addons-for-elementor' ),
-					'href'     => '#tab=ai-abilities',
-					'template' => PREMIUM_ADDONS_PATH . 'admin/includes/templates/ai-abilities',
-				),
-			),
+			$ai_tabs,
 			array_slice( self::$tabs, $position, null, true )
 		);
 
@@ -1302,12 +1429,19 @@ class Admin_Helper {
 
 		$clean_disabled = array_values( array_unique( $clean_disabled ) );
 
-		$current  = self::get_ai_abilities_settings();
-		$settings = array( 'disabled_abilities' => $clean_disabled );
+		$current = self::get_ai_abilities_settings();
+		$stored  = get_option( 'pa_ai_abilities', array() );
+		$stored  = is_array( $stored ) ? $stored : array();
+
+		// Keep choices for abilities not registered now, such as Pro's while Pro is inactive.
+		$unregistered_disabled = array_diff( (array) ( $stored['disabled_abilities'] ?? array() ), $abilities_names );
+
+		// Keep keys this save doesn't manage, such as the Pro dynamic_widgets switch while Pro is inactive.
+		$settings = array_merge( $stored, array( 'disabled_abilities' => array_values( array_unique( array_merge( $clean_disabled, $unregistered_disabled ) ) ) ) );
 
 		// Preserve the current value on an ability-only save (or a Pro-inactive
 		// save where the locked switches are never posted).
-		foreach ( self::$ai_ability_options as $option ) {
+		foreach ( self::get_ai_ability_options() as $option ) {
 			$settings[ $option ] = (bool) ( $options[ $option ] ?? $current[ $option ] );
 		}
 
@@ -1358,7 +1492,7 @@ class Admin_Helper {
 		$posted_options = isset( $_POST['options'] ) && is_array( $_POST['options'] ) ? map_deep( wp_unslash( $_POST['options'] ), 'sanitize_text_field' ) : array();
 
 		$options = array();
-		foreach ( self::$ai_ability_options as $option ) {
+		foreach ( self::get_ai_ability_options() as $option ) {
 			if ( isset( $posted_options[ $option ] ) ) {
 				$options[ $option ] = '1' === $posted_options[ $option ];
 			}
@@ -2006,7 +2140,7 @@ class Admin_Helper {
 		self::$ai_abilities_settings = array( 'disabled_abilities' => $disabled );
 
 		// Default-on: a missing key reads as enabled so existing Pro users are unaffected.
-		foreach ( self::$ai_ability_options as $option ) {
+		foreach ( self::get_ai_ability_options() as $option ) {
 			self::$ai_abilities_settings[ $option ] = ! array_key_exists( $option, $stored_settings ) || ! empty( $stored_settings[ $option ] );
 		}
 

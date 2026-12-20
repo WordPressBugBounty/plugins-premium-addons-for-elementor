@@ -9,6 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+use PremiumAddons\Admin\Includes\Admin_Helper;
 use PremiumAddons\Admin\Includes\MCP_Settings;
 use PremiumAddons\Includes\Helper_Functions;
 
@@ -19,6 +20,7 @@ $pawz_ai_cards = array(
 		'desc'   => __( 'No widget fits? AI builds a new one you can preview first.', 'premium-addons-for-elementor' ),
 		'prompt' => __( 'Create a widget that shows a styled code snippet with a copy button.', 'premium-addons-for-elementor' ),
 		'new'    => true,
+		'pro'    => ! Admin_Helper::pro_runs_custom_widgets(),
 	),
 	array(
 		'icon'   => '<rect x="2" y="3" width="20" height="18" rx="3"/><path d="M2 8h20M6 12h7M6 16h4M16 12h2v4h-2z"/>',
@@ -111,12 +113,17 @@ $pawz_logo_svg = array(
 			<div class="pa-wz-ai-card" tabindex="0">
 				<div class="pa-wz-ai-head pa-wz-flex pa-wz-align-items-center pa-wz-justify-content-between">
 					<?php echo wp_kses( '<svg class="pa-wz-ai-icon" viewBox="0 0 24 24" aria-hidden="true">' . $pawz_card['icon'] . '</svg>', $pawz_icon_svg ); ?>
-					<?php if ( ! empty( $pawz_card['new'] ) ) : ?>
+					<?php if ( ! empty( $pawz_card['pro'] ) ) : ?>
+						<span class="pa-wz-ai-new"><?php esc_html_e( 'PRO', 'premium-addons-for-elementor' ); ?></span>
+					<?php elseif ( ! empty( $pawz_card['new'] ) ) : ?>
 						<span class="pa-wz-ai-new"><?php esc_html_e( 'NEW', 'premium-addons-for-elementor' ); ?></span>
 					<?php endif; ?>
 				</div>
 				<h4><?php echo esc_html( $pawz_card['title'] ); ?></h4>
 				<p><?php echo esc_html( $pawz_card['desc'] ); ?></p>
+				<?php if ( ! empty( $pawz_card['pro'] ) ) : ?>
+					<a class="pa-wz-ai-doc-link" href="<?php echo esc_url( Helper_Functions::get_campaign_link( 'https://premiumaddons.com/pro/#get-pa-pro', 'wizard-ai-widget-builder', 'wp-dash', 'get-pro', 'free' ) ); ?>" target="_blank" rel="noopener"><?php esc_html_e( 'Get Premium Addons Pro', 'premium-addons-for-elementor' ); ?></a>
+				<?php endif; ?>
 				<div class="pa-wz-ai-prompt pa-wz-flex pa-wz-flex-d-col">
 					<span class="pa-wz-ai-prompt-label"><?php esc_html_e( 'Try asking', 'premium-addons-for-elementor' ); ?></span>
 					<q><?php echo esc_html( $pawz_card['prompt'] ); ?></q>

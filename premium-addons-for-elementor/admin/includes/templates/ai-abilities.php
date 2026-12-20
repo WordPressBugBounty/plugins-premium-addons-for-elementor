@@ -39,6 +39,11 @@ if ( $abilities_ready ) {
 	$pro_locked         = ! Helper_Functions::check_papro_version();
 	$abilities_by_cat   = array();
 
+	if ( $pro_locked ) {
+		$abilities_list       = array_merge( $abilities_list, Admin_Helper::get_locked_pro_abilities() );
+		$abilities_categories = $abilities_categories + Admin_Helper::get_locked_pro_ability_categories();
+	}
+
 	foreach ( $abilities_list as $ability ) {
 		$abilities_by_cat[ $ability['category'] ][] = $ability;
 	}
@@ -225,6 +230,8 @@ if ( $abilities_ready ) {
 									}
 								}
 
+								// Every row locked (Pro inactive): no count, and the category switch is locked too.
+								$cat_locked   = 0 === $total_count;
 								$all_enabled  = $total_count === $enabled_count;
 								$some_enabled = 0 < $enabled_count && ! $all_enabled;
 
@@ -261,6 +268,12 @@ if ( $abilities_ready ) {
 											<?php endif; ?>
 										</div>
 
+										<?php if ( $cat_locked ) : ?>
+											<label class="switch pa-ai-ability-cat-switch">
+												<input type="checkbox" aria-label="<?php echo esc_attr( $category_toggle ); ?>" disabled>
+												<span class="pro-slider round pa-control"></span>
+											</label>
+										<?php else : ?>
 										<span class="pa-mcp-ability-cat-count <?php echo esc_attr( $count_state ); ?>" data-cat="<?php echo esc_attr( $cat_slug ); ?>">
 											<span aria-hidden="true">
 												<?php
@@ -288,6 +301,7 @@ if ( $abilities_ready ) {
 											<input type="checkbox" data-cat="<?php echo esc_attr( $cat_slug ); ?>" data-indeterminate="<?php echo esc_attr( $some_enabled ? '1' : '0' ); ?>" aria-label="<?php echo esc_attr( $category_toggle ); ?>" <?php checked( $all_enabled ); ?>>
 											<span class="slider round pa-control"></span>
 										</label>
+										<?php endif; ?>
 									</div>
 
 									<div id="<?php echo esc_attr( $panel_id ); ?>" class="pa-mcp-ability-cat-body" hidden>
@@ -335,7 +349,6 @@ if ( $abilities_ready ) {
 												<?php
 												$pro_slider = ( $pro_locked ? 'pro-' : '' ) . 'slider round pa-control';
 												$tp_status  = $pro_locked ? 'disabled' : checked( 1, ! empty( $abilities_settings['third_party_widgets'] ), false );
-												$dyn_status = $pro_locked ? 'disabled' : checked( 1, ! empty( $abilities_settings['dynamic_widgets'] ), false );
 												?>
 												<li class="pa-mcp-ability pa-mcp-ability-option">
 													<label class="switch pa-ai-option-switch">
@@ -351,20 +364,7 @@ if ( $abilities_ready ) {
 														<p class="pa-mcp-ability-desc"><?php esc_html_e( 'Allow AI assistants to insert and edit widgets from Elementor third-party plugins.', 'premium-addons-for-elementor' ); ?></p>
 													</div>
 												</li>
-												<li class="pa-mcp-ability pa-mcp-ability-option">
-													<label class="switch pa-ai-option-switch">
-														<input type="checkbox" data-ai-option="dynamic_widgets" pa-element="feature" name="premium-dynamic-widgets" title="<?php esc_attr_e( 'Build dynamic data widgets', 'premium-addons-for-elementor' ); ?>" aria-label="<?php esc_attr_e( 'Build dynamic data widgets', 'premium-addons-for-elementor' ); ?>" <?php echo esc_attr( $dyn_status ); ?>>
-														<span class="<?php echo esc_attr( $pro_slider ); ?>"></span>
-													</label>
-
-													<div class="pa-mcp-ability-content">
-														<div class="pa-mcp-ability-head">
-															<span class="pa-mcp-ability-name"><?php esc_html_e( 'Build dynamic data widgets', 'premium-addons-for-elementor' ); ?></span>
-															<span class="pa-mcp-ability-badge"><?php esc_html_e( 'Pro', 'premium-addons-for-elementor' ); ?></span>
-														</div>
-														<p class="pa-mcp-ability-desc"><?php esc_html_e( 'Allow AI assistants to build custom widgets that show posts, products, categories and ACF fields.', 'premium-addons-for-elementor' ); ?></p>
-													</div>
-												</li>
+												<?php do_action( 'pa_ai_abilities_build_options', $abilities_settings ); ?>
 											<?php endif; ?>
 
 										</ul>

@@ -45,6 +45,13 @@ class Admin_Notices {
 	private static $notices = null;
 
 	/**
+	 * Notices dismissed per user, in user meta pa_dismissed_notices.
+	 *
+	 * @var string[]
+	 */
+	const PER_USER_NOTICES = array( 'pa-cw-moved-not' );
+
+	/**
 	 * Review-notice state, held in one autoloaded option so the check costs no
 	 * query. '1' means the user opted out for good; any other numeric value is a
 	 * timestamp to stay quiet until; '0' means show it.
@@ -78,10 +85,7 @@ class Admin_Notices {
 
 		add_action( 'wp_ajax_pa_dismiss_admin_notice', array( $this, 'dismiss_admin_notice' ) );
 
-		self::$notices = array(
-			'pa-review',
-			'pa-ai-widget-examples-not',
-		);
+		self::$notices = array_merge( array( 'pa-review' ), self::PER_USER_NOTICES );
 
 		if ( Helper_Functions::check_hide_notifications() ) {
 			return;
@@ -152,7 +156,7 @@ class Admin_Notices {
 			return;
 		}
 
-		$this->get_ai_widget_examples_notice();
+		$this->show_custom_widgets_notice();
 	}
 
 	/**
@@ -341,51 +345,64 @@ class Admin_Notices {
 	}
 
 	/**
-	 * Points admins to the blog post with examples built using AI Widget Builder.
-	 * Admins only, dismissed per user.
+	 * Tells admins that AI Widget Builder moved to Pro, on the main Dashboard. Dismissed per user.
 	 *
-	 * @since 4.11.128
+	 * @since 4.11.130
 	 * @access private
 	 *
 	 * @return void
 	 */
-	private function get_ai_widget_examples_notice() {
+	private function show_custom_widgets_notice() {
 
-		$notice_key = 'pa-ai-widget-examples-not';
+		$screen = get_current_screen();
 
-		if ( ! current_user_can( 'manage_options' ) ) {
+		if ( ! $screen || 'dashboard' !== $screen->id || ! current_user_can( 'manage_options' ) ) {
 			return;
 		}
 
-		if ( self::is_dismissed_by_user( $notice_key ) ) {
+		$premium_cw_notice = self::get_custom_widgets_notice();
+
+		if ( self::is_dismissed_by_user( $premium_cw_notice['key'] ) ) {
 			return;
 		}
 
-		$tier = Admin_Helper::get_license_tier();
-
-		$post_link    = Helper_Functions::get_campaign_link( 'https://premiumaddons.com/custom-elementor-widgets-ai-examples/', 'ai-widget-examples-notification', 'wp-dash', 'ai-widget-examples', $tier );
-		$builder_link = admin_url( 'admin.php?page=premium-addons#tab=custom-widgets' );
-
-		$html  = '<div class="pa-notice-row">';
-		$html .= '<img class="pa-notice-logo" src="' . esc_url( PREMIUM_ADDONS_URL . 'admin/images/pa-logo-symbol.png' ) . '" alt="" width="40" height="40">';
-		$html .= '<div class="pa-notice-text">';
-		$html .= '<span class="pa-notice-desc">' . esc_html__( 'A few examples of what you can create using AI Widget Builder.', 'premium-addons-for-elementor' ) . '</span>';
-		$html .= '</div>';
-		$html .= '<div class="pa-notice-actions">';
-		$html .= '<a class="button button-primary" href="' . esc_url( $post_link ) . '" target="_blank" rel="noopener">' . esc_html__( 'See the Examples', 'premium-addons-for-elementor' ) . '</a>';
-		$html .= '<a class="button" href="' . esc_url( $builder_link ) . '">' . esc_html__( 'Build Your Own', 'premium-addons-for-elementor' ) . '</a>';
-		$html .= '</div>';
-		$html .= '</div>';
+		ob_start();
+		include PREMIUM_ADDONS_PATH . 'admin/includes/templates/custom-widgets-notice.php';
 
 		wp_admin_notice(
-			$html,
+			ob_get_clean(),
 			array(
 				'type'               => 'info',
 				'dismissible'        => true,
 				'paragraph_wrap'     => false,
-				'additional_classes' => array( 'pa-notice', 'pa-ai-widget-examples-notice' ),
-				'attributes'         => array( 'data-notice' => $notice_key ),
+				'additional_classes' => array( 'pa-notice', 'pa-cw-notice' ),
+				'attributes'         => array( 'data-notice' => $premium_cw_notice['key'] ),
 			)
+		);
+	}
+
+	/**
+	 * Gets the AI Widget Builder notice copy.
+	 *
+	 * @since 4.11.130
+	 * @access private
+	 *
+	 * @return array Notice key and copy.
+	 */
+	private static function get_custom_widgets_notice() {
+
+		$title = __( 'Following WordPress guidelines, AI Widget Builder Abilities has been moved to Premium Addons Pro.', 'premium-addons-for-elementor' );
+
+		if ( Helper_Functions::check_papro_version() ) {
+			$title .= ' ' . __( 'Make sure you update Premium Addons Pro to v2.9.71', 'premium-addons-for-elementor' );
+		}
+
+		return array(
+			'key'      => 'pa-cw-moved-not',
+			'title'    => $title,
+			'button'   => __( 'Learn More', 'premium-addons-for-elementor' ),
+			'link'     => Helper_Functions::get_campaign_link( 'https://premiumaddons.com/docs/create-custom-elementor-widgets-with-ai/', 'cw-moved-notification', 'wp-dash', 'ai-widget-builder', Admin_Helper::get_license_tier() ),
+			'external' => true,
 		);
 	}
 
@@ -494,7 +511,7 @@ class Admin_Notices {
 
 		if ( ! empty( $key ) && in_array( $key, self::$notices, true ) ) {
 
-			if ( 'pa-ai-widget-examples-not' === $key ) {
+			if ( in_array( $key, self::PER_USER_NOTICES, true ) ) {
 
 				// Per user: other admins keep seeing it.
 				$uid       = get_current_user_id();
@@ -597,20 +614,6 @@ class Admin_Notices {
 
 		$papro_path = 'premium-addons-pro/premium-addons-pro-for-elementor.php';
 
-		$highlight = false;
-
-		if ( 'pro' === Admin_Helper::get_license_tier() ) {
-
-			$highlight = true;
-			array_unshift(
-				$stories['posts'],
-				array(
-					'title' => 'Upgrade to Premium Addons Pro Lifetime, Pay the Difference & Save 40% Today!',
-					'link'  => Helper_Functions::get_campaign_link( 'https://premiumaddons.com/upgrade-to-premium-addons-pro-lifetime-license/', 'wp-dash', 'bf26-dash-widget', 'bf26' ),
-				)
-			);
-		}
-
 		?>
 			<style>
 				.pa-banners-grid {
@@ -692,7 +695,7 @@ class Admin_Notices {
 				<?php foreach ( $stories['posts'] as $index => $post ) : ?>
 
 					<div class="pa-news-post">
-						<a style="<?php echo 0 === $index && $highlight ? 'color: #93003f' : ''; ?>" target="_blank" href="<?php echo esc_url( $post['link'] ); ?>">
+						<a target="_blank" href="<?php echo esc_url( $post['link'] ); ?>">
 							<?php echo wp_kses_post( $post['title'] ); ?>
 						</a>
 					</div>

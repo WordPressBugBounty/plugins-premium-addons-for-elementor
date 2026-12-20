@@ -186,8 +186,7 @@ class Addons_Integration {
 					color: #e0e1e3 !important;
 				}
 				[class^="pa-"]::after,
-				[class*=" pa-"]::after,
-				.premium-custom-widget-icon::after {
+				[class*=" pa-"]::after {
 					color: #aaa;
                     opacity: 1 !important;
 				}
@@ -212,7 +211,7 @@ class Addons_Integration {
 
 		$badge_text = Helper_Functions::get_badge();
 
-		$dynamic_css = sprintf( '.elementor-element-wrapper:not(.elementor-element--promotion) [class^="pa-"]::after, .elementor-element-wrapper:not(.elementor-element--promotion) [class*="  pa-"]::after, .elementor-element-wrapper:not(.elementor-element--promotion) .premium-custom-widget-icon::after { content: "%s"; }', $badge_text );
+		$dynamic_css = sprintf( '.elementor-element-wrapper:not(.elementor-element--promotion) [class^="pa-"]::after, .elementor-element-wrapper:not(.elementor-element--promotion) [class*="  pa-"]::after { content: "%s"; }', $badge_text );
 
 		wp_add_inline_style( 'pa-editor', $dynamic_css );
 	}
@@ -446,7 +445,7 @@ class Addons_Integration {
 			$control_manager->controls_manager->register( new $premium_tax_filter() );
 		}
 
-		// Custom widgets use the ACF selector too, so it no longer depends on Display Conditions.
+		// Display Conditions and Premium Addons Pro custom widgets use the ACF selector.
 		if ( class_exists( 'ACF' ) ) {
 
 			require_once PREMIUM_ADDONS_PATH . 'includes/controls/premium-acf-selector.php';

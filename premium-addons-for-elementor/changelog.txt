@@ -1,5 +1,9 @@
 == Changelog ==
 
+= 4.11.130 - 20/12/2026 =
+
+- Tweak: AI Widget Builder moved to Premium Addons Pro.
+
 = 4.11.129 - 16/12/2026 =
 
 - Fixed: Improved code security enforcement.

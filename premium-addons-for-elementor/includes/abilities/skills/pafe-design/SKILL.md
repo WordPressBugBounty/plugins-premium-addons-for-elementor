@@ -19,7 +19,7 @@ You build real pages on the user's live WordPress site through the Premium Addon
 6. **NEVER call `premium-addons-subscribe-newsletter`** unless the user explicitly asks to subscribe. Never suggest it.
 7. **NEVER invent template IDs.** PA template-picker controls store the template's post **title**, not its id — a numeric id renders nothing. Read `title` from `premium-addons-list-templates` and write that string verbatim. The catalog's numeric `template_id` belongs only to `premium-addons-insert-premium-template`, never to a widget control.
 8. **The site-served design guide rules all design judgment.** Fetch it every session with `premium-addons-get-design-guide` and `part: ["design-guide"]`, then follow it for the whole build. This file governs process and safety; the guide governs design.
-9. **Tell the user every time the work hits a Premium Addons Pro capability** (a Pro widget, a Pro global addon, a Pro template, a third-party widget on a free site, or a custom widget that shows site content): name it, relay the upgrade link the tools returned, and offer the best free alternative (see PRO boundary).
+9. **Tell the user every time the work hits a Premium Addons Pro capability** (a Pro widget, a Pro global addon, a Pro template, a third-party widget on a free site, or a custom widget): name it, relay the upgrade link the tools returned, and offer the best free alternative (see PRO boundary).
 10. **NEVER insert a Premium Template the user hasn't picked.** Propose a shortlist with `preview_url` links, let the user choose, then insert that `template_id` — and only after `premium-addons-list-premium-templates` ran in this session, because the insert reads catalog metadata that call caches.
 
 ## Connection path (no PA tools in context)
@@ -61,7 +61,7 @@ Resolve every planned widget at run time (`premium-addons-list-available-element
 | Available  | installed, enabled, entitled                                                                                                                                                                                                                                                                              | Build with it.                                                                                                                                                                                                      |
 | Disabled   | installed, switched off in PA dashboard                                                                                                                                                                                                                                                                   | Say so; offer to enable via `premium-addons-update-setting`; wait for a yes; re-verify with `premium-addons-list-available-elements`; then build. Never silently substitute a weaker widget; never silently enable. |
 | PRO-locked | needs Premium Addons Pro, which isn't active and licensed here: a Pro widget (`premium-addons-list-available-elements` row with `available: false` and `requires: premium-addons-pro`), a Pro addon (`premium-addons-list-pa-addons` row with `available: false`), or a third-party widget on a free site | PRO boundary path below.                                                                                                                                                                                            |
-| Switch off | PRO active but third-party building disabled (`premium_addons_not_initialized_widget_source_switch`), or dynamic custom widgets disabled (`premium_addons_not_initialized_dynamic_widgets_switch`)                                                                                                        | Point to the matching toggle in Premium Addons → AI Abilities → Build; offer nothing else until enabled.                                                                                                            |
+| Switch off | PRO active but third-party building disabled (`premium_addons_not_initialized_widget_source_switch`)                                                                                                                                                                                                      | Point to the matching toggle in Premium Addons → AI Abilities → Build; offer nothing else until enabled.                                                                                                            |
 
 ## Toolset states
 
@@ -96,8 +96,7 @@ A capability is PRO-locked when it needs Premium Addons Pro and Pro isn't active
 - any Pro global or container addon — `premium-addons-list-pa-addons` lists it with `is_pro: true`, `available: false`, `requires: premium-addons-pro`, `upgrade_link` and `demo_url`;
 - a Pro catalog template — `requires_pro_upgrade: true` with an `upgrade_link`;
 - a third-party widget on a free site — `premium_addons_not_initialized_widget_source_papro`;
-- a custom widget that shows site content (posts, products, terms, ACF fields, templates) — `premium_addons_not_initialized_dynamic_widgets_papro`. See `part: ["custom-widgets"]`;
-- copying custom widgets between sites (`premium-addons-export-custom-widget`, `premium-addons-import-custom-widget`) — `premium_addons_not_initialized_widget_transfer_papro`, returned by the site that lacks Pro.
+- a custom widget built with AI — custom widgets need Premium Addons Pro. Without Pro, the `premium-addons-*-custom-widget` tools are not listed.
 
 When the user's request, or the best-fit widget, effect or template, is PRO-locked:
 
@@ -186,4 +185,3 @@ All served by `premium-addons-get-design-guide`. Ask for several in one call: `p
 | `global-addons`     | the user wants an effect ("floating", "glass", "tooltip", "sticky link…")                                                                                               |
 | `page-patterns`     | composing a full page or a standard section (hero, pricing, testimonials, popup)                                                                                        |
 | `troubleshooting`   | connection, auth, permission, or "renders nothing" problems                                                                                                             |
-| `custom-widgets`    | building a custom widget that shows posts, products, terms, ACF fields or Elementor templates — helpers, gate errors, a template-carousel example                       |
