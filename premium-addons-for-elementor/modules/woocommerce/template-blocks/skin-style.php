@@ -954,7 +954,7 @@ abstract class Skin_Style {
 
 		?>
 			<div class="premium-woo-load-more">
-				<button class="premium-woo-load-more-btn" data-products="<?php echo esc_attr( $more_products ); ?>" data-order="<?php echo str_replace( array( '[', ']' ), array( '&#91;', '&#93;' ), esc_attr( $orderby ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped with esc_attr(), brackets encoded so do_shortcode can't match. ?>" data-tax="<?php echo str_replace( array( '[', ']' ), array( '&#91;', '&#93;' ), esc_attr( $category ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped with esc_attr(), brackets encoded so do_shortcode can't match. ?>">
+				<button class="premium-woo-load-more-btn" data-products="<?php echo esc_attr( $more_products ); ?>" data-order="<?php echo str_replace( array( '[', ']' ), array( '&#091;', '&#093;' ), esc_attr( $orderby ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped with esc_attr(), brackets encoded so do_shortcode can't match. ?>" data-tax="<?php echo str_replace( array( '[', ']' ), array( '&#091;', '&#093;' ), esc_attr( $category ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped with esc_attr(), brackets encoded so do_shortcode can't match. ?>">
 					<span><?php echo wp_kses_post( $settings['load_more_text'] ); ?></span>
 					<span class="premium-woo-products-num">(<?php echo wp_kses_post( $more_products ); ?>)</span>
 				</button>

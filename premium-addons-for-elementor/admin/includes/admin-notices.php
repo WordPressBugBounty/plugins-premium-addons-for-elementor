@@ -45,13 +45,6 @@ class Admin_Notices {
 	private static $notices = null;
 
 	/**
-	 * Notices dismissed per user, in user meta pa_dismissed_notices.
-	 *
-	 * @var string[]
-	 */
-	const PER_USER_NOTICES = array( 'pa-cw-moved-not' );
-
-	/**
 	 * Review-notice state, held in one autoloaded option so the check costs no
 	 * query. '1' means the user opted out for good; any other numeric value is a
 	 * timestamp to stay quiet until; '0' means show it.
@@ -85,7 +78,7 @@ class Admin_Notices {
 
 		add_action( 'wp_ajax_pa_dismiss_admin_notice', array( $this, 'dismiss_admin_notice' ) );
 
-		self::$notices = array_merge( array( 'pa-review' ), self::PER_USER_NOTICES );
+		self::$notices = array( 'pa-review', 'pa-xmas26-not' );
 
 		if ( Helper_Functions::check_hide_notifications() ) {
 			return;
@@ -156,7 +149,7 @@ class Admin_Notices {
 			return;
 		}
 
-		$this->show_custom_widgets_notice();
+		$this->show_christmas_notice();
 	}
 
 	/**
@@ -345,29 +338,29 @@ class Admin_Notices {
 	}
 
 	/**
-	 * Tells admins that AI Widget Builder moved to Pro, on the main Dashboard. Dismissed per user.
+	 * Shows the Christmas sale on the main Dashboard until it ends. Dismissed per user.
 	 *
-	 * @since 4.11.130
+	 * @since 4.11.131
 	 * @access private
 	 *
 	 * @return void
 	 */
-	private function show_custom_widgets_notice() {
+	private function show_christmas_notice() {
 
 		$screen = get_current_screen();
 
-		if ( ! $screen || 'dashboard' !== $screen->id || ! current_user_can( 'manage_options' ) ) {
+		if ( time() > strtotime( '09:59:00pm 1st January, 2027 UTC' ) || ! $screen || 'dashboard' !== $screen->id || ! current_user_can( 'manage_options' ) ) {
 			return;
 		}
 
-		$premium_cw_notice = self::get_custom_widgets_notice();
+		$premium_xmas_notice = self::get_christmas_notice();
 
-		if ( self::is_dismissed_by_user( $premium_cw_notice['key'] ) ) {
+		if ( ! $premium_xmas_notice || self::is_dismissed_by_user( $premium_xmas_notice['key'] ) ) {
 			return;
 		}
 
 		ob_start();
-		include PREMIUM_ADDONS_PATH . 'admin/includes/templates/custom-widgets-notice.php';
+		include PREMIUM_ADDONS_PATH . 'admin/includes/templates/christmas-notice.php';
 
 		wp_admin_notice(
 			ob_get_clean(),
@@ -375,34 +368,44 @@ class Admin_Notices {
 				'type'               => 'info',
 				'dismissible'        => true,
 				'paragraph_wrap'     => false,
-				'additional_classes' => array( 'pa-notice', 'pa-cw-notice' ),
-				'attributes'         => array( 'data-notice' => $premium_cw_notice['key'] ),
+				'additional_classes' => array( 'pa-notice', 'pa-xmas-notice' ),
+				'attributes'         => array( 'data-notice' => $premium_xmas_notice['key'] ),
 			)
 		);
 	}
 
 	/**
-	 * Gets the AI Widget Builder notice copy.
+	 * Gets the Christmas sale notice copy for the user's license tier.
 	 *
-	 * @since 4.11.130
+	 * @since 4.11.131
 	 * @access private
 	 *
-	 * @return array Notice key and copy.
+	 * @return array|null Notice key and copy, or null for lifetime licenses.
 	 */
-	private static function get_custom_widgets_notice() {
+	private static function get_christmas_notice() {
 
-		$title = __( 'Following WordPress guidelines, AI Widget Builder Abilities has been moved to Premium Addons Pro.', 'premium-addons-for-elementor' );
+		$tier = Admin_Helper::get_license_tier();
 
-		if ( Helper_Functions::check_papro_version() ) {
-			$title .= ' ' . __( 'Make sure you update Premium Addons Pro to v2.9.71', 'premium-addons-for-elementor' );
+		if ( 'lifetime' === $tier ) {
+			return null;
+		}
+
+		if ( 'pro' === $tier ) {
+			return array(
+				'key'    => 'pa-xmas26-not',
+				'title'  => __( 'We\'re celebrating Christmas with the AI Widget Builder in Premium Addons Pro, and 40% off your upgrade to Lifetime!', 'premium-addons-for-elementor' ),
+				'desc'   => __( 'Pay only the difference and never renew again. Sale ends January 1.', 'premium-addons-for-elementor' ),
+				'button' => __( 'Upgrade to Lifetime', 'premium-addons-for-elementor' ),
+				'link'   => Helper_Functions::get_campaign_link( 'https://premiumaddons.com/upgrade-to-premium-addons-pro-lifetime-license/', 'xmas-notification', 'wp-dash', 'xmas26', $tier ),
+			);
 		}
 
 		return array(
-			'key'      => 'pa-cw-moved-not',
-			'title'    => $title,
-			'button'   => __( 'Learn More', 'premium-addons-for-elementor' ),
-			'link'     => Helper_Functions::get_campaign_link( 'https://premiumaddons.com/docs/create-custom-elementor-widgets-with-ai/', 'cw-moved-notification', 'wp-dash', 'ai-widget-builder', Admin_Helper::get_license_tier() ),
-			'external' => true,
+			'key'    => 'pa-xmas26-not',
+			'title'  => __( 'We\'re celebrating Christmas with the AI Widget Builder in Premium Addons Pro, now up to 40% off!', 'premium-addons-for-elementor' ),
+			'desc'   => __( 'Describe the Elementor widget you need and let AI build it for you. Sale ends January 1.', 'premium-addons-for-elementor' ),
+			'button' => __( 'Explore AI Widget Builder', 'premium-addons-for-elementor' ),
+			'link'   => Helper_Functions::get_campaign_link( 'https://premiumaddons.com/elementor-mcp-and-ai-abilities/#ai-widget-builder', 'xmas-notification', 'wp-dash', 'xmas26', $tier ),
 		);
 	}
 
@@ -511,7 +514,7 @@ class Admin_Notices {
 
 		if ( ! empty( $key ) && in_array( $key, self::$notices, true ) ) {
 
-			if ( in_array( $key, self::PER_USER_NOTICES, true ) ) {
+			if ( 'pa-xmas26-not' === $key ) {
 
 				// Per user: other admins keep seeing it.
 				$uid       = get_current_user_id();

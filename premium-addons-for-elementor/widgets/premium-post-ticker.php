@@ -4183,7 +4183,7 @@ class Premium_Post_Ticker extends Widget_Base {
 		);
 
 		if ( $typing_enabled ) {
-			$this->add_render_attribute( 'post-link' . $post_id, 'data-typing', esc_attr( $title ) );
+			$this->add_render_attribute( 'post-link' . $post_id, 'data-typing', str_replace( array( '[', ']' ), array( '&#091;', '&#093;' ), esc_attr( $title ) ) );
 		}
 
 		if ( '' !== $settings['entrance_animation'] ) {
@@ -4205,7 +4205,7 @@ class Premium_Post_Ticker extends Widget_Base {
 				<div>
 					<span <?php $this->print_render_attribute_string( 'author' . $post_id ); ?>>
 						<i class="fa fa-user fa-fw" aria-hidden="true"></i>
-						<?php the_author_posts_link(); ?>
+						<?php echo str_replace( array( '[', ']' ), array( '&#091;', '&#093;' ), get_the_author_posts_link() ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 					</span>
 				</div>
 			<?php endif; ?>
@@ -4213,7 +4213,7 @@ class Premium_Post_Ticker extends Widget_Base {
 			<div>
 				<<?php echo wp_kses_post( $title_tag ); ?> <?php $this->print_render_attribute_string( 'post-title' . $post_id ); ?>>
 					<a <?php $this->print_render_attribute_string( 'post-link' . $post_id ); ?>>
-						<?php echo wp_kses_post( $title ); ?>
+						<?php echo str_replace( array( '[', ']' ), array( '&#091;', '&#093;' ), wp_kses_post( $title ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 					</a>
 				</<?php echo wp_kses_post( $title_tag ); ?>>
 			</div>

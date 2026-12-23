@@ -20,21 +20,25 @@ if ( $total <= 1 ) {
 ?>
 <nav class="premium-woo-products-pagination">
 	<?php
-		echo wp_kses_post(
-			paginate_links(
-				apply_filters(
-					'premium_woo_pagination_args',
-					array( // WPCS: XSS ok.
-						'base'      => $base,
-						'format'    => $format,
-						'add_args'  => false,
-						'current'   => max( 1, $current ),
-						'total'     => $total,
-						'prev_text' => '&larr;',
-						'next_text' => '&rarr;',
-						'type'      => 'list',
-						'end_size'  => 3,
-						'mid_size'  => 3,
+		echo str_replace( // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+			array( '[', ']' ),
+			array( '&#091;', '&#093;' ),
+			wp_kses_post(
+				paginate_links(
+					apply_filters(
+						'premium_woo_pagination_args',
+						array( // WPCS: XSS ok.
+							'base'      => $base,
+							'format'    => $format,
+							'add_args'  => false,
+							'current'   => max( 1, $current ),
+							'total'     => $total,
+							'prev_text' => '&larr;',
+							'next_text' => '&rarr;',
+							'type'      => 'list',
+							'end_size'  => 3,
+							'mid_size'  => 3,
+						)
 					)
 				)
 			)

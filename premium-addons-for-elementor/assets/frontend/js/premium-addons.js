@@ -2080,17 +2080,19 @@
 			$(document).ready(function () {
 				settings.navigation.map(function (item, index) {
 					if (item) {
-						$(item).on("click", function () {
-							var currentActive = $carouselElem
-								.find(".premium-carousel-inner")
-								.slick("slickCurrentSlide");
-
-							if (index !== currentActive) {
-								$carouselElem
+						$(document)
+							.find(item)
+							.on("click", function () {
+								var currentActive = $carouselElem
 									.find(".premium-carousel-inner")
-									.slick("slickGoTo", index);
-							}
-						});
+									.slick("slickCurrentSlide");
+
+								if (index !== currentActive) {
+									$carouselElem
+										.find(".premium-carousel-inner")
+										.slick("slickGoTo", index);
+								}
+							});
 					}
 				});
 

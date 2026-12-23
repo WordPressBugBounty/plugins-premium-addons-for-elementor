@@ -1895,7 +1895,7 @@ class Premium_Contactform extends Widget_Base {
 			<div <?php $this->print_render_attribute_string( 'container' ); ?>>
 				<?php
 				// CF7 refills visitor input on failed non-JS submits; encode brackets so the later do_shortcode pass on the_content can't run it.
-				echo str_replace( array( '[', ']' ), array( '&#91;', '&#93;' ), do_shortcode( '[contact-form-7 id="' . $form_id . '" ]' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- CF7 form markup.
+				echo str_replace( array( '[', ']' ), array( '&#091;', '&#093;' ), do_shortcode( '[contact-form-7 id="' . $form_id . '" ]' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- CF7 form markup.
 				?>
 			</div>
 

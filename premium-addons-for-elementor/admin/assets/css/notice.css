@@ -126,6 +126,18 @@ body.rtl .notice.pa-notice {
 	border-color: #1b2044;
 }
 
+/* Christmas sale notice. Remove with the notice. */
+.pa-xmas-notice .pa-notice-actions .button-primary {
+	background-color: #146b3a;
+	border-color: #146b3a;
+}
+
+.pa-xmas-notice .pa-notice-actions .button-primary:hover,
+.pa-xmas-notice .pa-notice-actions .button-primary:focus {
+	background-color: #0f522c;
+	border-color: #0f522c;
+}
+
 .pa-notice .pa-notice-actions .button:not(.button-primary) {
 	color: #252c59;
 	border-color: #252c59;

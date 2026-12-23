@@ -384,7 +384,7 @@ class Premium_Template_Tags {
 	 * @return string
 	 */
 	private function encode_shortcode_brackets( $text ) {
-		return str_replace( array( '[', ']' ), array( '&#91;', '&#93;' ), $text );
+		return str_replace( array( '[', ']' ), array( '&#091;', '&#093;' ), $text );
 	}
 
 	/**
@@ -469,7 +469,7 @@ class Premium_Template_Tags {
 			$skin = $settings['premium_blog_skin'];
 
 			if ( in_array( $skin, array( 'modern', 'cards' ), true ) ) { ?>
-				<a href="<?php the_permalink(); ?>" target="<?php echo esc_attr( $target ); ?>" aria-label="<?php the_title_attribute(); ?>">
+				<a href="<?php the_permalink(); ?>" target="<?php echo esc_attr( $target ); ?>" aria-label="<?php echo $this->encode_shortcode_brackets( the_title_attribute( array( 'echo' => false ) ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>">
 				<?php
 			}
 
@@ -505,7 +505,7 @@ class Premium_Template_Tags {
 		?>
 		<<?php echo wp_kses_post( $title_tag ); ?> <?php $this->print_render_attribute_string( $key . '_title' ); ?>>
 			<a href="<?php the_permalink(); ?>" target="<?php echo esc_attr( $link_target ); ?>">
-				<?php echo str_replace( array( '[', ']' ), array( '&#91;', '&#93;' ), wp_kses_post( get_the_title() ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped with wp_kses_post(), brackets encoded so do_shortcode can't run shortcodes from the title. ?>
+				<?php echo str_replace( array( '[', ']' ), array( '&#091;', '&#093;' ), wp_kses_post( get_the_title() ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped with wp_kses_post(), brackets encoded so do_shortcode can't run shortcodes from the title. ?>
 			</a>
 		</<?php echo wp_kses_post( $title_tag ); ?>>
 		<?php
@@ -552,7 +552,7 @@ class Premium_Template_Tags {
 			<?php if ( 'yes' === $author_meta ) : ?>
 				<div class="premium-blog-post-author premium-blog-meta-data">
 					<i class="fa fa-user fa-fw" aria-hidden="true"></i>
-					<?php the_author_posts_link(); ?>
+					<?php echo $this->encode_shortcode_brackets( get_the_author_posts_link() ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 				</div>
 			<?php endif; ?>
 
@@ -747,7 +747,7 @@ class Premium_Template_Tags {
 						<?php if ( in_array( $skin, array( 'modern', 'cards' ), true ) ) : ?>
 							<div class="premium-blog-effect-container <?php echo esc_attr( 'premium-blog-' . $post_effect . '-effect' ); ?>">
 								<a class="premium-blog-post-link" href="<?php the_permalink(); ?>" target="<?php echo esc_attr( $target ); ?>">
-									<span class="elementor-screen-only"><?php echo esc_html( get_the_title() ); ?></span>
+									<span class="elementor-screen-only"><?php echo $this->encode_shortcode_brackets( esc_html( get_the_title() ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span>
 								</a>
 								<?php if ( 'squares' === $settings['premium_blog_hover_color_effect'] ) { ?>
 									<div class="premium-blog-squares-square-container"></div>
@@ -756,7 +756,7 @@ class Premium_Template_Tags {
 						<?php else : ?>
 							<div class="premium-blog-thumbnail-overlay">
 								<a class="elementor-icon" href="<?php the_permalink(); ?>" target="<?php echo esc_attr( $target ); ?>">
-									<span class="elementor-screen-only"><?php echo esc_html( get_the_title() ); ?></span>
+									<span class="elementor-screen-only"><?php echo $this->encode_shortcode_brackets( esc_html( get_the_title() ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span>
 								</a>
 							</div>
 
@@ -767,7 +767,7 @@ class Premium_Template_Tags {
 				<?php if ( 'cards' === $skin ) : ?>
 					<?php if ( 'yes' === $settings['premium_blog_author_img_switcher'] ) : ?>
 						<div class="premium-blog-author-thumbnail">
-							<?php echo get_avatar( get_the_author_meta( 'ID' ), 128, '', get_the_author_meta( 'display_name' ) ); ?>
+							<?php echo $this->encode_shortcode_brackets( get_avatar( get_the_author_meta( 'ID' ), 128, '', get_the_author_meta( 'display_name' ) ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 						</div>
 					<?php endif; ?>
 				<?php endif; ?>
@@ -974,7 +974,7 @@ class Premium_Template_Tags {
 
 			?>
 			<nav class="<?php echo esc_attr( $container_class ); ?>" role="navigation" aria-label="<?php echo esc_attr( __( 'Pagination', 'premium-addons-for-elementor' ) ); ?>">
-				<?php echo wp_kses_post( implode( PHP_EOL, $nav_links ) ); ?>
+				<?php echo $this->encode_shortcode_brackets( wp_kses_post( implode( PHP_EOL, $nav_links ) ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 			</nav>
 			<?php
 		}
@@ -1976,7 +1976,7 @@ class Premium_Template_Tags {
 					</div>
 					<div class="premium-smart-listing__thumbnail-overlay">
 						<a class="elementor-icon" href="<?php the_permalink(); ?>" target="<?php echo esc_attr( $target ); ?>">
-							<span class="elementor-screen-only"><?php echo esc_html( get_the_title() ); ?></span>
+							<span class="elementor-screen-only"><?php echo $this->encode_shortcode_brackets( esc_html( get_the_title() ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span>
 						</a>
 					</div>
 				</div>
@@ -2062,7 +2062,7 @@ class Premium_Template_Tags {
 						</div>
 						<div class="premium-smart-listing__thumbnail-overlay">
 							<a class="elementor-icon" href="<?php the_permalink(); ?>" target="<?php echo esc_attr( $target ); ?>">
-								<span class="elementor-screen-only"><?php echo esc_html( get_the_title() ); ?></span>
+								<span class="elementor-screen-only"><?php echo $this->encode_shortcode_brackets( esc_html( get_the_title() ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span>
 							</a>
 						</div>
 					</div>
