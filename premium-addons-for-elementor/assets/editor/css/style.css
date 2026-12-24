@@ -454,7 +454,9 @@ html:not([dir="rtl"]) .pa-tiktok-feed:before {
 	content: "\e93d";
 }
 
-.pa-pro-site-logo:before {
+/* pa-pro-site-logo stays for Pro's own Site Logo widget (old Pro, or a licence that is not valid). */
+.pa-pro-site-logo:before,
+.pa-site-logo:before {
 	content: "\e93e";
 }
 

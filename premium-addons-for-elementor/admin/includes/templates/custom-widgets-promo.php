@@ -99,9 +99,9 @@ $premium_cw_allowed_icons   = array(
 								<li>
 									<?php
 									printf(
-										/* translators: %s: link to the MCP Config & AI Abilities tab. */
+										/* translators: %s: link to the MCP & AI Abilities tab. */
 										esc_html__( 'Connect your AI assistant from the %s tab.', 'premium-addons-for-elementor' ),
-										'<a href="#tab=ai-abilities">' . esc_html__( 'MCP Config & AI Abilities', 'premium-addons-for-elementor' ) . '</a>'
+										'<a href="#tab=ai-abilities">' . esc_html__( 'MCP & AI Abilities', 'premium-addons-for-elementor' ) . '</a>'
 									);
 									?>
 								</li>

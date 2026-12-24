@@ -416,6 +416,10 @@ class Bootstrap {
 			Menus\List_Menus::class,
 			Menus\Save_Menu::class,
 			Menus\Configure_Menu_Item::class,
+			HeaderFooter\List_Headers_Footers::class,
+			HeaderFooter\Create_Header_Footer::class,
+			HeaderFooter\Set_Header_Footer_Rules::class,
+			HeaderFooter\Set_Header_Footer_Status::class,
 		);
 	}
 

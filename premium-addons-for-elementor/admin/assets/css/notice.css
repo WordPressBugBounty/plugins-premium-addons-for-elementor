@@ -199,3 +199,16 @@ body.rtl .notice.pa-notice {
 		width: 100%;
 	}
 }
+
+#adminmenu .pa-menu-new {
+	display: inline-block;
+	margin-inline-start: 2px;
+	padding: 0 4px;
+	border-radius: 10px;
+	background: #f0c14b;
+	color: #1d2327;
+	font-size: 8px;
+	font-weight: 600;
+	line-height: 13px;
+	vertical-align: middle;
+}

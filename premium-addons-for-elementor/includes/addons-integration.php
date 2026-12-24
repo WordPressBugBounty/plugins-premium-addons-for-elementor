@@ -7,6 +7,7 @@ namespace PremiumAddons\Includes;
 
 use PremiumAddons\Admin\Includes\Admin_Helper;
 use PremiumAddons\Includes\Helpers\AJAX_Helper;
+use PremiumAddons\Modules\Header_Footer\Module as Header_Footer;
 use PremiumAddons\Modules\Woocommerce\Module as Woocommerce;
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -132,15 +133,20 @@ class Addons_Integration {
 			true
 		);
 
-		wp_localize_script(
-			'pa-controls-handlers',
-			'PremiumSettings',
-			array(
-				'ajaxurl'      => esc_url( admin_url( 'admin-ajax.php' ) ),
-				'nonce'        => wp_create_nonce( 'pa-blog-widget-nonce' ),
-				'upgrade_link' => Helper_Functions::get_campaign_link( 'https://premiumaddons.com/pro/', '', 'wp-editor', 'get-pro' ),
-			)
+		$settings = array(
+			'ajaxurl'      => esc_url( admin_url( 'admin-ajax.php' ) ),
+			'nonce'        => wp_create_nonce( 'pa-blog-widget-nonce' ),
+			'upgrade_link' => Helper_Functions::get_campaign_link( 'https://premiumaddons.com/pro/', '', 'wp-editor', 'get-pro' ),
 		);
+
+		/**
+		 * Filters the settings the editor's control handlers read as PremiumSettings.
+		 *
+		 * @param array $settings Settings by key.
+		 */
+		$settings = apply_filters( 'pa_editor_controls_settings', $settings );
+
+		wp_localize_script( 'pa-controls-handlers', 'PremiumSettings', $settings );
 
 		$data = array(
 			'ajaxurl' => esc_url( admin_url( 'admin-ajax.php' ) ),
@@ -335,6 +341,10 @@ class Addons_Integration {
 				continue;
 			}
 
+			if ( 'premium-site-logo' === $key && Helper_Functions::is_site_logo_owned_by_pro() ) {
+				continue;
+			}
+
 			$this->load_widget_files( $class );
 
 			$widgets_manager->register( new $class() );
@@ -478,6 +488,10 @@ class Addons_Integration {
 		Extras\Live_Editor::get_instance();
 
 		Extras\Angie_Integration::get_instance();
+
+		if ( Header_Footer::is_supported() ) {
+			Header_Footer::get_instance();
+		}
 
 		if ( self::$modules['premium-equal-height'] ) {
 			\PremiumAddons\Addons\Equal_Height::get_instance();

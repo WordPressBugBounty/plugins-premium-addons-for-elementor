@@ -1,0 +1,201 @@
+{
+	"version": "0.4",
+	"type": "pa-footer",
+	"page_settings": [],
+	"content": [
+		{
+			"id": "",
+			"elType": "container",
+			"isInner": false,
+			"settings": {
+				"flex_direction": "column",
+				"flex_align_items": "flex-start",
+				"padding": {
+					"unit": "px",
+					"top": "32",
+					"right": "24",
+					"bottom": "32",
+					"left": "24",
+					"isLinked": false
+				}
+			},
+			"elements": [
+				{
+					"id": "",
+					"elType": "widget",
+					"widgetType": "pa-logo-placeholder",
+					"settings": [],
+					"elements": []
+				},
+				{
+					"id": "",
+					"elType": "container",
+					"isInner": true,
+					"settings": {
+						"flex_direction": "row",
+						"flex_direction_mobile": "column",
+						"flex_justify_content": "space-between",
+						"content_width": "full",
+						"padding": {
+							"unit": "px",
+							"top": "0",
+							"right": "0",
+							"bottom": "0",
+							"left": "0",
+							"isLinked": true
+						}
+					},
+					"elements": [
+						{
+							"id": "",
+							"elType": "widget",
+							"widgetType": "premium-icon-list",
+							"settings": {
+								"list": [
+									{
+										"_id": "11c0ffe",
+										"list_title": "pa-link-about",
+										"show_icon": "",
+										"show_list_link": "yes",
+										"link_select": "url",
+										"link": {
+											"url": "pa-home-url",
+											"is_external": "",
+											"nofollow": "",
+											"custom_attributes": ""
+										}
+									},
+									{
+										"_id": "12c0ffe",
+										"list_title": "pa-link-services",
+										"show_icon": "",
+										"show_list_link": "yes",
+										"link_select": "url",
+										"link": {
+											"url": "pa-home-url",
+											"is_external": "",
+											"nofollow": "",
+											"custom_attributes": ""
+										}
+									},
+									{
+										"_id": "13c0ffe",
+										"list_title": "pa-link-contact",
+										"show_icon": "",
+										"show_list_link": "yes",
+										"link_select": "url",
+										"link": {
+											"url": "pa-home-url",
+											"is_external": "",
+											"nofollow": "",
+											"custom_attributes": ""
+										}
+									}
+								]
+							},
+							"elements": []
+						},
+						{
+							"id": "",
+							"elType": "widget",
+							"widgetType": "premium-icon-list",
+							"settings": {
+								"list": [
+									{
+										"_id": "21c0ffe",
+										"list_title": "pa-link-blog",
+										"show_icon": "",
+										"show_list_link": "yes",
+										"link_select": "url",
+										"link": {
+											"url": "pa-home-url",
+											"is_external": "",
+											"nofollow": "",
+											"custom_attributes": ""
+										}
+									},
+									{
+										"_id": "22c0ffe",
+										"list_title": "pa-link-faq",
+										"show_icon": "",
+										"show_list_link": "yes",
+										"link_select": "url",
+										"link": {
+											"url": "pa-home-url",
+											"is_external": "",
+											"nofollow": "",
+											"custom_attributes": ""
+										}
+									},
+									{
+										"_id": "23c0ffe",
+										"list_title": "pa-link-support",
+										"show_icon": "",
+										"show_list_link": "yes",
+										"link_select": "url",
+										"link": {
+											"url": "pa-home-url",
+											"is_external": "",
+											"nofollow": "",
+											"custom_attributes": ""
+										}
+									}
+								]
+							},
+							"elements": []
+						},
+						{
+							"id": "",
+							"elType": "widget",
+							"widgetType": "premium-icon-list",
+							"settings": {
+								"list": [
+									{
+										"_id": "31c0ffe",
+										"list_title": "pa-link-privacy",
+										"show_icon": "",
+										"show_list_link": "yes",
+										"link_select": "url",
+										"link": {
+											"url": "pa-home-url",
+											"is_external": "",
+											"nofollow": "",
+											"custom_attributes": ""
+										}
+									},
+									{
+										"_id": "32c0ffe",
+										"list_title": "pa-link-terms",
+										"show_icon": "",
+										"show_list_link": "yes",
+										"link_select": "url",
+										"link": {
+											"url": "pa-home-url",
+											"is_external": "",
+											"nofollow": "",
+											"custom_attributes": ""
+										}
+									},
+									{
+										"_id": "33c0ffe",
+										"list_title": "pa-link-cookies",
+										"show_icon": "",
+										"show_list_link": "yes",
+										"link_select": "url",
+										"link": {
+											"url": "pa-home-url",
+											"is_external": "",
+											"nofollow": "",
+											"custom_attributes": ""
+										}
+									}
+								]
+							},
+							"elements": []
+						}
+					]
+				}
+			]
+		}
+	]
+}

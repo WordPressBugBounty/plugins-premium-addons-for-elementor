@@ -1,5 +1,11 @@
 == Changelog ==
 
+= 4.11.132 - 24/12/2026 =
+
+- New: Theme Builder to create headers and footers with Elementor, with ready-made layouts, display conditions and header effects. Requires Elementor 3.27.0 or newer.
+- New: AI abilities to create, list and publish headers and footers and set where they show.
+- New: Site Logo widget is now available in the free version.
+
 = 4.11.131 - 23/12/2026 =
 
 - Fixed: Improved code security enforcement.

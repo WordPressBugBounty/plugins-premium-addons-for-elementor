@@ -1,0 +1,39 @@
+{
+	"version": "0.4",
+	"type": "pa-footer",
+	"page_settings": [],
+	"content": [
+		{
+			"id": "",
+			"elType": "container",
+			"isInner": false,
+			"settings": {
+				"flex_direction": "column",
+				"flex_align_items": "center"
+			},
+			"elements": [
+				{
+					"id": "",
+					"elType": "widget",
+					"widgetType": "pa-logo-placeholder",
+					"settings": [],
+					"elements": []
+				},
+				{
+					"id": "",
+					"elType": "widget",
+					"widgetType": "premium-nav-menu",
+					"settings": [],
+					"elements": []
+				},
+				{
+					"id": "",
+					"elType": "widget",
+					"widgetType": "social-icons",
+					"settings": [],
+					"elements": []
+				}
+			]
+		}
+	]
+}

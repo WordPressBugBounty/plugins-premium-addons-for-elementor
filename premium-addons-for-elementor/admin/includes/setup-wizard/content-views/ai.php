@@ -155,7 +155,7 @@ $pawz_logo_svg = array(
 				printf(
 					/* translators: 1: dashboard tab name, 2: demo page link. */
 					wp_kses( __( '<b>Free.</b> Set it up anytime from %1$s. %2$s', 'premium-addons-for-elementor' ), array( 'b' => array() ) ),
-					'<b>' . esc_html__( 'Premium Addons', 'premium-addons-for-elementor' ) . ' &rarr; ' . esc_html__( 'MCP Config & AI Abilities', 'premium-addons-for-elementor' ) . '</b>',
+					'<b>' . esc_html__( 'Premium Addons', 'premium-addons-for-elementor' ) . ' &rarr; ' . esc_html__( 'MCP & AI Abilities', 'premium-addons-for-elementor' ) . '</b>',
 					'<a class="pa-wz-ai-doc-link" href="' . esc_url( Helper_Functions::get_campaign_link( 'https://premiumaddons.com/elementor-mcp-and-ai-abilities/', 'abilities-demo', 'wp-dash', 'wizard' ) ) . '" target="_blank" rel="noopener">' . esc_html__( 'See real examples', 'premium-addons-for-elementor' ) . '</a>'
 				);
 				?>

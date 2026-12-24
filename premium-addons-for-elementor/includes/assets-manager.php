@@ -9,6 +9,7 @@ use Elementor\Plugin;
 use PremiumAddons\Includes\Helper_Functions;
 use PremiumAddons\Admin\Includes\Admin_Helper;
 use PremiumAddons\Admin\Includes\Admin_Bar;
+use PremiumAddons\Modules\Header_Footer\Frontend\Preview as Header_Footer_Preview;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -23,6 +24,11 @@ class Assets_Manager {
 	 * Assets Key.
 	 */
 	const ASSETS_KEY = '_pa_widget_elements';
+
+	/**
+	 * Option holding the plugin that renders the Site Logo widget: `free` or `pro`.
+	 */
+	const SITE_LOGO_OWNER_KEY = 'pa_site_logo_owner';
 
 	/**
 	 * Class Instance.
@@ -109,6 +115,58 @@ class Assets_Manager {
 
 		add_action( 'elementor/frontend/after_register_styles', array( $this, 'register_frontend_styles' ) );
 		add_action( 'elementor/frontend/after_register_scripts', array( $this, 'register_frontend_scripts' ) );
+
+		add_action( 'elementor/init', array( $this, 'clear_assets_on_site_logo_owner_change' ) );
+	}
+
+	/**
+	 * Clear Assets On Site Logo Owner Change.
+	 *
+	 * Free and Pro load different stylesheets for the logo. Elementor keeps the handles a page
+	 * rendered with in its `_elementor_page_assets` meta, and the dynamic `pafe-{ID}` files keep
+	 * the CSS they were built with, so after Pro is activated, deactivated or its licence changes,
+	 * pages would load the old owner's files until each one is saved again.
+	 *
+	 * With no owner stored yet, it also turns the widget on for sites that have never had it unlocked.
+	 *
+	 * @since 4.11.132
+	 * @access public
+	 */
+	public function clear_assets_on_site_logo_owner_change() {
+
+		$owner        = Helper_Functions::is_site_logo_owned_by_pro() ? 'pro' : 'free';
+		$stored_owner = get_option( self::SITE_LOGO_OWNER_KEY );
+
+		if ( $owner === $stored_owner ) {
+			return;
+		}
+
+		update_option( self::SITE_LOGO_OWNER_KEY, $owner, true );
+
+		if ( false === $stored_owner ) {
+			self::enable_site_logo_on_free_sites();
+		}
+
+		// Nothing stored means Free has just gained the widget: until now, a site with Pro rendered Pro's logo.
+		if ( false !== $stored_owner || ( 'free' === $owner && Helper_Functions::check_papro_version() ) ) {
+			self::clear_dynamic_assets();
+		}
+	}
+
+	/**
+	 * Enable Site Logo On Free Sites.
+	 *
+	 * The widget's switch was locked while it was Pro-only, so settings saved without Pro
+	 * store it as off, which was never the user's choice.
+	 *
+	 * @since 4.11.132
+	 * @access private
+	 */
+	private static function enable_site_logo_on_free_sites() {
+
+		if ( ! Helper_Functions::check_papro_version() && false !== get_option( 'pa_save_settings' ) ) {
+			Admin_Helper::update_elements_settings( array( 'premium-site-logo' => true ) );
+		}
 	}
 
 	/**
@@ -707,6 +765,11 @@ class Assets_Manager {
 			)
 		);
 
+		// The logo ships its own CSS, so a page whose only PA widget is the logo doesn't load common.css.
+		// With another free widget on the page common.css still loads, and its default `.premium-svg-drawer`
+		// stroke reaches a Draw SVG logo that sets no stroke color or width, as it did when Pro owned the logo.
+		$free_elements = array_diff( $free_elements, array( 'premium-site-logo' ) );
+
 		$has_free = array_intersect( $post_elements, $free_elements ) ? true : false;
 
 		return $has_free;
@@ -735,6 +798,11 @@ class Assets_Manager {
 			if ( isset( $element['name'] ) ) {
 				$pro_names[] = $element['name'];
 			}
+		}
+
+		// Pro's own widget renders Pro's markup, so it keeps Pro's logo CSS.
+		if ( Helper_Functions::is_site_logo_owned_by_pro() ) {
+			$pro_names[] = 'premium-site-logo';
 		}
 
 		return $pro_names;
@@ -960,7 +1028,8 @@ class Assets_Manager {
 		return (
 			Plugin::instance()->editor->is_edit_mode() ||
 			Plugin::instance()->preview->is_preview_mode() ||
-			is_preview()
+			is_preview() ||
+			0 !== Header_Footer_Preview::get_item_id() // A draft header or footer has no CSS file of its own.
 		);
 	}
 
@@ -1146,6 +1215,16 @@ class Assets_Manager {
 			wp_register_style(
 				'premium-addons',
 				PREMIUM_ADDONS_URL . 'assets/frontend/' . $dir . '/premium-addons' . $suffix . '.css',
+				array(),
+				PREMIUM_ADDONS_VERSION,
+				'all'
+			);
+
+			// Kept out of the bundle: a header logo is often the only PA widget on a page.
+			// With dynamic assets on, the logo CSS is joined into the page's own file instead.
+			wp_register_style(
+				'pa-site-logo',
+				PREMIUM_ADDONS_URL . 'assets/frontend/' . $dir . '/premium-site-logo' . $suffix . '.css',
 				array(),
 				PREMIUM_ADDONS_VERSION,
 				'all'

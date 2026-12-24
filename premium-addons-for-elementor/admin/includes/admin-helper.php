@@ -883,7 +883,7 @@ class Admin_Helper {
 			'ai-abilities' => array(
 				'id'       => 'ai-abilities',
 				'slug'     => $slug . '#tab=ai-abilities',
-				'title'    => __( 'MCP Config & AI Abilities', 'premium-addons-for-elementor' ),
+				'title'    => __( 'MCP & AI Abilities', 'premium-addons-for-elementor' ),
 				'href'     => '#tab=ai-abilities',
 				'template' => PREMIUM_ADDONS_PATH . 'admin/includes/templates/ai-abilities',
 			),
@@ -922,6 +922,22 @@ class Admin_Helper {
 	}
 
 	/**
+	 * Appends the "New" badge to a submenu title. Styled in notice.css.
+	 *
+	 * @since 4.11.132
+	 *
+	 * @param string $title Plain submenu title.
+	 * @return string
+	 */
+	public static function add_new_badge( $title ) {
+		return sprintf(
+			'%s <span class="pa-menu-new">%s</span>',
+			esc_html( $title ),
+			esc_html__( 'New', 'premium-addons-for-elementor' )
+		);
+	}
+
+	/**
 	 * Add Menu Tabs
 	 *
 	 * Create Submenu Page
@@ -950,11 +966,14 @@ class Admin_Helper {
 
 		foreach ( self::$tabs as $tab ) {
 
+			// Matched by id so the badge also covers the tab Pro registers.
+			$menu_title = 'custom-widgets' === $tab['id'] ? self::add_new_badge( $tab['title'] ) : $tab['title'];
+
 			call_user_func(
 				'add_submenu_page',
 				self::$page_slug,
 				$tab['title'],
-				$tab['title'],
+				$menu_title,
 				'manage_options',
 				$tab['slug'],
 				'__return_null'
@@ -2426,9 +2445,17 @@ class Admin_Helper {
 	 */
 	public static function get_unused_element_keys() {
 
+		/**
+		 * Filters the widget names Elementor's usage data doesn't report, so they are not turned off as unused.
+		 *
+		 * @param string[] $widget_names Widget names in use.
+		 */
+		$unreported_names = apply_filters( 'pa_used_widget_names', array() );
+
 		$unused_names = array_diff(
 			self::get_pa_elements_names(),
-			array_keys( self::get_used_widgets() )
+			array_keys( self::get_used_widgets() ),
+			$unreported_names
 		);
 
 		$keys = array();

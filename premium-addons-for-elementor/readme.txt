@@ -5,7 +5,7 @@ Donate Link: https://premiumaddons.com/?utm_source=wp-repo&utm_medium=link&utm_c
 Requires at least: 6.6
 Tested Up To: 7.2
 Requires PHP: 7.4
-Stable Tag: 4.11.131
+Stable Tag: 4.11.132
 License: GPL v3.0
 License URI: https://opensource.org/licenses/GPL-3.0
 
@@ -38,6 +38,16 @@ https://www.youtube.com/watch?v=f1XB6s3TsV4
 ### Build custom widgets with AI (Premium Addons Pro)
 Need a widget no plugin has yet? With [Premium Addons PRO](https://premiumaddons.com/pro/?utm_source=wp-repo&utm_medium=link&utm_campaign=readme&utm_content=ai-widget-builder-pro) active, describe it, and Claude, ChatGPT or any connected AI agent builds a custom Elementor widget for you, with its own content and style controls, no coding needed. Every new widget starts as a test draft you preview in the Elementor editor, and goes live only after you approve publishing it. Manage your widgets from Premium Addons > AI Widget Builder: check their status, turn them off or delete them. [How to Create Custom Elementor Widgets with AI](https://premiumaddons.com/docs/create-custom-elementor-widgets-with-ai/?utm_source=wp-repo&utm_medium=link&utm_campaign=readme&utm_content=ai-widget-builder)
 
+### Elementor Theme Builder: Header & Footer Builder
+Build your site's header and footer in Elementor, then pick the pages each one appears on. They take the place of your theme's header and footer, with no child theme or code. You need Elementor 3.27.0 or newer.
+
+- Start from a ready-made layout that picks up your site's logo, menu, colors and fonts
+- Show or hide a header or footer on the whole site, the homepage, blog, search results, 404 page, post types, archives, taxonomies, or pages and posts you choose
+- Make your header sticky, transparent or shrinking
+- Preview a draft on a real page before you publish it
+- Duplicate a header or footer, or translate it with WPML or Polylang
+- Ask a connected AI agent to create and publish one through Premium Addons MCP
+
 ### Elementor Mega Menu & Mobile Menu Builder
 Build responsive navigation menus and mega menus with four layouts, Elementor templates inside dropdowns, badges, icons and dozens of style options. Pair it with the Mobile Menu widget for an off-canvas mobile navigation in a few clicks. [Mega Menu Demo](https://premiumaddons.com/elementor-mega-menu-widget/?utm_source=wp-repo&utm_medium=link&utm_campaign=readme&utm_content=mega-menu) | [Mobile Menu Demo](https://premiumaddons.com/elementor-mobile-menu-widget/?utm_source=wp-repo&utm_medium=link&utm_campaign=readme&utm_content=mobile-menu)
 
@@ -65,6 +75,7 @@ Browse, preview and insert container blocks and full landing page templates from
 - OAuth or Application Password connection for 15 AI clients, plus Angie
 - Modular and lightweight, loads only the elements you use
 - Carousel and Advanced Media Carousel Widgets
+- Theme Builder for headers and footers
 - Mega Menu and Mobile Menu Builder
 - WooCommerce Widgets Bundle (Products, Categories, Mini Cart, Woo CTA, Woo Display Conditions)
 - Magazine Widgets Bundle (Smart Post Listing, Elementor Blog Widget, News Ticker, Weather, World Clock, Tags Cloud, Recent Posts Notification)
@@ -115,7 +126,7 @@ From [5-star reviews on WordPress.org](https://wordpress.org/support/plugin/prem
 * [**Dual Heading Widget**](https://premiumaddons.com/elementor-dual-heading-widget/?utm_source=wp-repo&utm_medium=link&utm_campaign=readme&utm_content=dual-heading) *(FREE)*: Create a headline with 2 different unique styles.
 
 ### Image & Video Widgets
-* [**Site Logo Widget**](https://premiumaddons.com/elementor-site-logo-widget/?utm_source=wp-repo&utm_medium=link&utm_campaign=readme&utm_content=site-logo) *(PRO)*: Logo from an image, SVG or Lottie animation with many options.
+* [**Site Logo Widget**](https://premiumaddons.com/elementor-site-logo-widget/?utm_source=wp-repo&utm_medium=link&utm_campaign=readme&utm_content=site-logo) *(FREE)*: Logo from an image, SVG or Lottie animation with many options.
 * [**Media Gallery Widget**](https://premiumaddons.com/elementor-grid-widget/?utm_source=wp-repo&utm_medium=link&utm_campaign=readme&utm_content=media-gallery) *(FREE)*: Customizable image galleries and portfolios.
 * [**Advanced Media Carousel Widget**](https://premiumaddons.com/elementor-advanced-carousel-widget/?utm_source=wp-repo&utm_medium=link&utm_campaign=readme&utm_content=advanced-media-carousel) *(FREE)*: Carousel of images, videos or Elementor templates.
 * [**Image Scroll Widget**](https://premiumaddons.com/elementor-image-scroll-widget/?utm_source=wp-repo&utm_medium=link&utm_campaign=readme&utm_content=image-scroll) *(FREE)*: Allows you to represent your images in a brand new yet attractive way.
@@ -343,6 +354,12 @@ Third-party libraries are included in their original form. Their source code is 
 14. Premium Progress Bar Widget
 
 == Changelog ==
+
+= 4.11.132 - 24/12/2026 =
+
+- New: Theme Builder to create headers and footers with Elementor, with ready-made layouts, display conditions and header effects. Requires Elementor 3.27.0 or newer.
+- New: AI abilities to create, list and publish headers and footers and set where they show.
+- New: Site Logo widget is now available in the free version.
 
 = 4.11.131 - 23/12/2026 =
 

@@ -32,6 +32,7 @@ $class_map = array(
 	'premium-pricing-table'    => 'PremiumAddons\Widgets\Premium_Pricing_Table',
 	'premium-progressbar'      => 'PremiumAddons\Widgets\Premium_Progressbar',
 	'premium-search-form'      => 'PremiumAddons\Widgets\Premium_Search_Form',
+	'premium-site-logo'        => 'PremiumAddons\Widgets\Premium_Site_Logo',
 	'premium-svg-drawer'       => 'PremiumAddons\Widgets\Premium_SVG_Drawer',
 	'premium-tcloud'           => 'PremiumAddons\Widgets\Premium_Tcloud',
 	'premium-testimonials'     => 'PremiumAddons\Widgets\Premium_Testimonials',

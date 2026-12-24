@@ -1,0 +1,40 @@
+{
+	"version": "0.4",
+	"type": "pa-header",
+	"page_settings": [],
+	"content": [
+		{
+			"id": "",
+			"elType": "container",
+			"isInner": false,
+			"settings": {
+				"flex_direction": "column",
+				"flex_align_items": "center",
+				"padding": {
+					"unit": "px",
+					"top": "16",
+					"right": "24",
+					"bottom": "16",
+					"left": "24",
+					"isLinked": false
+				}
+			},
+			"elements": [
+				{
+					"id": "",
+					"elType": "widget",
+					"widgetType": "pa-logo-placeholder",
+					"settings": [],
+					"elements": []
+				},
+				{
+					"id": "",
+					"elType": "widget",
+					"widgetType": "premium-nav-menu",
+					"settings": [],
+					"elements": []
+				}
+			]
+		}
+	]
+}

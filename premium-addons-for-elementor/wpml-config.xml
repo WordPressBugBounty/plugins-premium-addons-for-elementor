@@ -419,4 +419,11 @@
             </fields>
         </widget>
     </elementor-widgets>
+    <custom-types>
+        <custom-type translate="1">pa_header_footer</custom-type>
+    </custom-types>
+    <custom-fields>
+        <custom-field action="ignore">_pa_header_footer_rules</custom-field>
+        <custom-field action="ignore">_pa_header_footer_placed_at</custom-field>
+    </custom-fields>
 </wpml-config>

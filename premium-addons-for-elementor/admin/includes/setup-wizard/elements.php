@@ -163,12 +163,11 @@ if ( ! defined( 'ABSPATH' ) ) {
 			'title'    => __( 'Navigation and Carousel Widgets', 'premium-addons-for-elementor' ),
 			'elements' => array(
 				array(
-					'key'    => 'premium-site-logo',
-					'name'   => 'premium-site-logo',
-					'title'  => __( 'Site Logo', 'premium-addons-for-elementor' ),
-					'demo'   => Helper_Functions::get_campaign_link( 'https://premiumaddons.com/elementor-site-logo-widget/', 'logo', 'wp-dash', 'wizard' ),
-					'is_pro' => true,
-					'icon'   => 'pa-pro-site-logo',
+					'key'         => 'premium-site-logo',
+					'name'        => 'premium-site-logo',
+					'title'       => __( 'Site Logo', 'premium-addons-for-elementor' ),
+					'demo'        => Helper_Functions::get_campaign_link( 'https://premiumaddons.com/elementor-site-logo-widget/', 'logo', 'wp-dash', 'wizard' ),
+					'is_freemium' => true,
 				),
 				array(
 					'key'         => 'premium-nav-menu',

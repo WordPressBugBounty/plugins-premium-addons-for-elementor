@@ -6,6 +6,7 @@
 namespace PremiumAddons\Includes;
 
 use PremiumAddons\Admin\Includes\Admin_Notices;
+use PremiumAddons\Modules\Header_Footer\Items\Item_Index;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit; // Exit if accessed directly.
@@ -113,6 +114,8 @@ if ( ! class_exists( 'PA_Core' ) ) {
 		 */
 		public function handle_activation() {
 
+			Item_Index::rebuild();
+
 			if ( get_option( 'pa_install_time' ) ) {
 				return;
 			}
@@ -181,12 +184,28 @@ if ( ! class_exists( 'PA_Core' ) ) {
 
 				foreach ( $site_ids as $site_id ) {
 					switch_to_blog( $site_id ); // phpcs:ignore WordPressVIPMinimum.Functions.RestrictedFunctions.switch_to_blog_switch_to_blog -- only the database context is needed to drop per-site tables and options.
-					self::uninstall_oauth();
+					self::uninstall_site();
 					restore_current_blog();
 				}
 			} else {
-				self::uninstall_oauth();
+				self::uninstall_site();
 			}
+		}
+
+		/**
+		 * Remove the current site's own data. On multisite this runs once per site.
+		 *
+		 * @since 4.11.132
+		 * @access private
+		 *
+		 * @return void
+		 */
+		private static function uninstall_site() {
+
+			self::uninstall_oauth();
+			self::uninstall_header_footer();
+
+			delete_option( Assets_Manager::SITE_LOGO_OWNER_KEY );
 		}
 
 		/**
@@ -212,6 +231,19 @@ if ( ! class_exists( 'PA_Core' ) ) {
 			delete_option( Abilities\OAuth\Store::DB_VERSION_OPTION );
 
 			wp_clear_scheduled_hook( Abilities\OAuth\Bootstrap::CRON_HOOK );
+		}
+
+		/**
+		 * Remove the current site's Header & Footer Builder option. Its items are
+		 * kept, like Elementor keeps its templates, so they return on reinstall.
+		 *
+		 * @access private
+		 *
+		 * @return void
+		 */
+		private static function uninstall_header_footer() {
+
+			delete_option( Item_Index::OPTION );
 		}
 
 		/**

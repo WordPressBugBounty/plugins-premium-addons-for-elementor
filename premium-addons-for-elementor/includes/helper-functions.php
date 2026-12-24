@@ -49,6 +49,11 @@ class Helper_Functions {
 	);
 
 	/**
+	 * The first Pro version that leaves the Site Logo widget to Free.
+	 */
+	private const SITE_LOGO_PRO_MIN = '2.9.72';
+
+	/**
 	 * Theme
 	 *
 	 * @var theme
@@ -740,6 +745,25 @@ class Helper_Functions {
 	 */
 	public static function check_papro_version() {
 		return defined( 'PREMIUM_PRO_ADDONS_VERSION' );
+	}
+
+	/**
+	 * Whether Pro keeps its own Site Logo widget: an old Pro, or a Pro whose licence is not active.
+	 *
+	 * The licence is read from Pro's option, not the `pa_license_info` transient: the transient
+	 * expires, and the owner would switch from one request to the next.
+	 *
+	 * @since 4.11.132
+	 * @access public
+	 *
+	 * @return bool
+	 */
+	public static function is_site_logo_owned_by_pro() {
+
+		static $owned_by_pro = null;
+
+		return $owned_by_pro ??= self::check_papro_version()
+			&& ( version_compare( PREMIUM_PRO_ADDONS_VERSION, self::SITE_LOGO_PRO_MIN, '<' ) || 'valid' !== get_option( 'papro_license_status' ) );
 	}
 
 	/**
@@ -2149,12 +2173,14 @@ class Helper_Functions {
 	 * custom_svg controls to prevent Stored XSS (CVE-2026-4790).
 	 *
 	 * @since 4.11.71
+	 * @since 4.11.132 Added `$extra_tags`.
 	 * @access public
 	 *
-	 * @param string $svg Raw SVG input.
+	 * @param string $svg        Raw SVG input.
+	 * @param array  $extra_tags Optional. Tags and attributes allowed on top of the default list, in the wp_kses() format.
 	 * @return string Sanitized SVG string.
 	 */
-	public static function sanitize_svg( $svg ) {
+	public static function sanitize_svg( $svg, $extra_tags = array() ) {
 
 		$allowed_tags = array(
 			'svg'      => array(
@@ -2345,7 +2371,7 @@ class Helper_Functions {
 
 		add_filter( 'safe_style_css', $allow_svg_css );
 
-		$sanitized = wp_kses( $svg, $allowed_tags );
+		$sanitized = wp_kses( $svg, array_merge_recursive( $allowed_tags, $extra_tags ) );
 
 		remove_filter( 'safe_style_css', $allow_svg_css );
 

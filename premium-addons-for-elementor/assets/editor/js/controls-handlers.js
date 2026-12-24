@@ -117,6 +117,36 @@
 
 	elementor.channels.editor.on("section:activated", onSectionActivate);
 
+	// The Site Identity route exists only after Site Settings is open.
+	elementor.channels.editor.on("pa:siteLogo:change", function () {
+		Promise.resolve($e.run("panel/global/open")).then(function () {
+			$e.route("panel/global/settings-site-identity");
+		});
+	});
+
+	// The editor re-renders one Site Logo at a time, so the server can't see that another
+	// logo of the same SVG file already holds its id. As on the frontend, the first one keeps it.
+	elementor.on("preview:loaded", function () {
+		elementor.$preview[0].contentWindow.elementorFrontend.hooks.addAction(
+			"frontend/element_ready/premium-site-logo.default",
+			function ($scope) {
+				var svgWrapper = $scope.find(".premium-logo-svg[id]")[0];
+
+				if (!svgWrapper) {
+					return;
+				}
+
+				var sameIdWrappers = svgWrapper.ownerDocument.querySelectorAll(
+					'.premium-logo-svg[id="' + svgWrapper.id + '"]',
+				);
+
+				for (var i = 1; i < sameIdWrappers.length; i++) {
+					sameIdWrappers[i].removeAttribute("id");
+				}
+			},
+		);
+	});
+
 	var selectOptions = elementor.modules.controls.Select2.extend({
 		isUpdated: false,
 
@@ -300,6 +330,111 @@
 	});
 
 	elementor.addControlView("premium-post-filter", filterOptions);
+
+	// Names of chosen pages and terms by place and ID, shared by every row, so a re-rendered row keeps showing them.
+	var headerFooterTitles = {};
+
+	var headerFooterSearch = elementor.modules.controls.Select2.extend({
+		// The page has no template for this control: it would be a copy of this one.
+		getTemplate: function () {
+			return Marionette.TemplateCache.get(
+				"#tmpl-elementor-control-select2-content",
+			);
+		},
+
+		initialize: function () {
+			elementor.modules.controls.Select2.prototype.initialize.apply(
+				this,
+				arguments,
+			);
+			this.listenTo(
+				this.container.settings,
+				"change:place",
+				this.onPlaceChange,
+			);
+		},
+
+		getPlace: function () {
+			return this.container.settings.get("place");
+		},
+
+		getPlaceTitles: function () {
+			var place = this.getPlace();
+
+			headerFooterTitles[place] = headerFooterTitles[place] || {};
+
+			return headerFooterTitles[place];
+		},
+
+		onBeforeRender: function () {
+			$.extend(true, headerFooterTitles, this.model.get("place_titles"));
+			this.model.set("options", this.getPlaceTitles());
+		},
+
+		onRender: function () {
+			var self = this;
+
+			elementor.modules.controls.Select2.prototype.onRender.apply(
+				this,
+				arguments,
+			);
+
+			this.ui.select.on("select2:select", function (event) {
+				self.getPlaceTitles()[event.params.data.id] = event.params.data.text;
+			});
+		},
+
+		// Chosen IDs belong to the old place's post type or taxonomy.
+		onPlaceChange: function () {
+			this.setValue([]);
+			this.render();
+		},
+
+		getSelect2Options: function () {
+			var self = this,
+				settings = PremiumSettings.header_footer;
+
+			return $.extend(
+				elementor.modules.controls.Select2.prototype.getSelect2Options.apply(
+					this,
+					arguments,
+				),
+				{
+					ajax: {
+						url: PremiumSettings.ajaxurl,
+						type: "POST",
+						dataType: "json",
+						delay: 250,
+						data: function (params) {
+							var place = self.getPlace().split(settings.place_separator);
+
+							return {
+								action: settings.action,
+								security: settings.nonce,
+								type: place[0],
+								subtype: place[1] || "",
+								search: params.term || "",
+								page: params.page || 1,
+							};
+						},
+						processResults: function (response) {
+							return {
+								results: response.data.items.map(function (item) {
+									return {
+										id: String(item.id),
+										text: item.title || "#" + item.id,
+									};
+								}),
+								pagination: { more: response.data.more },
+							};
+						},
+					},
+				},
+			);
+		},
+	});
+
+	elementor.addControlView("premium-header-footer-search", headerFooterSearch);
 
 	var taxOptions = elementor.modules.controls.Select.extend({
 		isUpdated: false,
