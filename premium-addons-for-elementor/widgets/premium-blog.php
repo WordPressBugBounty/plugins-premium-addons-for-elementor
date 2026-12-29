@@ -3485,7 +3485,7 @@ class Premium_Blog extends Widget_Base {
 					?>
 						<li>
 							<a href="javascript:;" <?php $this->print_render_attribute_string( $key ); ?> data-filter="<?php echo esc_attr( $filter->slug ); ?>">
-								<?php echo wp_kses_post( $filter->name ); ?>
+								<?php echo Blog_Helper::encode_shortcode_brackets( wp_kses_post( $filter->name ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 							</a>
 						</li>
 				<?php } ?>

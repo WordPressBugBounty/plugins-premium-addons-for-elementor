@@ -22,6 +22,7 @@ use Elementor\Core\Kits\Documents\Tabs\Global_Typography;
 
 // Premium Addons Classes.
 use PremiumAddons\Includes\Helper_Functions;
+use PremiumAddons\Includes\Premium_Template_Tags;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit; // If this file is called directly, abort.
@@ -1212,7 +1213,7 @@ class Woo_Categories extends Widget_Base {
 		}
 
 		if ( 'yes' === $settings['individual_style'] ) {
-			$cats_repeater = $settings['categories_repeater'];
+			$cats_repeater = $settings['categories_repeater'] ?? array();
 			$class         = isset( $cats_repeater[ $index ] ) ? 'elementor-repeater-item-' . $cats_repeater[ $index ]['_id'] : '';
 
 			$this->add_render_attribute( 'content_wrap' . $index, 'class', $class );
@@ -1221,7 +1222,7 @@ class Woo_Categories extends Widget_Base {
 		?>
 			<div <?php $this->print_render_attribute_string( 'content_wrap' . $index ); ?>>
 				<<?php echo wp_kses_post( $text_tag ); ?> class="woocommerce-loop-category__title">
-					<span><?php echo wp_kses_post( $category->name ); ?></span>
+					<span><?php echo Premium_Template_Tags::encode_shortcode_brackets( wp_kses_post( $category->name ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span>
 					<?php
 
 					if ( 'yes' === $settings['show_count'] && 'next' === $settings['count_position'] && $category->count > 0 ) {

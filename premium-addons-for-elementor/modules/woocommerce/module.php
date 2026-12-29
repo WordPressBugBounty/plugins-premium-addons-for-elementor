@@ -12,6 +12,7 @@ namespace PremiumAddons\Modules\Woocommerce;
 
 use PremiumAddons\Admin\Includes\Admin_Helper;
 use PremiumAddons\Includes\Module_Base;
+use PremiumAddons\Includes\Premium_Template_Tags;
 use PremiumAddons\Modules\Woocommerce\Modules\Products_Module;
 use PremiumAddons\Modules\Woocommerce\Modules\CTA_Module;
 use PremiumAddons\Modules\Woocommerce\Modules\categories_Module;
@@ -255,7 +256,7 @@ class Module extends Module_Base {
 				if ( $product_categories ) {
 					list( $parent_cat ) = explode( '&', $product_categories );
 
-					echo esc_html( $parent_cat );
+					echo Premium_Template_Tags::encode_shortcode_brackets( esc_html( $parent_cat ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 				}
 				?>
 			</span>

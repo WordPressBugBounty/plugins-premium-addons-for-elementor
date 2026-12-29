@@ -5,17 +5,17 @@ Donate Link: https://premiumaddons.com/?utm_source=wp-repo&utm_medium=link&utm_c
 Requires at least: 6.6
 Tested Up To: 7.2
 Requires PHP: 7.4
-Stable Tag: 4.11.132
+Stable Tag: 4.11.133
 License: GPL v3.0
 License URI: https://opensource.org/licenses/GPL-3.0
 
-90+ Elementor widgets & addons, 600+ templates, Mega Menu, WooCommerce, Display Conditions. The only Elementor addon AI agents can fully build with.
+90+ Elementor widgets & addons, 600+ templates, Header & Footer Builder, and AI abilities that let Claude, ChatGPT or any MCP client build pages.
 
 == Description ==
 
 Build faster in [Elementor](https://wordpress.org/plugins/elementor/) with 90+ Elementor widgets and addons, 600+ ready-made Elementor templates, without writing code. Premium Addons powers 600,000+ websites with the Elementor carousel, mega menu, blog posts list and slider, WooCommerce widgets, display conditions, AJAX search, testimonials, pricing tables and much more.
 
-It is also the only Elementor addon built for AI agents. Connect Claude, ChatGPT, Cursor, Elementor's Angie or any MCP (Model Context Protocol) client and let it build pages on your real site, insert and customize every Premium Addons widget and addon, and pull sections from the templates library. You connect it with one click over OAuth and never touch an API key. And when the widget you need doesn't exist yet, your AI agent builds it for you: describe it, preview it, publish it. If you can describe it, you can build it.
+Premium Addons has been optimized for AI agents. Connect Claude, ChatGPT, Cursor, Elementor's Angie or any MCP (Model Context Protocol) client and let it build pages on your real site, insert and customize every Premium Addons widget and addon, and pull sections from the templates library. You connect it with one click over OAuth and never touch an API key. And when the widget you need doesn't exist yet, your AI agent builds it for you: describe it, preview it, publish it. If you can describe it, you can build it.
 
 [**Check Elementor Widgets & Addons Demo Pages**](https://premiumaddons.com/?utm_source=wp-repo&utm_medium=link&utm_campaign=readme&utm_content=demos) | [**Watch AI Agents Build Elementor Pages**](https://premiumaddons.com/elementor-mcp-and-ai-abilities/?utm_source=wp-repo&utm_medium=link&utm_campaign=readme&utm_content=ai)
 
@@ -354,6 +354,10 @@ Third-party libraries are included in their original form. Their source code is 
 14. Premium Progress Bar Widget
 
 == Changelog ==
+
+= 4.11.133 - 29/12/2026 =
+
+- Fixed: Improved code security enforcement.
 
 = 4.11.132 - 24/12/2026 =
 

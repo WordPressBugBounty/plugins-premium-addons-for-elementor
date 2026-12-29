@@ -2408,7 +2408,7 @@ class Helper_Functions {
 
 		$names = wp_list_pluck( $terms, 'name' );
 
-		return implode( ', ', $names );
+		return Premium_Template_Tags::encode_shortcode_brackets( implode( ', ', $names ) );
 	}
 
 	/**

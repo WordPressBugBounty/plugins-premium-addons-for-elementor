@@ -2,6 +2,7 @@
 	var PremiumModalBoxHandler = function ($scope, $) {
 		var $modalElem = $scope.find(".premium-modal-box-container"),
 			settings = $modalElem.data("settings"),
+			$ownModal = $modalElem.first().children(".premium-modal-box-modal"),
 			$modal = $modalElem.find(".premium-modal-box-modal-dialog"),
 			id = $scope.data("id"),
 			isDismissible = $scope.hasClass("premium-modal-dismissible-yes");
@@ -59,12 +60,12 @@
 		if ("pageload" === settings.trigger) {
 			$(document).ready(function () {
 				setTimeout(function () {
-					$modalElem.find(".premium-modal-box-modal").modal(modalOptions);
+					$ownModal.modal(modalOptions);
 				}, settings.delay * 1000);
 			});
 		} else if ("exit" === settings.trigger || settings.show_on_exit) {
 			if (elementorFrontend.config.user && !settings.show_on_exit) {
-				$modalElem.find(".premium-modal-box-modal").modal(modalOptions);
+				$ownModal.modal(modalOptions);
 			} else {
 				if (!localStorage.getItem("paModal" + id)) {
 					var isTriggered = false;
@@ -72,12 +73,10 @@
 					elementorFrontend.elements.$window.on("mouseleave", function (e) {
 						if (!isTriggered && e.clientY <= 0) {
 							isTriggered = true;
-							$modalElem.find(".premium-modal-box-modal").modal(modalOptions);
-							$modalElem
-								.find(".premium-modal-box-modal")
-								.on("hidden.bs.modal", function () {
-									localStorage.setItem("paModal" + id, true);
-								});
+							$ownModal.modal(modalOptions);
+							$ownModal.on("hidden.bs.modal", function () {
+								localStorage.setItem("paModal" + id, true);
+							});
 						}
 					});
 				}

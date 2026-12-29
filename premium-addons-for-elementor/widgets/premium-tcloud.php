@@ -1081,7 +1081,7 @@ class Premium_Tcloud extends Widget_Base {
 					'class'       => 'premium-tcloud-term-link',
 					'data-weight' => $weight,
 					'href'        => $link,
-					'title'       => $full_name,
+					'title'       => Blog_Helper::encode_shortcode_brackets( $full_name ),
 					'target'      => $target,
 				)
 			);
@@ -1208,7 +1208,9 @@ class Premium_Tcloud extends Widget_Base {
 
 		$id = $this->get_id();
 
-		$words_array = 'custom' === $settings['source'] ? $this->get_custom_words( $settings ) : $this->get_term_words( $settings );
+		$is_custom = 'custom' === $settings['source'];
+
+		$words_array = $is_custom ? $this->get_custom_words( $settings ) : $this->get_term_words( $settings );
 
 		if ( in_array( $settings['words_order'], array( 'shape', 'sphere' ), true ) && ! empty( $settings['text_transform'] ) ) {
 			foreach ( $words_array as $index => $word ) {
@@ -1220,6 +1222,8 @@ class Premium_Tcloud extends Widget_Base {
 			'wordsArr' => $words_array,
 		);
 
+		$chart_data = wp_json_encode( $chart_settings );
+
 		$this->add_render_attribute(
 			'container',
 			array(
@@ -1227,7 +1231,7 @@ class Premium_Tcloud extends Widget_Base {
 					'premium-tcloud-container',
 					'premium-tcloud-' . $settings['words_order'],
 				),
-				'data-chart' => wp_json_encode( $chart_settings ),
+				'data-chart' => $is_custom ? $chart_data : Blog_Helper::encode_shortcode_brackets( $chart_data ),
 			)
 		);
 
@@ -1284,7 +1288,7 @@ class Premium_Tcloud extends Widget_Base {
 								<div <?php $this->print_render_attribute_string( 'term-wrap-' . $index ); ?>>
 
 									<span <?php $this->print_render_attribute_string( 'term' ); ?>>
-										<a <?php $this->print_render_attribute_string( 'term-link-' . $index ); ?>><?php echo wp_kses_post( $word[0] ); ?><?php if ( 'terms' === $settings['source'] && in_array( $settings['words_order'], array( 'default', 'ribbon' ), true ) && 'yes' === $settings['show_posts_number'] ) : ?>
+										<a <?php $this->print_render_attribute_string( 'term-link-' . $index ); ?>><?php echo $is_custom ? wp_kses_post( $word[0] ) : Blog_Helper::encode_shortcode_brackets( wp_kses_post( $word[0] ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><?php if ( 'terms' === $settings['source'] && in_array( $settings['words_order'], array( 'default', 'ribbon' ), true ) && 'yes' === $settings['show_posts_number'] ) : ?>
 											<span class="premium-tcloud-number">(<?php echo wp_kses_post( $word[4] ); ?>)</span><?php endif; ?></a>
 									</span>
 								</div>

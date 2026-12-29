@@ -23,6 +23,7 @@ use Elementor\Group_Control_Text_Shadow;
 
 use PremiumAddons\Admin\Includes\Admin_Helper;
 use PremiumAddons\Includes\Helper_Functions;
+use PremiumAddons\Includes\Premium_Template_Tags;
 use PremiumAddons\Includes\Controls\Premium_Post_Filter;
 use Elementor\Core\Kits\Documents\Tabs\Global_Colors;
 use Elementor\Core\Kits\Documents\Tabs\Global_Typography;
@@ -2343,7 +2344,7 @@ class Woo_CTA extends Widget_Base {
 											<option value="">Choose an option</option>
 												<?php foreach ( $terms as $term ) : ?>
 											<option value="<?php echo esc_attr( is_object( $term ) ? $term->slug : $term ); ?>" class="attached enabled">
-													<?php echo wp_kses_post( is_object( $term ) ? $term->name : $term ); ?>
+													<?php echo Premium_Template_Tags::encode_shortcode_brackets( wp_kses_post( is_object( $term ) ? $term->name : $term ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 											</option>
 												<?php endforeach; ?>
 										</select>

@@ -377,13 +377,13 @@ class Premium_Template_Tags {
 	 * Encode square brackets so no do_shortcode pass, here or in the later the_content filter, matches them.
 	 *
 	 * @since 4.11.128
-	 * @access private
+	 * @access public
 	 *
 	 * @param string $text text.
 	 *
 	 * @return string
 	 */
-	private function encode_shortcode_brackets( $text ) {
+	public static function encode_shortcode_brackets( $text ) {
 		return str_replace( array( '[', ']' ), array( '&#091;', '&#093;' ), $text );
 	}
 
@@ -568,7 +568,7 @@ class Premium_Template_Tags {
 				<span class="premium-blog-meta-separator">•</span>
 				<div class="premium-blog-post-categories premium-blog-meta-data">
 					<i class="fa fa-align-left fa-fw" aria-hidden="true"></i>
-					<?php the_category( ', ' ); ?>
+					<?php echo self::encode_shortcode_brackets( get_the_category_list( ', ' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 				</div>
 			<?php endif; ?>
 
@@ -713,7 +713,7 @@ class Premium_Template_Tags {
 			if ( ! empty( $taxonomies ) ) {
 				foreach ( $taxonomies as $index => $taxonomy ) {
 
-					$taxonomy_key = 'category' === $filter_rule ? $taxonomy->slug : $taxonomy->name;
+					$taxonomy_key = 'category' === $filter_rule ? $taxonomy->slug : self::encode_shortcode_brackets( $taxonomy->name );
 
 					$attr_key = str_replace( ' ', '-', $taxonomy_key );
 
@@ -780,11 +780,11 @@ class Premium_Template_Tags {
 								<ul class="post-categories">
 									<?php
 										$post_cats     = get_the_category();
-										$cats_repeater = $settings['categories_repeater'];
+										$cats_repeater = $settings['categories_repeater'] ?? array();
 									if ( count( $post_cats ) ) {
 										foreach ( $post_cats as $index => $cat ) {
 											$class = isset( $cats_repeater[ $index ] ) ? 'elementor-repeater-item-' . $cats_repeater[ $index ]['_id'] : '';
-											echo wp_kses_post( sprintf( '<li><a href="%s" class="%s">%s</a></li>', get_category_link( $cat->cat_ID ), $class, $cat->name ) );
+											echo self::encode_shortcode_brackets( wp_kses_post( sprintf( '<li><a href="%s" class="%s">%s</a></li>', get_category_link( $cat->cat_ID ), $class, $cat->name ) ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 										}
 									}
 
@@ -825,7 +825,7 @@ class Premium_Template_Tags {
 					<?php if ( 'yes' === $settings['premium_blog_tags_meta'] && has_tag() ) : ?>
 						<div class="premium-blog-post-tags-container">
 								<i class="fa fa-tags fa-fw" aria-hidden="true"></i>
-								<?php the_tags( ' ', apply_filters( 'pa_post_tags', ', ' ) ); ?>
+								<?php echo self::encode_shortcode_brackets( get_the_tag_list( ' ', apply_filters( 'pa_post_tags', ', ' ) ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 						</div>
 					<?php endif; ?>
 
